@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  getDownloadInfo,
-  getFileInfo,
-  getPlaylistsKinds,
-  getUserPlaylistsByIds,
-} from '@shared/api';
-import { useMusicStore } from '@entities/music';
+
 import { useShallow } from 'zustand/shallow';
-import { getLosslessRequestParams, useApi } from '@shared/lib';
+
+import { useMusicStore } from '@entities/music';
+
+import { getPlaylistsKinds, getUserPlaylistsByIds } from '@shared/api';
 import { getAccountSettings } from '@shared/api';
+import { useApi } from '@shared/lib';
 import { Playlist } from '@shared/types';
 
 interface UseLoadPlaylist {
@@ -34,9 +32,6 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
   const { run: getAccount } = useApi(getAccountSettings);
   const { run: getPlaylists } = useApi(getUserPlaylistsByIds);
   const { run: getKinds } = useApi(getPlaylistsKinds);
-
-  const { run: getDownload } = useApi(getDownloadInfo);
-  const { run: getFile } = useApi(getFileInfo);
 
   const loadPlaylists = useCallback(async () => {
     setIsLoading(true);
@@ -80,20 +75,8 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
       }
 
       setPlaylist(playlistsResult.result);
-
-      const p = await getDownload('149964894:41452185');
-
-      console.log('Info', p);
-
-      const params = getLosslessRequestParams(149964894); // 151712843
-
-      const f = await getFile(params);
-
-      console.log('File', params, f?.result);
     } catch (err) {
       if (mountedRef.current) {
-        console.log(err);
-
         setError(err instanceof Error ? err : new Error('Неизвестная ошибка'));
       }
     } finally {

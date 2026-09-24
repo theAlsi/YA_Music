@@ -1,2 +1,3 @@
 export * from './hooks/useApi';
-export * from './servise/losless-request-params';
+export * from './service/lossless-request-params';
+export * from './service/format-duration';

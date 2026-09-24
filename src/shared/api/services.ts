@@ -5,6 +5,7 @@ import type {
   TrackDownloadInfo,
   TrackFileInfo,
 } from '@shared/types';
+
 import { apiClient } from './config';
 
 export const getAccountSettings = (signal?: AbortSignal) =>

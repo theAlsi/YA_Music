@@ -1,10 +1,12 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+
 import { useLoadPlaylist } from '@features/load-playlists';
+
+import { PlayPanel } from '@widgets/play-panel';
+import { PlayList } from '@widgets/playlist';
 
 export function HomePage() {
   const { playlists, isLoading, error } = useLoadPlaylist();
-
-  console.log(playlists);
 
   if (isLoading) {
     return (
@@ -24,7 +26,13 @@ export function HomePage() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Плейлистов загружено: {playlists.length}</Text>
+      {playlists.length && <PlayList playlist={playlists[0]} />}
+
+      <View style={styles.wrapperAdditional}>
+        <View style={styles.fullInform} />
+
+        <PlayPanel />
+      </View>
     </View>
   );
 }
@@ -32,16 +40,26 @@ export function HomePage() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: '#0c091c',
+    padding: 16,
+    gap: 16,
+  },
+  wrapperAdditional: {
+    flex: 1,
+    gap: 16,
+  },
+  fullInform: {
+    flex: 1,
+    backgroundColor: '#282c34',
+    borderRadius: 16,
   },
   error: {
     color: 'red',
     fontSize: 16,
     textAlign: 'center',
     padding: 16,
-  },
-  text: {
-    color: '#000',
   },
 });

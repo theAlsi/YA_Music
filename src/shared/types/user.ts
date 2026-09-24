@@ -1,4 +1,4 @@
-import { VisibilityEnum } from './servise';
+import { VisibilityEnum } from './serviсe';
 
 export interface UserSettings {
   uid?: number;

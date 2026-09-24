@@ -1,5 +1,5 @@
 export * from './account';
 export * from './playlist';
-export * from './servise';
+export * from './serviсe';
 export * from './track';
 export * from './user';

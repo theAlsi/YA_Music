@@ -27,13 +27,11 @@ export function getLosslessRequestParams(
 ): LosslessDownloadInfo {
   const timestamp = Math.floor(Date.now() / 1000); // Unix timestamp в секундах
 
-  // ВАЖНО: Порядок значений в этой строке должен строго соответствовать исходному коду.
-  // Исходный код склеивает значения в порядке: ts, trackId, quality, codecs, transports.
   const paramsValues = [
     timestamp,
     trackId,
     'lossless',
-    'flac,aac,he-aac,mp3,flac-mp4,aac-mp4,he-aac-mp4',
+    'flac,aac,he-aac,mp3', // flac,aac,he-aac,mp3,flac-mp4,aac-mp4,he-aac-mp4
     'raw',
   ];
 
@@ -41,7 +39,7 @@ export function getLosslessRequestParams(
     ts: timestamp,
     trackId: trackId,
     quality: 'lossless',
-    codecs: 'flac,aac,he-aac,mp3,flac-mp4,aac-mp4,he-aac-mp4',
+    codecs: 'flac,aac,he-aac,mp3',
     transports: 'raw',
     sign: generateSign(paramsValues),
   };
