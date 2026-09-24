@@ -1,0 +1,55 @@
+import type {
+  Account,
+  Playlist,
+  ServiseResult,
+  TrackDownloadInfo,
+  TrackFileInfo,
+} from '@shared/types';
+import { apiClient } from './config';
+
+export const getAccountSettings = (signal?: AbortSignal) =>
+  apiClient
+    .get<ServiseResult<Account>>('/account/settings', { signal })
+    .then(r => r.data);
+
+export const getUserPlaylistsByIds = (
+  signal?: AbortSignal,
+  userId?: number,
+  kinds?: string,
+  mixed = true,
+  richTracks = true,
+) =>
+  apiClient
+    .get<ServiseResult<Playlist[]>>(`/users/${userId}/playlists`, {
+      params: { kinds, mixed, richTracks },
+      signal,
+    })
+    .then(r => r.data);
+
+export const getPlaylistsKinds = (
+  signal?: AbortSignal,
+  userId?: number,
+  addPlaylistWithLikes = true,
+) =>
+  apiClient
+    .get<ServiseResult<number[]>>(`/users/${userId}/playlists/list/kinds`, {
+      params: { addPlaylistWithLikes },
+      signal,
+    })
+    .then(r => r.data);
+
+export const getDownloadInfo = (signal?: AbortSignal, trackId?: string) =>
+  apiClient
+    .get<ServiseResult<TrackDownloadInfo[]>>(
+      `/tracks/${trackId}/download-info`,
+      { signal },
+    )
+    .then(r => r.data);
+
+export const getFileInfo = (signal?: AbortSignal, params?: any) =>
+  apiClient
+    .get<ServiseResult<TrackFileInfo>>('/get-file-info', {
+      params,
+      signal,
+    })
+    .then(r => r.data);
