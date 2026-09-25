@@ -7,8 +7,25 @@ class VLCPlayerModule: NSObject {
   private var player: VLCMediaPlayer?
 
   @objc
+  func initialize() {
+    DispatchQueue.main.async {
+      guard self.player == nil else {
+        print("VLC плеер уже инициализирован")
+        return
+      }
+      
+      self.player = VLCMediaPlayer()
+      print("VLC плеер инициализирован")
+    }
+  }
+
+  @objc
   func play(_ urlString: String) {
     DispatchQueue.main.async {
+      guard let player = self.player else {
+        print("Ошибка: VLC плеер не инициализирован, вызовите initialize()")
+        return
+      }
       guard let url = URL(string: urlString) else {
         print("Неверный URL: \(urlString)")
         return
@@ -16,13 +33,9 @@ class VLCPlayerModule: NSObject {
       
       let media = VLCMedia(url: url)
       
-      if self.player == nil {
-        self.player = VLCMediaPlayer()
-      }
-      
       // Устанавливаем новое медиа и запускаем
-      self.player?.media = media
-      self.player?.play()
+      player.media = media
+      player.play()
       print("VLC играет: \(urlString)")
     }
   }
@@ -63,15 +76,16 @@ class VLCPlayerModule: NSObject {
   @objc
   func setEqualizerBand(_ bandIndex: Int, gain: Float) {
       DispatchQueue.main.async {
-          guard let player = self.player,
-                let equalizer = player.equalizer else { return }
+        guard let player = self.player else { return }
+                
+        var equalizer = player.equalizer ?? VLCAudioEqualizer()
           
-          if bandIndex >= 0 && bandIndex < equalizer.bands.count {
-              equalizer.bands[bandIndex].amplification = gain
-              // После изменения полос нужно снова присвоить эквалайзер,
-              // чтобы VLC применил изменения
-              player.equalizer = equalizer
-          }
+        if bandIndex >= 0 && bandIndex < equalizer.bands.count {
+            equalizer.bands[bandIndex].amplification = gain
+            // После изменения полос нужно снова присвоить эквалайзер,
+            // чтобы VLC применил изменения
+            player.equalizer = equalizer
+        }
       }
   }
   

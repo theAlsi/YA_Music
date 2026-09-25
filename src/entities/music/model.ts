@@ -1,24 +1,47 @@
 import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
+
+import { mmkvStorage } from '@shared/storage';
 
 import { MusicStoreState } from './types';
 
-export const useMusicStore = create<MusicStoreState>()(set => ({
-  userId: null,
-  kinds: [],
-  playlists: [],
-  currentTrackId: null,
-  playRequestId: 0,
-  presets: [],
-  currentPreset: '',
+export const useMusicStore = create<MusicStoreState>()(
+  persist(
+    set => ({
+      userId: null,
+      kinds: [],
+      playlists: [],
+      currentTrackId: null,
+      playRequestId: 0,
+      presets: [],
+      currentPreset: null,
+      currentBand: null,
 
-  setUserId: uid => set({ userId: uid }),
-  setKinds: kinds => set({ kinds }),
-  setPlaylist: playlists => set({ playlists }),
-  setCurrentTrackId: trackId =>
-    set(state => ({
-      currentTrackId: trackId,
-      playRequestId: state.playRequestId + 1,
-    })),
-  setPresets: presets => set({ presets }),
-  setCurrentPreset: preset => set({ currentPreset: preset }),
-}));
+      setUserId: uid => set({ userId: uid }),
+      setKinds: kinds => set({ kinds }),
+      setPlaylist: playlists => set({ playlists }),
+      setCurrentTrackId: trackId =>
+        set(state => ({
+          currentTrackId: trackId,
+          playRequestId: state.playRequestId + 1,
+        })),
+      setPresets: presets => set({ presets }),
+      setCurrentPreset: preset => set({ currentPreset: preset }),
+      setCurrentBand: (index, bandLevel) =>
+        set(state => ({
+          currentBand: {
+            ...state.currentBand,
+            [index]: bandLevel,
+          },
+        })),
+    }),
+    {
+      name: 'ya-player-storage',
+      storage: createJSONStorage(() => mmkvStorage),
+      partialize: state => ({
+        currentBand: state.currentBand,
+        currentPreset: state.currentPreset,
+      }),
+    },
+  ),
+);
