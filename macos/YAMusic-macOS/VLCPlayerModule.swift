@@ -76,9 +76,8 @@ class VLCPlayerModule: NSObject {
   @objc
   func setEqualizerBand(_ bandIndex: Int, gain: Float) {
       DispatchQueue.main.async {
-        guard let player = self.player else { return }
-                
-        var equalizer = player.equalizer ?? VLCAudioEqualizer()
+        guard let player = self.player,
+        let equalizer = player.equalizer else { return }
           
         if bandIndex >= 0 && bandIndex < equalizer.bands.count {
             equalizer.bands[bandIndex].amplification = gain
