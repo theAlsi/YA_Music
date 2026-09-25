@@ -7,10 +7,11 @@ import { useMusicStore } from '@entities/music';
 import { getFileInfo } from '@shared/api';
 import { getLosslessRequestParams, useApi } from '@shared/lib';
 
-const { AudioPlayerModule } = NativeModules;
+const { VLCPlayerModule } = NativeModules;
 
 export const usePlay = () => {
   const currentTrackId = useMusicStore(s => s.currentTrackId);
+  const setPresets = useMusicStore(s => s.setPresets);
 
   const { run: getFile } = useApi(getFileInfo);
 
@@ -24,17 +25,30 @@ export const usePlay = () => {
 
       if (!fileInform) return;
 
+      console.log(fileInform);
+
       const streamUrl = fileInform.result.downloadInfo.url;
 
-      AudioPlayerModule.play(streamUrl);
+      VLCPlayerModule.play(streamUrl);
+      VLCPlayerModule.setEqualizerPreset('Rock');
     };
 
     if (!currentTrackId) {
-      AudioPlayerModule.pause();
+      VLCPlayerModule.pause();
 
       return;
     }
 
     playTrack();
   }, [currentTrackId]);
+
+  useEffect(() => {
+    const getPresets = async () => {
+      const presets = await VLCPlayerModule.getEqualizerPresets();
+
+      setPresets(presets);
+    };
+
+    getPresets();
+  }, []);
 };

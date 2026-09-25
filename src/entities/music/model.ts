@@ -8,6 +8,8 @@ export const useMusicStore = create<MusicStoreState>()(set => ({
   playlists: [],
   currentTrackId: null,
   playRequestId: 0,
+  presets: [],
+  currentPreset: '',
 
   setUserId: uid => set({ userId: uid }),
   setKinds: kinds => set({ kinds }),
@@ -17,4 +19,6 @@ export const useMusicStore = create<MusicStoreState>()(set => ({
       currentTrackId: trackId,
       playRequestId: state.playRequestId + 1,
     })),
+  setPresets: presets => set({ presets }),
+  setCurrentPreset: preset => set({ currentPreset: preset }),
 }));

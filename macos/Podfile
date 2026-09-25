@@ -10,6 +10,10 @@ prepare_react_native_project!
 
 target 'YAMusic-macOS' do
   platform :macos, '14.0'
+
+  # Добавляем VLCKit
+  pod 'VLCKit', '~> 3.6'
+
   use_native_modules!
 
   # Flags change depending on the env values.
@@ -24,5 +28,16 @@ target 'YAMusic-macOS' do
 
   post_install do |installer|
     react_native_post_install(installer)
+
+    # Fix for Xcode 16+ Swift Explicit Modules with C++ interop (objcxx)
+    # glog has import statements inside namespace which breaks Swift precompiled modules
+    # Override the glog modulemap to avoid Swift explicit module compilation issues
+    glog_modulemap_path = File.join(installer.sandbox.public_headers.root, 'glog', 'glog.modulemap')
+    if File.exist?(glog_modulemap_path)
+      # Resolve the symlink to the real target support files
+      real_path = File.realpath(glog_modulemap_path)
+      puts "  [NitroFix] Overriding glog modulemap at #{real_path}..."
+      File.write(real_path, '// Module map disabled for Swift Explicit Modules compatibility')
+    end
   end
 end

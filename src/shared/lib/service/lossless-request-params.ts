@@ -31,7 +31,7 @@ export function getLosslessRequestParams(
     timestamp,
     trackId,
     'lossless',
-    'flac,aac,he-aac,mp3', // flac,aac,he-aac,mp3,flac-mp4,aac-mp4,he-aac-mp4
+    'flac,aac,he-aac,mp3,flac-mp4,aac-mp4,he-aac-mp4', // flac,aac,he-aac,mp3,flac-mp4,aac-mp4,he-aac-mp4
     'raw',
   ];
 
@@ -39,7 +39,7 @@ export function getLosslessRequestParams(
     ts: timestamp,
     trackId: trackId,
     quality: 'lossless',
-    codecs: 'flac,aac,he-aac,mp3',
+    codecs: 'flac,aac,he-aac,mp3,flac-mp4,aac-mp4,he-aac-mp4',
     transports: 'raw',
     sign: generateSign(paramsValues),
   };

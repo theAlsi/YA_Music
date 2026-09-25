@@ -2,6 +2,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { useLoadPlaylist } from '@features/load-playlists';
 
+import { Equalizer } from '@widgets/equalizer';
 import { PlayPanel } from '@widgets/play-panel';
 import { PlayList } from '@widgets/playlist';
 
@@ -30,6 +31,8 @@ export function HomePage() {
 
       <View style={styles.wrapperAdditional}>
         <View style={styles.fullInform} />
+
+        <Equalizer />
 
         <PlayPanel />
       </View>

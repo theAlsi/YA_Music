@@ -11,16 +11,17 @@
 		514201522437B4B40078DB4F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 514201512437B4B40078DB4F /* Assets.xcassets */; };
 		514201552437B4B40078DB4F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 514201532437B4B40078DB4F /* Main.storyboard */; };
 		514201582437B4B40078DB4F /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 514201572437B4B40078DB4F /* main.m */; };
-		7DDF48A624D0187C7AB0D211 /* libPods-YAMusic-macOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3B9F8FE14B8D43818C0542D4 /* libPods-YAMusic-macOS.a */; };
+		8345B0E94D29CD51B6173B4E /* libPods-YAMusic-macOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6AC013B4580C45CBCC72150A /* libPods-YAMusic-macOS.a */; };
 		B41A1BEAB95F713C0152F2E6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EC2C44B83F0AC16AA8090C9F /* PrivacyInfo.xcprivacy */; };
 		CBA38EE2D15CA9C6A4A3AC06 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EC2C44B83F0AC16AA8090C9F /* PrivacyInfo.xcprivacy */; };
-		FA1D60CA30655DBB0040878D /* AudioPlayerModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1D60C930655DBB0040878D /* AudioPlayerModule.swift */; };
-		FA1D60CC30655E290040878D /* AudioPlayerModule.m in Sources */ = {isa = PBXBuildFile; fileRef = FA1D60CB30655E290040878D /* AudioPlayerModule.m */; };
+		FA5C6B1A3065ACE9007B7126 /* VLCPlayerModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5C6B193065ACE9007B7126 /* VLCPlayerModule.swift */; };
+		FA5C6B1C3065AD17007B7126 /* VLCPlayerModule.m in Sources */ = {isa = PBXBuildFile; fileRef = FA5C6B1B3065AD17007B7126 /* VLCPlayerModule.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		13B07F961A680F5B00A75B9A /* YAMusic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YAMusic.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		3B9F8FE14B8D43818C0542D4 /* libPods-YAMusic-macOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-YAMusic-macOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		15F3F9C29B8847D706AA7E05 /* Pods-YAMusic-macOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-YAMusic-macOS.release.xcconfig"; path = "Target Support Files/Pods-YAMusic-macOS/Pods-YAMusic-macOS.release.xcconfig"; sourceTree = "<group>"; };
+		28446BF21A1B222DC60929CC /* Pods-YAMusic-macOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-YAMusic-macOS.debug.xcconfig"; path = "Target Support Files/Pods-YAMusic-macOS/Pods-YAMusic-macOS.debug.xcconfig"; sourceTree = "<group>"; };
 		514201492437B4B30078DB4F /* YAMusic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YAMusic.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5142014B2437B4B30078DB4F /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		5142014C2437B4B30078DB4F /* AppDelegate.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = AppDelegate.mm; sourceTree = "<group>"; };
@@ -29,12 +30,11 @@
 		514201562437B4B40078DB4F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		514201572437B4B40078DB4F /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		514201592437B4B40078DB4F /* YAMusic.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = YAMusic.entitlements; sourceTree = "<group>"; };
-		657B1943AD016E57D6406E11 /* Pods-YAMusic-macOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-YAMusic-macOS.release.xcconfig"; path = "Target Support Files/Pods-YAMusic-macOS/Pods-YAMusic-macOS.release.xcconfig"; sourceTree = "<group>"; };
-		9AEE92127D228EAC30273BA5 /* Pods-YAMusic-macOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-YAMusic-macOS.debug.xcconfig"; path = "Target Support Files/Pods-YAMusic-macOS/Pods-YAMusic-macOS.debug.xcconfig"; sourceTree = "<group>"; };
+		6AC013B4580C45CBCC72150A /* libPods-YAMusic-macOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-YAMusic-macOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC2C44B83F0AC16AA8090C9F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		FA1D60C930655DBB0040878D /* AudioPlayerModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerModule.swift; sourceTree = "<group>"; };
-		FA1D60CB30655E290040878D /* AudioPlayerModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AudioPlayerModule.m; sourceTree = "<group>"; };
+		FA5C6B193065ACE9007B7126 /* VLCPlayerModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VLCPlayerModule.swift; sourceTree = "<group>"; };
+		FA5C6B1B3065AD17007B7126 /* VLCPlayerModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VLCPlayerModule.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -49,7 +49,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7DDF48A624D0187C7AB0D211 /* libPods-YAMusic-macOS.a in Frameworks */,
+				8345B0E94D29CD51B6173B4E /* libPods-YAMusic-macOS.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -60,7 +60,7 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				3B9F8FE14B8D43818C0542D4 /* libPods-YAMusic-macOS.a */,
+				6AC013B4580C45CBCC72150A /* libPods-YAMusic-macOS.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -68,7 +68,6 @@
 		5142014A2437B4B30078DB4F /* YAMusic-macOS */ = {
 			isa = PBXGroup;
 			children = (
-				FA1D60C930655DBB0040878D /* AudioPlayerModule.swift */,
 				5142014B2437B4B30078DB4F /* AppDelegate.h */,
 				5142014C2437B4B30078DB4F /* AppDelegate.mm */,
 				514201512437B4B40078DB4F /* Assets.xcassets */,
@@ -76,7 +75,8 @@
 				514201562437B4B40078DB4F /* Info.plist */,
 				514201572437B4B40078DB4F /* main.m */,
 				514201592437B4B40078DB4F /* YAMusic.entitlements */,
-				FA1D60CB30655E290040878D /* AudioPlayerModule.m */,
+				FA5C6B193065ACE9007B7126 /* VLCPlayerModule.swift */,
+				FA5C6B1B3065AD17007B7126 /* VLCPlayerModule.m */,
 			);
 			path = "YAMusic-macOS";
 			sourceTree = "<group>";
@@ -84,8 +84,8 @@
 		625D6F61A91E3F614EA2F956 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				9AEE92127D228EAC30273BA5 /* Pods-YAMusic-macOS.debug.xcconfig */,
-				657B1943AD016E57D6406E11 /* Pods-YAMusic-macOS.release.xcconfig */,
+				28446BF21A1B222DC60929CC /* Pods-YAMusic-macOS.debug.xcconfig */,
+				15F3F9C29B8847D706AA7E05 /* Pods-YAMusic-macOS.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -146,13 +146,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5142015A2437B4B40078DB4F /* Build configuration list for PBXNativeTarget "YAMusic-macOS" */;
 			buildPhases = (
-				1A938104A937498D81B3BD3B /* [CP] Check Pods Manifest.lock */,
+				439AEBFBF4924071D68DDCDF /* [CP] Check Pods Manifest.lock */,
 				514201452437B4B30078DB4F /* Sources */,
 				514201462437B4B30078DB4F /* Frameworks */,
 				514201472437B4B30078DB4F /* Resources */,
 				381D8A6E24576A4E00465D17 /* Bundle React Native code and images */,
-				A3182E584E974CE77FDF062F /* [CP] Embed Pods Frameworks */,
-				4478BF62B685E1FB3E78636E /* [CP] Copy Pods Resources */,
+				882A173C6D51B836D9801EDB /* [CP] Embed Pods Frameworks */,
+				7ECC19AC82345E0B64C226AD /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -236,7 +236,25 @@
 			shellPath = /bin/sh;
 			shellScript = "export NODE_BINARY=node\n../node_modules/react-native-macos/scripts/react-native-xcode.sh\n";
 		};
-		1A938104A937498D81B3BD3B /* [CP] Check Pods Manifest.lock */ = {
+		381D8A6E24576A4E00465D17 /* Bundle React Native code and images */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle React Native code and images";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "export NODE_BINARY=node\n../node_modules/react-native-macos/scripts/react-native-xcode.sh\n";
+		};
+		439AEBFBF4924071D68DDCDF /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -258,25 +276,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		381D8A6E24576A4E00465D17 /* Bundle React Native code and images */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Bundle React Native code and images";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "export NODE_BINARY=node\n../node_modules/react-native-macos/scripts/react-native-xcode.sh\n";
-		};
-		4478BF62B685E1FB3E78636E /* [CP] Copy Pods Resources */ = {
+		7ECC19AC82345E0B64C226AD /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -302,7 +302,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-YAMusic-macOS/Pods-YAMusic-macOS-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		A3182E584E974CE77FDF062F /* [CP] Embed Pods Frameworks */ = {
+		882A173C6D51B836D9801EDB /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -310,10 +310,12 @@
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-YAMusic-macOS/Pods-YAMusic-macOS-frameworks.sh",
 				"${PODS_ROOT}/hermes-engine/destroot/Library/Frameworks/macosx/hermes.framework",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/VLCKit/VLCKit.framework/VLCKit",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/VLCKit.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -336,8 +338,8 @@
 			files = (
 				514201582437B4B40078DB4F /* main.m in Sources */,
 				5142014D2437B4B30078DB4F /* AppDelegate.mm in Sources */,
-				FA1D60CA30655DBB0040878D /* AudioPlayerModule.swift in Sources */,
-				FA1D60CC30655E290040878D /* AudioPlayerModule.m in Sources */,
+				FA5C6B1C3065AD17007B7126 /* VLCPlayerModule.m in Sources */,
+				FA5C6B1A3065ACE9007B7126 /* VLCPlayerModule.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -399,7 +401,7 @@
 		};
 		5142015B2437B4B40078DB4F /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9AEE92127D228EAC30273BA5 /* Pods-YAMusic-macOS.debug.xcconfig */;
+			baseConfigurationReference = 28446BF21A1B222DC60929CC /* Pods-YAMusic-macOS.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -435,7 +437,7 @@
 		};
 		5142015C2437B4B40078DB4F /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 657B1943AD016E57D6406E11 /* Pods-YAMusic-macOS.release.xcconfig */;
+			baseConfigurationReference = 15F3F9C29B8847D706AA7E05 /* Pods-YAMusic-macOS.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
