@@ -24,7 +24,7 @@ export const usePlay = () => {
 
       // Загружаем список пресетов
       const presets = await VLCPlayerModule.getEqualizerPresets();
-      setPresets(presets);
+      setPresets(['Default', ...presets]);
 
       // Восстанавливаем настройки эквалайзера
       const preset = await getFieldFromStorage('currentPreset');
@@ -57,8 +57,6 @@ export const usePlay = () => {
       const fileInform = await getFile(params);
 
       if (!fileInform) return;
-
-      console.log(fileInform);
 
       const streamUrl = fileInform.result.downloadInfo.url;
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { View, FlatList, Text, StyleSheet } from 'react-native';
+import { View, FlatList, StyleSheet, NativeModules } from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
@@ -10,25 +10,43 @@ import { Slider } from '@shared/components';
 import { getFieldFromStorage } from '@shared/storage';
 
 import { BANDS } from '../config';
+import { EqualizerPreset } from './EqualizerPreset';
+
+const { VLCPlayerModule } = NativeModules;
 
 export function Equalizer() {
   const presets = useMusicStore(s => s.presets);
 
   const [bands, setBands] = useState<Record<number, number> | null>(null);
 
-  const { selectBand } = useSelectBand();
+  const { selectBand, currentPreset } = useSelectBand();
 
   useEffect(() => {
     const loadBands = async () => {
-      const bandsStorage = await getFieldFromStorage<Record<number, number>>(
-        'currentBand',
+      if (!currentPreset) {
+        const bandsStorage = await getFieldFromStorage<Record<number, number>>(
+          'currentBand',
+        );
+
+        setBands(bandsStorage);
+
+        return;
+      }
+
+      const getBands = VLCPlayerModule.getPresetBands(currentPreset) as {
+        amplification: number;
+      }[];
+
+      const bandPreset = getBands.reduce(
+        (acc, band, index) => ({ ...acc, [index]: band.amplification }),
+        {},
       );
 
-      setBands(bandsStorage);
+      setBands(bandPreset);
     };
 
     loadBands();
-  }, []);
+  }, [currentPreset]);
 
   const handleSetLevel = (index: number, value: number) => {
     selectBand(index, value);
@@ -39,7 +57,7 @@ export function Equalizer() {
       <View style={styles.presets}>
         <FlatList
           data={presets}
-          renderItem={({ item }) => <Text>{item}</Text>}
+          renderItem={({ item }) => <EqualizerPreset preset={item} />}
         />
       </View>
 
@@ -63,8 +81,11 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     flexDirection: 'row',
     height: 250,
+    overflow: 'hidden',
   },
-  presets: {},
+  presets: {
+    paddingHorizontal: 8,
+  },
   equalizer: {
     flex: 1,
     flexDirection: 'row',

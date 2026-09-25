@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import {
   Animated,
@@ -36,11 +36,21 @@ export function Slider({
   const startPositionRef = useRef(0);
   const trackHeight = useRef(0);
 
-  function valueToOffset(value: number): number {
+  const initValue = () => {
+    const pos = valueToOffset(initialValue * -1);
+    thumbPosition.setValue(pos);
+    currentPositionRef.current = pos;
+  };
+
+  useEffect(() => {
+    initValue();
+  }, [initialValue]);
+
+  const valueToOffset = (value: number): number => {
     const ratio = value / BAND_VALUE;
 
     return ratio * (trackHeight.current / 2);
-  }
+  };
 
   const onTrackLayout = (e: LayoutChangeEvent) => {
     const height = e.nativeEvent.layout.height - THUMB_Y;
@@ -48,9 +58,7 @@ export function Slider({
     trackHeight.current = height;
 
     // Устанавливаем начальную позицию
-    const pos = valueToOffset(initialValue * -1);
-    thumbPosition.setValue(pos);
-    currentPositionRef.current = pos;
+    initValue();
   };
 
   const panResponder = useRef(
@@ -132,6 +140,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: '#ff0',
     position: 'absolute',
+    cursor: 'pointer',
   },
   band: {
     color: '#898989',

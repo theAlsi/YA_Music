@@ -7,11 +7,17 @@ import { useMusicStore } from '@entities/music';
 const { VLCPlayerModule } = NativeModules;
 
 interface UseSelectBand {
+  currentPreset: string | null;
   selectBand: (indexBand: number, levelBand: number) => void;
+  selectPreset: (preset: string) => void;
 }
 
 export const useSelectBand = (): UseSelectBand => {
+  const currentPreset = useMusicStore(s => s.currentPreset);
+
   const setCurrentBand = useMusicStore(s => s.setCurrentBand);
+
+  const setCurrentPreset = useMusicStore(s => s.setCurrentPreset);
 
   const selectBand = useCallback(
     (indexBand: number, levelBand: number) => {
@@ -22,7 +28,20 @@ export const useSelectBand = (): UseSelectBand => {
     [setCurrentBand],
   );
 
+  const selectPreset = useCallback(
+    (preset: string) => {
+      const curPreset = preset === 'Default' ? null : preset;
+
+      setCurrentPreset(curPreset);
+
+      VLCPlayerModule.setEqualizerPreset(preset);
+    },
+    [setCurrentPreset],
+  );
+
   return {
+    currentPreset,
     selectBand,
+    selectPreset,
   };
 };
