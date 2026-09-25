@@ -4,6 +4,8 @@ import { NativeModules } from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
+import { setDefaultEqualiser } from '@shared/lib';
+
 const { VLCPlayerModule } = NativeModules;
 
 interface UseSelectBand {
@@ -29,10 +31,16 @@ export const useSelectBand = (): UseSelectBand => {
   );
 
   const selectPreset = useCallback(
-    (preset: string) => {
+    async (preset: string) => {
       const curPreset = preset === 'Default' ? null : preset;
 
       setCurrentPreset(curPreset);
+
+      if (!curPreset) {
+        await setDefaultEqualiser();
+
+        return;
+      }
 
       VLCPlayerModule.setEqualizerPreset(preset);
     },

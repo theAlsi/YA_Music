@@ -5,7 +5,11 @@ import { NativeModules } from 'react-native';
 import { useMusicStore } from '@entities/music';
 
 import { getFileInfo } from '@shared/api';
-import { getLosslessRequestParams, useApi } from '@shared/lib';
+import {
+  getLosslessRequestParams,
+  setDefaultEqualiser,
+  useApi,
+} from '@shared/lib';
 import { getFieldFromStorage } from '@shared/storage';
 
 const { VLCPlayerModule } = NativeModules;
@@ -35,13 +39,7 @@ export const usePlay = () => {
         return;
       }
 
-      const curentBand = await getFieldFromStorage('currentBand');
-
-      if (!curentBand) return;
-
-      Object.entries(curentBand).forEach(([key, value]) => {
-        VLCPlayerModule.setEqualizerBand(Number(key), value);
-      });
+      await setDefaultEqualiser();
     };
 
     initializePlayer();
