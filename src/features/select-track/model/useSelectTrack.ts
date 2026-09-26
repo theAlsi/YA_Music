@@ -2,24 +2,26 @@ import { useCallback } from 'react';
 
 import { useMusicStore } from '@entities/music';
 
+import { Track } from '@shared/types';
+
 interface UseSelectTrack {
-  currentTrackId: number | null;
-  selectTrack: (trackId: number | null) => void;
+  currentTrack: Track | null;
+  selectTrack: (track: Track | null) => void;
 }
 
 export const useSelectTrack = (): UseSelectTrack => {
-  const setCurrentTrackId = useMusicStore(s => s.setCurrentTrackId);
-  const currentTrackId = useMusicStore(s => s.currentTrackId);
+  const setCurrentTrackId = useMusicStore(s => s.setCurrentTrack);
+  const currentTrack = useMusicStore(s => s.currentTrack);
 
   const selectTrack = useCallback(
-    (trackId: number | null) => {
-      setCurrentTrackId(trackId);
+    (track: Track | null) => {
+      setCurrentTrackId(track);
     },
     [setCurrentTrackId],
   );
 
   return {
-    currentTrackId,
+    currentTrack,
     selectTrack,
   };
 };

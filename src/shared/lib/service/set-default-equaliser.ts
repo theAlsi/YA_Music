@@ -1,8 +1,5 @@
-import { NativeModules } from 'react-native';
-
+import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
-
-const { VLCPlayerModule } = NativeModules;
 
 export const setDefaultEqualiser = async () => {
   const curentBand = await getFieldFromStorage('currentBand');
@@ -10,6 +7,6 @@ export const setDefaultEqualiser = async () => {
   if (!curentBand) return;
 
   Object.entries(curentBand).forEach(([key, value]) => {
-    VLCPlayerModule.setEqualizerBand(Number(key), value);
+    VLCPlayer.setEqualizerBand(Number(key), value);
   });
 };

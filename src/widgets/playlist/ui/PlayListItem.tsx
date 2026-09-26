@@ -9,7 +9,6 @@ import { useSelectTrack } from '@features/select-track';
 import { formatDuration } from '@shared/lib';
 import { Track } from '@shared/types';
 
-
 interface PlayListItemProps {
   track?: Track;
 }
@@ -17,14 +16,14 @@ interface PlayListItemProps {
 export function PlayListItem({ track }: PlayListItemProps) {
   const [isHovered, setIsHovered] = useState(false);
 
-  const { currentTrackId, selectTrack } = useSelectTrack();
+  const { currentTrack, selectTrack } = useSelectTrack();
 
   const size = '400x400';
   const avatar = `https://${track?.coverUri?.replace('%%', size)}`;
 
   const isActive = useMemo(
-    () => track?.id === String(currentTrackId),
-    [track?.id, currentTrackId],
+    () => track?.id === String(currentTrack?.id),
+    [track?.id, currentTrack?.id],
   );
 
   const containerStyle = {
@@ -37,7 +36,7 @@ export function PlayListItem({ track }: PlayListItemProps) {
   const handleClickTrack = () => {
     if (!track?.id) return;
 
-    selectTrack(Number(track.id));
+    selectTrack(track);
   };
 
   return (

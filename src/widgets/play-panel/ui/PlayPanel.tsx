@@ -1,7 +1,62 @@
+import { useEffect, useState } from 'react';
+
 import { StyleSheet, View } from 'react-native';
 
+import { useMusicStore } from '@entities/music';
+
+import { ProgressBar } from '@shared/components';
+import { VLCPlayer } from '@shared/native';
+
 export function PlayPanel() {
-  return <View style={styles.player} />;
+  const [duration, setDuration] = useState(0);
+  const [ratio, setRatio] = useState(0);
+  const [isDraging, setIsDraging] = useState(false);
+  const [isDuration, setIsDuration] = useState(false);
+
+  const track = useMusicStore(s => s.currentTrack);
+
+  useEffect(() => {
+    if (track?.id) {
+      setDuration(track.durationMs);
+      setIsDuration(true);
+    }
+  }, [track?.id]);
+
+  useEffect(() => {
+    if (isDraging || duration === 0) return;
+
+    const interval = setInterval(async () => {
+      if (isDuration) {
+        const realDuration = await VLCPlayer.getDuration();
+
+        if (realDuration !== 0) {
+          setIsDuration(false);
+          setDuration(realDuration);
+        }
+      }
+
+      const position = await VLCPlayer.getPosition();
+
+      setRatio(position / duration);
+    }, 250);
+
+    return () => clearInterval(interval);
+  }, [duration, isDraging]);
+
+  const handleNewPosition = (position: number) => {
+    VLCPlayer.seek(position);
+  };
+
+  return (
+    <View style={styles.player}>
+      <ProgressBar
+        duration={duration}
+        ratio={ratio}
+        onSeekPlayer={handleNewPosition}
+        onDraging={isDrag => setIsDraging(isDrag)}
+      />
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({

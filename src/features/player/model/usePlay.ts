@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 
-import { NativeModules } from 'react-native';
-
 import { useMusicStore } from '@entities/music';
 
 import { getFileInfo } from '@shared/api';
@@ -10,12 +8,11 @@ import {
   setDefaultEqualiser,
   useApi,
 } from '@shared/lib';
+import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
 
-const { VLCPlayerModule } = NativeModules;
-
 export const usePlay = () => {
-  const currentTrackId = useMusicStore(s => s.currentTrackId);
+  const currentTrack = useMusicStore(s => s.currentTrack);
   const setPresets = useMusicStore(s => s.setPresets);
 
   const { run: getFile } = useApi(getFileInfo);
@@ -24,17 +21,17 @@ export const usePlay = () => {
   useEffect(() => {
     const initializePlayer = async () => {
       // Инициализируем нативный плеер (создаём VLCMediaPlayer)
-      VLCPlayerModule.initialize();
+      VLCPlayer.initialize();
 
       // Загружаем список пресетов
-      const presets = await VLCPlayerModule.getEqualizerPresets();
+      const presets = await VLCPlayer.getEqualizerPresets();
       setPresets(['Default', ...presets]);
 
       // Восстанавливаем настройки эквалайзера
-      const preset = await getFieldFromStorage('currentPreset');
+      const preset = (await getFieldFromStorage('currentPreset')) as string;
 
       if (preset) {
-        VLCPlayerModule.setEqualizerPreset(preset);
+        VLCPlayer.setEqualizerPreset(preset);
 
         return;
       }
@@ -48,9 +45,9 @@ export const usePlay = () => {
   // 2. Воспроизведение / пауза при смене трека
   useEffect(() => {
     const playTrack = async () => {
-      if (!currentTrackId) return;
+      if (!currentTrack?.id) return;
 
-      const params = getLosslessRequestParams(currentTrackId);
+      const params = getLosslessRequestParams(Number(currentTrack.id));
 
       const fileInform = await getFile(params);
 
@@ -58,15 +55,15 @@ export const usePlay = () => {
 
       const streamUrl = fileInform.result.downloadInfo.url;
 
-      VLCPlayerModule.play(streamUrl);
+      VLCPlayer.play(streamUrl);
     };
 
-    if (!currentTrackId) {
-      VLCPlayerModule.pause();
+    if (!currentTrack?.id) {
+      VLCPlayer.pause();
 
       return;
     }
 
     playTrack();
-  }, [currentTrackId]);
+  }, [currentTrack?.id]);
 };

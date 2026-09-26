@@ -1,18 +1,17 @@
 import { useEffect, useState } from 'react';
 
-import { View, FlatList, StyleSheet, NativeModules } from 'react-native';
+import { View, FlatList, StyleSheet } from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
 import { useSelectBand } from '@features/select-band';
 
-import { Slider } from '@shared/components';
+import { LoudnessMeter, Slider } from '@shared/components';
+import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
 
 import { BANDS } from '../config';
 import { EqualizerPreset } from './EqualizerPreset';
-
-const { VLCPlayerModule } = NativeModules;
 
 export function Equalizer() {
   const presets = useMusicStore(s => s.presets);
@@ -33,7 +32,7 @@ export function Equalizer() {
         return;
       }
 
-      const getBands = VLCPlayerModule.getPresetBands(currentPreset) as {
+      const getBands = VLCPlayer.getPresetBands(currentPreset) as {
         amplification: number;
       }[];
 
@@ -61,16 +60,24 @@ export function Equalizer() {
         />
       </View>
 
-      <View style={styles.equalizer}>
-        {BANDS.map((band, index) => (
-          <Slider
-            key={band}
-            band={band}
-            initialValue={bands?.[index] || 0}
-            onSlidingComplete={value => handleSetLevel(index, value)}
-          />
-        ))}
+      <View>
+        <View style={styles.equalizer}>
+          <Slider isWidthAuto band="уровень" />
+
+          {BANDS.map((band, index) => (
+            <Slider
+              key={band}
+              band={band}
+              initialValue={bands?.[index] || 0}
+              onSlidingComplete={value => handleSetLevel(index, value)}
+            />
+          ))}
+        </View>
+
+        <LoudnessMeter />
       </View>
+
+      <View />
     </View>
   );
 }

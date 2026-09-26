@@ -20,6 +20,7 @@ interface SliderProps {
   initialValue?: number;
   min?: number;
   max?: number;
+  isWidthAuto?: boolean;
 
   onValueChange?: (value: number) => void;
   onSlidingComplete?: (value: number) => void;
@@ -28,6 +29,7 @@ interface SliderProps {
 export function Slider({
   band,
   initialValue = 0,
+  isWidthAuto = false,
   onValueChange,
   onSlidingComplete,
 }: SliderProps) {
@@ -59,6 +61,11 @@ export function Slider({
 
     // Устанавливаем начальную позицию
     initValue();
+  };
+
+  const styleContainer = {
+    ...styles.container,
+    ...(!isWidthAuto && { width: 30 }),
   };
 
   const panResponder = useRef(
@@ -95,7 +102,7 @@ export function Slider({
   ).current;
 
   return (
-    <View style={styles.container}>
+    <View style={styleContainer}>
       {/* Трек */}
       <View
         style={styles.track}
@@ -117,7 +124,6 @@ export function Slider({
 const styles = StyleSheet.create({
   container: {
     height: '100%',
-    width: 30,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'column',

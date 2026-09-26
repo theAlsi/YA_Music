@@ -2,9 +2,52 @@ import Foundation
 import VLCKit // Импортируем VLCKit
 
 @objc(VLCPlayerModule)
-class VLCPlayerModule: NSObject {
+class VLCPlayerModule: RCTEventEmitter {
   
   private var player: VLCMediaPlayer?
+  private var hasListeners = false
+
+  override init() {
+    super.init()
+    // Подписываемся на нотификации от всех VLCMediaPlayer
+    NotificationCenter.default.addObserver(
+      self,
+      selector: #selector(handleLoudnessChanged(_:)),
+      name: NSNotification.Name(VLCMediaPlayerLoudnessChanged),
+      object: nil
+    )
+  }
+
+  deinit {
+    NotificationCenter.default.removeObserver(self)
+  }
+
+  override func supportedEvents() -> [String]! {
+    return ["onLoudnessUpdate"]
+  }
+
+  override func startObserving() { hasListeners = true }
+  override func stopObserving() { hasListeners = false }
+  
+
+  @objc
+  private func handleLoudnessChanged(_ notification: Notification) {    
+    guard hasListeners,
+      let player = notification.object as? VLCMediaPlayer,
+      let loudness = player.momentaryLoudness else { return }
+
+    let value = loudness.loudnessValue          // double, обычно −40…0
+    let date = loudness.date                    // int64, mach_absolute_time
+
+    // Нормализуем в 0…1 для удобства UI (диапазон −40…0 LUFS)
+    let normalized = max(0.0, min(1.0, (value + 40.0) / 40.0))
+
+    sendEvent(withName: "onLoudnessUpdate", body: [
+      "loudness": value,       // сырое значение в LUFS
+      "normalized": normalized, // 0…1 для индикатора
+      "date": date
+    ])
+  }
 
   @objc
   func initialize() {
@@ -48,7 +91,7 @@ class VLCPlayerModule: NSObject {
   }
 
   @objc
-  static func requiresMainQueueSetup() -> Bool {
+  override static func requiresMainQueueSetup() -> Bool {
     return false
   }
   
@@ -126,5 +169,45 @@ class VLCPlayerModule: NSObject {
       }
       
       return bandsInfo
+  }
+  
+  // Получить текущую позицию в миллисекундах
+  @objc
+  func getPosition(_ resolve: @escaping RCTPromiseResolveBlock,
+                   rejecter reject: @escaping RCTPromiseRejectBlock) {
+      guard let player = self.player else {
+          resolve(0)
+          return
+      }
+      resolve(Int(player.time.intValue)) // позиция в мс
+  }
+
+  // Получить длительность трека в миллисекундах
+  @objc
+  func getDuration(_ resolve: @escaping RCTPromiseResolveBlock,
+                   rejecter reject: @escaping RCTPromiseRejectBlock) {
+      guard let player = self.player else {
+          resolve(0)
+          return
+      }
+      resolve(Int(player.media?.length.intValue ?? 0))
+  }
+
+  // Перемотать на указанную позицию (в миллисекундах)
+  @objc
+  func seek(_ positionMs: NSNumber,
+            resolver resolve: @escaping RCTPromiseResolveBlock,
+            rejecter reject: @escaping RCTPromiseRejectBlock) {
+    
+      DispatchQueue.main.async {
+          guard let player = self.player else {
+              reject("NO_PLAYER", "Плеер не инициализирован", nil)
+              return
+          }
+          
+          let time = VLCTime(int: Int32(positionMs.intValue))
+          player.time = time
+          resolve(nil)
+      }
   }
 }

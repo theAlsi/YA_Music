@@ -1,12 +1,9 @@
 import { useCallback } from 'react';
 
-import { NativeModules } from 'react-native';
-
 import { useMusicStore } from '@entities/music';
 
 import { setDefaultEqualiser } from '@shared/lib';
-
-const { VLCPlayerModule } = NativeModules;
+import { VLCPlayer } from '@shared/native';
 
 interface UseSelectBand {
   currentPreset: string | null;
@@ -25,7 +22,7 @@ export const useSelectBand = (): UseSelectBand => {
     (indexBand: number, levelBand: number) => {
       setCurrentBand(indexBand, levelBand);
 
-      VLCPlayerModule.setEqualizerBand(indexBand, levelBand);
+      VLCPlayer.setEqualizerBand(indexBand, levelBand);
     },
     [setCurrentBand],
   );
@@ -42,7 +39,7 @@ export const useSelectBand = (): UseSelectBand => {
         return;
       }
 
-      VLCPlayerModule.setEqualizerPreset(preset);
+      VLCPlayer.setEqualizerPreset(preset);
     },
     [setCurrentPreset],
   );
