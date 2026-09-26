@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
-import { ProgressBar } from '@shared/components';
+import { IconButton, ProgressBar } from '@shared/components';
 import { VLCPlayer } from '@shared/native';
 
 export function PlayPanel() {
@@ -55,6 +55,44 @@ export function PlayPanel() {
         onSeekPlayer={handleNewPosition}
         onDraging={isDrag => setIsDraging(isDrag)}
       />
+
+      <View style={styles.panel}>
+        <IconButton
+          name="play-skip-back"
+          color="#fff"
+          size={24}
+          onPress={() => {
+            console.log('Press');
+          }}
+        />
+
+        <IconButton
+          name="play-circle-outline"
+          color="#fff"
+          size={48}
+          onPress={() => {
+            console.log('Press');
+          }}
+        />
+
+        <IconButton
+          name="play-skip-forward"
+          color="#fff"
+          size={24}
+          onPress={() => {
+            console.log('Press');
+          }}
+        />
+
+        <IconButton
+          name="download-outline"
+          color="#fff"
+          size={24}
+          onPress={() => {
+            console.log('Press');
+          }}
+        />
+      </View>
     </View>
   );
 }
@@ -64,5 +102,12 @@ const styles = StyleSheet.create({
     height: 100,
     backgroundColor: '#282c34',
     borderRadius: 16,
+  },
+  panel: {
+    flex: 1,
+    flexDirection: 'row',
+    gap: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
