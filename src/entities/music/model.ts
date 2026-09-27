@@ -53,10 +53,13 @@ export const useMusicStore = create<MusicStoreState>()(
         let newIndex = 0;
 
         if (isShuffle) {
+          // Если включено перемешивание, то получаем случайнок число от 0 до количества треков, кроме найденного
           newIndex = randomExcept(playlist.tracks.length, foundTrackIndex);
         } else {
+          // Выбираем следующий трек (если next - true) или предыдущий (если next - false)
           const newTrackIndex = foundTrackIndex + (next ? 1 : -1);
 
+          // Просто если больше количества трэков, берем 0, если меньше 0, то последний
           newIndex =
             newTrackIndex >= playlist.tracks.length
               ? 0
