@@ -10,14 +10,14 @@ interface UseSelectTrack {
 }
 
 export const useSelectTrack = (): UseSelectTrack => {
-  const setCurrentTrackId = useMusicStore(s => s.setCurrentTrack);
+  const setCurrentTrack = useMusicStore(s => s.setCurrentTrack);
   const currentTrack = useMusicStore(s => s.currentTrack);
 
   const selectTrack = useCallback(
     (track: Track | null) => {
-      setCurrentTrackId(track);
+      setCurrentTrack(track);
     },
-    [setCurrentTrackId],
+    [setCurrentTrack],
   );
 
   return {

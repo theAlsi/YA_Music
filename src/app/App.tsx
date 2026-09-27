@@ -4,6 +4,8 @@ import { usePlay } from '@features/player';
 
 import { HomePage } from '@pages/home';
 
+import { PlayerProvider } from '@shared/player-context';
+
 function PlayManager() {
   usePlay();
 
@@ -13,8 +15,10 @@ function PlayManager() {
 export function App() {
   return (
     <SafeAreaProvider>
-      <PlayManager />
-      <HomePage />
+      <PlayerProvider>
+        <PlayManager />
+        <HomePage />
+      </PlayerProvider>
     </SafeAreaProvider>
   );
 }

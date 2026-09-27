@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
@@ -6,43 +6,52 @@ import { useMusicStore } from '@entities/music';
 
 import { normalizedTitleTrack } from '@shared/lib';
 import { VLCPlayer, TrackDownload } from '@shared/native';
+import { usePlayer } from '@shared/player-context';
 import { IconButton, ProgressBar, TrackSmall } from '@shared/ui';
 
 export function PlayPanel() {
+  const { status, position } = usePlayer();
+
+  const isHandlePause = useRef(true);
+
   const [duration, setDuration] = useState(0);
   const [ratio, setRatio] = useState(0);
   const [isDraging, setIsDraging] = useState(false);
 
   const track = useMusicStore(s => s.currentTrack);
   const urlTrack = useMusicStore(s => s.urlTrack);
-  const playerStatus = useMusicStore(s => s.playerStatus);
+  const changeTrack = useMusicStore(s => s.changeTrack);
 
   const isNotTrack = useMemo(() => !track, [track]);
 
   useEffect(() => {
-    if (playerStatus?.duration) {
-      setDuration(playerStatus.duration);
+    if (status?.duration) {
+      setDuration(status.duration);
     }
-  }, [playerStatus]);
+
+    // При воспроизведении устанавливаем признак в false (если нажимаем паузу руками, то isHandlePause = true)
+    // if (status?.isPlaying) isHandlePause.current = false;
+
+    // if (!status?.isPlaying && !isHandlePause.current) {
+    //   // Переключаем трэк по переходе воспроизведения в паузу
+    //   changeTrack();
+    // }
+  }, [status?.isPlaying]);
 
   useEffect(() => {
     if (isDraging || duration === 0) return;
 
-    const interval = setInterval(async () => {
-      const position = await VLCPlayer.getPosition();
+    setRatio(position / 100);
+  }, [duration, isDraging, position]);
 
-      setRatio(position / duration);
-    }, 250);
-
-    return () => clearInterval(interval);
-  }, [duration, isDraging]);
-
-  const handleNewPosition = (position: number) => {
-    VLCPlayer.seek(position);
+  const handleNewPosition = (seek: number) => {
+    VLCPlayer.seek(seek);
   };
 
   const handleStartStop = () => {
-    if (playerStatus?.isPlaying) {
+    if (status?.isPlaying) {
+      isHandlePause.current = true;
+
       VLCPlayer.pause();
       return;
     }
@@ -77,18 +86,14 @@ export function PlayPanel() {
             name="play-skip-back"
             color="#fff"
             size={24}
-            onPress={() => {
-              console.log('Press');
-            }}
+            onPress={() => changeTrack(false)}
           />
 
           <IconButton
             name={
-              playerStatus?.isPlaying
-                ? 'play-circle-outline'
-                : 'pause-circle-outline'
+              status?.isPlaying ? 'pause-circle-outline' : 'play-circle-outline'
             }
-            color="#fff"
+            color="#ff0"
             size={48}
             onPress={handleStartStop}
           />
@@ -97,9 +102,7 @@ export function PlayPanel() {
             name="play-skip-forward"
             color="#fff"
             size={24}
-            onPress={() => {
-              console.log('Press');
-            }}
+            onPress={changeTrack}
           />
         </View>
 

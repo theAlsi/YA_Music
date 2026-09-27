@@ -1,6 +1,8 @@
-import { NativeModules } from 'react-native';
+import { NativeEventEmitter, NativeModules } from 'react-native';
 
 const { VLCPlayerModule } = NativeModules;
+
+export const VLCPlayerEmitter = new NativeEventEmitter(VLCPlayerModule);
 
 export interface VLCPlayerNative {
   initialize(): void;

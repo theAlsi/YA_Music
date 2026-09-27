@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 
-import { NativeEventEmitter, NativeModules } from 'react-native';
-
 import { useShallow } from 'zustand/shallow';
 
 import { useMusicStore } from '@entities/music';
@@ -15,19 +13,14 @@ import {
 import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
 
-const { VLCPlayerModule } = NativeModules;
-const emitter = new NativeEventEmitter(VLCPlayerModule);
-
 export const usePlay = () => {
-  const { currentTrack, setPresets, setUrlTrack, setPlayerStatus } =
-    useMusicStore(
-      useShallow(s => ({
-        currentTrack: s.currentTrack,
-        setPresets: s.setPresets,
-        setUrlTrack: s.setUrlTrack,
-        setPlayerStatus: s.setPlayerStatus,
-      })),
-    );
+  const { currentTrack, setPresets, setUrlTrack } = useMusicStore(
+    useShallow(s => ({
+      currentTrack: s.currentTrack,
+      setPresets: s.setPresets,
+      setUrlTrack: s.setUrlTrack,
+    })),
+  );
 
   const { run: getFile } = useApi(getFileInfo);
 
@@ -53,16 +46,7 @@ export const usePlay = () => {
       await setDefaultEqualiser();
     };
 
-    const sub = emitter.addListener('onPlayerStateChanged', event => {
-      setPlayerStatus({
-        isPlaying: event.isPlaying,
-        duration: event.duration,
-      });
-    });
-
     initializePlayer();
-
-    return () => sub.remove();
   }, []);
 
   // 2. Воспроизведение / пауза при смене трека

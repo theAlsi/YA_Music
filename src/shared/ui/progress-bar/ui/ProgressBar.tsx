@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     height: 4,
-    backgroundColor: '#FFD700',
+    backgroundColor: '#ff0',
     borderRadius: 2,
   },
   thumb: {

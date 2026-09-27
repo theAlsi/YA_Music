@@ -65,5 +65,6 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     width: '100%',
     alignItems: 'center',
+    overflow: 'hidden',
   },
 });

@@ -7,7 +7,7 @@ import { MusicStoreState } from './types';
 
 export const useMusicStore = create<MusicStoreState>()(
   persist(
-    set => ({
+    (set, get) => ({
       userId: null,
       kinds: [],
       playlists: [],
@@ -17,7 +17,7 @@ export const useMusicStore = create<MusicStoreState>()(
       currentPreset: null,
       currentBand: null,
       urlTrack: null,
-      playerStatus: null,
+      currentPlaylistId: 0,
 
       setUserId: uid => set({ userId: uid }),
       setKinds: kinds => set({ kinds }),
@@ -37,7 +37,27 @@ export const useMusicStore = create<MusicStoreState>()(
           },
         })),
       setUrlTrack: urlTrack => set({ urlTrack }),
-      setPlayerStatus: status => set({ playerStatus: status }),
+      setCurrentPlaylistId: playListId =>
+        set({ currentPlaylistId: playListId }),
+      changeTrack: (next = true) => {
+        const { currentPlaylistId, playlists, currentTrack } = get();
+
+        const playlist = playlists[currentPlaylistId];
+
+        const foundTrackIndex =
+          playlist.tracks.findIndex(
+            track => String(track.id) === currentTrack?.id,
+          ) + (next ? 1 : -1);
+
+        const newIndex =
+          foundTrackIndex >= playlist.tracks.length
+            ? 0
+            : foundTrackIndex < 0
+            ? playlist.tracks.length - 1
+            : foundTrackIndex;
+
+        set({ currentTrack: playlist.tracks[newIndex].track });
+      },
     }),
     {
       name: 'ya-player-storage',
