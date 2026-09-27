@@ -6,9 +6,9 @@ import { useMusicStore } from '@entities/music';
 
 import { useSelectBand } from '@features/select-band';
 
-import { LoudnessMeter, Slider } from '@shared/components';
 import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
+import { LoudnessMeter, Slider } from '@shared/ui';
 
 import { BANDS } from '../config';
 import { EqualizerPreset } from './EqualizerPreset';

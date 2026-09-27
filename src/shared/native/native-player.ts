@@ -6,6 +6,8 @@ export interface VLCPlayerNative {
   initialize(): void;
   play(url: string): void;
   pause(): void;
+  stop(): void;
+  resume(): void;
   setEqualizerPreset(presetName: string): Promise<void>;
   setEqualizerBand(bandIndex: number, gain: number): Promise<void>;
   disableEqualizer: void;
@@ -16,6 +18,7 @@ export interface VLCPlayerNative {
   getPosition(): Promise<number>;
   getDuration(): Promise<number>;
   seek(positionMs: number): Promise<void>;
+  downloadTrack(urlString: string, toPath: string): Promise<void>;
 }
 
 export const VLCPlayer = VLCPlayerModule as VLCPlayerNative;

@@ -29,7 +29,7 @@ export function IconButton({
       onPress={onPress}
       style={({ pressed }) => [
         styles.icon,
-        { opacity: !hovered || pressed ? 0.6 : 1 },
+        { opacity: !hovered || pressed || disabled ? 0.6 : 1 },
       ]}
       disabled={disabled}
     >

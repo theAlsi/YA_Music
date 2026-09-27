@@ -1,5 +1,9 @@
 import { useEffect } from 'react';
 
+import { NativeEventEmitter, NativeModules } from 'react-native';
+
+import { useShallow } from 'zustand/shallow';
+
 import { useMusicStore } from '@entities/music';
 
 import { getFileInfo } from '@shared/api';
@@ -11,9 +15,19 @@ import {
 import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
 
+const { VLCPlayerModule } = NativeModules;
+const emitter = new NativeEventEmitter(VLCPlayerModule);
+
 export const usePlay = () => {
-  const currentTrack = useMusicStore(s => s.currentTrack);
-  const setPresets = useMusicStore(s => s.setPresets);
+  const { currentTrack, setPresets, setUrlTrack, setPlayerStatus } =
+    useMusicStore(
+      useShallow(s => ({
+        currentTrack: s.currentTrack,
+        setPresets: s.setPresets,
+        setUrlTrack: s.setUrlTrack,
+        setPlayerStatus: s.setPlayerStatus,
+      })),
+    );
 
   const { run: getFile } = useApi(getFileInfo);
 
@@ -39,7 +53,16 @@ export const usePlay = () => {
       await setDefaultEqualiser();
     };
 
+    const sub = emitter.addListener('onPlayerStateChanged', event => {
+      setPlayerStatus({
+        isPlaying: event.isPlaying,
+        duration: event.duration,
+      });
+    });
+
     initializePlayer();
+
+    return () => sub.remove();
   }, []);
 
   // 2. Воспроизведение / пауза при смене трека
@@ -56,6 +79,7 @@ export const usePlay = () => {
       const streamUrl = fileInform.result.downloadInfo.url;
 
       VLCPlayer.play(streamUrl);
+      setUrlTrack(streamUrl);
     };
 
     if (!currentTrack?.id) {

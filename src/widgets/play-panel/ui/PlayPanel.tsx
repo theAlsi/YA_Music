@@ -1,40 +1,34 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
-import { IconButton, ProgressBar } from '@shared/components';
-import { VLCPlayer } from '@shared/native';
+import { normalizedTitleTrack } from '@shared/lib';
+import { VLCPlayer, TrackDownload } from '@shared/native';
+import { IconButton, ProgressBar, TrackSmall } from '@shared/ui';
 
 export function PlayPanel() {
   const [duration, setDuration] = useState(0);
   const [ratio, setRatio] = useState(0);
   const [isDraging, setIsDraging] = useState(false);
-  const [isDuration, setIsDuration] = useState(false);
 
   const track = useMusicStore(s => s.currentTrack);
+  const urlTrack = useMusicStore(s => s.urlTrack);
+  const playerStatus = useMusicStore(s => s.playerStatus);
+
+  const isNotTrack = useMemo(() => !track, [track]);
 
   useEffect(() => {
-    if (track?.id) {
-      setDuration(track.durationMs);
-      setIsDuration(true);
+    if (playerStatus?.duration) {
+      setDuration(playerStatus.duration);
     }
-  }, [track?.id]);
+  }, [playerStatus]);
 
   useEffect(() => {
     if (isDraging || duration === 0) return;
 
     const interval = setInterval(async () => {
-      if (isDuration) {
-        const realDuration = await VLCPlayer.getDuration();
-
-        if (realDuration !== 0) {
-          setIsDuration(false);
-          setDuration(realDuration);
-        }
-      }
-
       const position = await VLCPlayer.getPosition();
 
       setRatio(position / duration);
@@ -47,6 +41,23 @@ export function PlayPanel() {
     VLCPlayer.seek(position);
   };
 
+  const handleStartStop = () => {
+    if (playerStatus?.isPlaying) {
+      VLCPlayer.pause();
+      return;
+    }
+
+    VLCPlayer.resume();
+  };
+
+  const handleDownLoadFile = async () => {
+    if (!urlTrack || !track?.title) return;
+
+    const title = normalizedTitleTrack(track.title);
+
+    TrackDownload.downloadTrack(urlTrack, title);
+  };
+
   return (
     <View style={styles.player}>
       <ProgressBar
@@ -57,41 +68,50 @@ export function PlayPanel() {
       />
 
       <View style={styles.panel}>
-        <IconButton
-          name="play-skip-back"
-          color="#fff"
-          size={24}
-          onPress={() => {
-            console.log('Press');
-          }}
-        />
+        <View style={styles.panelLeft}>
+          <TrackSmall track={track} isOneLineTitle={false} />
+        </View>
 
-        <IconButton
-          name="play-circle-outline"
-          color="#fff"
-          size={48}
-          onPress={() => {
-            console.log('Press');
-          }}
-        />
+        <View style={styles.panelCenter}>
+          <IconButton
+            name="play-skip-back"
+            color="#fff"
+            size={24}
+            onPress={() => {
+              console.log('Press');
+            }}
+          />
 
-        <IconButton
-          name="play-skip-forward"
-          color="#fff"
-          size={24}
-          onPress={() => {
-            console.log('Press');
-          }}
-        />
+          <IconButton
+            name={
+              playerStatus?.isPlaying
+                ? 'play-circle-outline'
+                : 'pause-circle-outline'
+            }
+            color="#fff"
+            size={48}
+            onPress={handleStartStop}
+          />
 
-        <IconButton
-          name="download-outline"
-          color="#fff"
-          size={24}
-          onPress={() => {
-            console.log('Press');
-          }}
-        />
+          <IconButton
+            name="play-skip-forward"
+            color="#fff"
+            size={24}
+            onPress={() => {
+              console.log('Press');
+            }}
+          />
+        </View>
+
+        <View style={styles.panelRight}>
+          <IconButton
+            name="download-outline"
+            color="#fff"
+            size={24}
+            onPress={handleDownLoadFile}
+            disabled={isNotTrack}
+          />
+        </View>
       </View>
     </View>
   );
@@ -106,8 +126,30 @@ const styles = StyleSheet.create({
   panel: {
     flex: 1,
     flexDirection: 'row',
+    paddingHorizontal: 16,
+    alignItems: 'center',
+  },
+  panelCenter: {
+    flex: 1,
+    flexDirection: 'row',
     gap: 32,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  panelRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    position: 'absolute',
+    right: 0,
+    marginRight: 16,
+  },
+  panelLeft: {
+    marginLeft: 16,
+    paddingVertical: 8,
+    position: 'absolute',
+    left: 0,
+    height: '100%',
+    width: '30%',
+    overflow: 'hidden',
   },
 });

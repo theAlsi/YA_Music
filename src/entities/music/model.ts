@@ -16,6 +16,8 @@ export const useMusicStore = create<MusicStoreState>()(
       presets: [],
       currentPreset: null,
       currentBand: null,
+      urlTrack: null,
+      playerStatus: null,
 
       setUserId: uid => set({ userId: uid }),
       setKinds: kinds => set({ kinds }),
@@ -34,6 +36,8 @@ export const useMusicStore = create<MusicStoreState>()(
             [index]: bandLevel,
           },
         })),
+      setUrlTrack: urlTrack => set({ urlTrack }),
+      setPlayerStatus: status => set({ playerStatus: status }),
     }),
     {
       name: 'ya-player-storage',

@@ -1,5 +1,10 @@
 import { Playlist, Track } from '@shared/types';
 
+export interface PlayerStatus {
+  isPlaying: boolean;
+  duration: number;
+}
+
 export interface MusicStoreState {
   userId: number | null;
   kinds: number[];
@@ -9,6 +14,8 @@ export interface MusicStoreState {
   presets: string[];
   currentPreset: string | null;
   currentBand: Record<number, number> | null;
+  urlTrack: string | null;
+  playerStatus: PlayerStatus | null;
 
   setUserId: (uid: number) => void;
   setKinds: (kinds: number[]) => void;
@@ -17,4 +24,6 @@ export interface MusicStoreState {
   setPresets: (presets: string[]) => void;
   setCurrentPreset: (preset: string | null) => void;
   setCurrentBand: (index: number, bandLevel: number) => void;
+  setUrlTrack: (url: string) => void;
+  setPlayerStatus: (status: PlayerStatus) => void;
 }
