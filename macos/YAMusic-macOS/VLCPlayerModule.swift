@@ -7,6 +7,7 @@ class VLCPlayerModule: RCTEventEmitter {
   private var player: VLCMediaPlayer?
   private var hasListeners = false
   private var lastTimeEventSent: TimeInterval = 0
+  private var didEmitEndForCurrentTrack = false
 
   override init() {
     super.init()
@@ -86,6 +87,8 @@ class VLCPlayerModule: RCTEventEmitter {
       
       let media = VLCMedia(url: url)
       
+      self.didEmitEndForCurrentTrack = false
+      
       // Устанавливаем новое медиа и запускаем
       player.media = media
       player.play()
@@ -96,6 +99,8 @@ class VLCPlayerModule: RCTEventEmitter {
   @objc
   func pause() {
     DispatchQueue.main.async {
+      self.didEmitEndForCurrentTrack = true
+      
       self.player?.pause()
     }
   }
@@ -110,7 +115,9 @@ class VLCPlayerModule: RCTEventEmitter {
   @objc
   func resume() {
       DispatchQueue.main.async {
-          self.player?.play()
+        self.didEmitEndForCurrentTrack = false
+          
+        self.player?.play()
       }
   }
 
@@ -279,6 +286,10 @@ extension VLCPlayerModule: VLCMediaPlayerDelegate {
       "time": Int(player.time.intValue),            // мс
       "duration": duration
     ])
+    
+    if !didEmitEndForCurrentTrack && !player.isPlaying && player.position >= 0.90 {
+      sendEvent(withName: "onPlayerEndReached", body: [:])
+    }
   }
 
   /// Вызывается регулярно во время воспроизведения — можно использовать для прогресс-бара
