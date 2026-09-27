@@ -6,6 +6,7 @@ class VLCPlayerModule: RCTEventEmitter {
   
   private var player: VLCMediaPlayer?
   private var hasListeners = false
+  private var lastTimeEventSent: TimeInterval = 0
 
   override init() {
     super.init()
@@ -267,14 +268,16 @@ extension VLCPlayerModule: VLCMediaPlayerDelegate {
   func mediaPlayerStateChanged(_ aNotification: Notification) {
     guard hasListeners, let player = self.player else { return }
     
-    let stateStr = stateToString(player.state)
+    let duration = Int(player.media?.length.intValue ?? 0)
     
+    let stateStr = stateToString(player.state)
+        
     sendEvent(withName: "onPlayerStateChanged", body: [
       "state": stateStr,
       "isPlaying": player.isPlaying,
       "position": player.position,                  // 0.0 ... 1.0
       "time": Int(player.time.intValue),            // мс
-      "duration": Int(player.media?.length.intValue ?? 0)
+      "duration": duration
     ])
   }
 
@@ -282,18 +285,16 @@ extension VLCPlayerModule: VLCMediaPlayerDelegate {
   func mediaPlayerTimeChanged(_ aNotification: Notification) {
     guard hasListeners, let player = self.player else { return }
     
+    let now = Date().timeIntervalSince1970
+    if now - lastTimeEventSent < 0.25 { return } // не чаще 4 раз в секунду
+    lastTimeEventSent = now
+    
     sendEvent(withName: "onPlayerTimeChanged", body: [
       "time": Int(player.time.intValue),             // мс
       "duration": Int(player.media?.length.intValue ?? 0),
       "position": player.position,                   // 0.0 ... 1.0
       "remaining": Int(player.remainingTime?.intValue ?? 0) // мс до конца
     ])
-  }
-
-  /// Трек завершён
-  func mediaPlayerEndReached(_ aNotification: Notification!) {
-    guard hasListeners else { return }
-    sendEvent(withName: "onPlayerEndReached", body: [:])
   }
 
   /// Ошибка воспроизведения (некоторые версии VLCKit вызывают этот метод)
