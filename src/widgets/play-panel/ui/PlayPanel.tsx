@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useMusicStore } from '@entities/music';
 
 import { normalizedTitleTrack } from '@shared/lib';
-import { VLCPlayer, TrackDownload } from '@shared/native';
+import { VLCPlayer, TrackDownload, VLCPlayerEmitter } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
 import { IconButton, ProgressBar, TrackSmall } from '@shared/ui';
 
@@ -25,17 +25,19 @@ export function PlayPanel() {
   const isNotTrack = useMemo(() => !track, [track]);
 
   useEffect(() => {
+    const subEnd = VLCPlayerEmitter.addListener('onPlayerEndReached', () => {
+      changeTrack();
+    });
+
+    return () => {
+      subEnd.remove();
+    };
+  }, []);
+
+  useEffect(() => {
     if (status?.duration) {
       setDuration(status.duration);
     }
-
-    // При воспроизведении устанавливаем признак в false (если нажимаем паузу руками, то isHandlePause = true)
-    // if (status?.isPlaying) isHandlePause.current = false;
-
-    // if (!status?.isPlaying && !isHandlePause.current) {
-    //   // Переключаем трэк по переходе воспроизведения в паузу
-    //   changeTrack();
-    // }
   }, [status?.isPlaying]);
 
   useEffect(() => {
