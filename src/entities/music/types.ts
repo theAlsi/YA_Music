@@ -1,5 +1,9 @@
 import { Playlist, Track } from '@shared/types';
 
+export type SequenceStatus = {
+  shuffle?: boolean;
+  repeat?: boolean;
+};
 export interface MusicStoreState {
   userId: number | null;
   kinds: number[];
@@ -11,6 +15,7 @@ export interface MusicStoreState {
   currentBand: Record<number, number> | null;
   urlTrack: string | null;
   currentPlaylistId: number;
+  sequenceStatus: SequenceStatus | null;
 
   setUserId: (uid: number) => void;
   setKinds: (kinds: number[]) => void;
@@ -21,5 +26,6 @@ export interface MusicStoreState {
   setCurrentBand: (index: number, bandLevel: number) => void;
   setUrlTrack: (url: string) => void;
   setCurrentPlaylistId: (playListId: number) => void;
-  changeTrack: (next?: boolean) => void;
+  changeTrack: (next?: boolean, isShuffle?: boolean) => void;
+  setSequenceStatus: (key: keyof SequenceStatus, value: boolean) => void;
 }

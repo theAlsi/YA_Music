@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
+import { useShallow } from 'zustand/shallow';
+
 import { useMusicStore } from '@entities/music';
 
 import { normalizedTitleTrack } from '@shared/lib';
@@ -9,30 +11,46 @@ import { VLCPlayer, TrackDownload, VLCPlayerEmitter } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
 import { IconButton, ProgressBar, TrackSmall } from '@shared/ui';
 
+import { PlayPanelControl } from './PlayPanelControl';
+
 export function PlayPanel() {
   const { status, position } = usePlayer();
 
-  const isHandlePause = useRef(true);
+  const repeatRef = useRef(false);
+  const shuffleRef = useRef(false);
 
   const [duration, setDuration] = useState(0);
   const [ratio, setRatio] = useState(0);
   const [isDraging, setIsDraging] = useState(false);
 
-  const track = useMusicStore(s => s.currentTrack);
-  const urlTrack = useMusicStore(s => s.urlTrack);
-  const changeTrack = useMusicStore(s => s.changeTrack);
+  const { track, urlTrack, changeTrack, sequenceStatus } = useMusicStore(
+    useShallow(s => ({
+      track: s.currentTrack,
+      urlTrack: s.urlTrack,
+      changeTrack: s.changeTrack,
+      sequenceStatus: s.sequenceStatus,
+    })),
+  );
 
   const isNotTrack = useMemo(() => !track, [track]);
 
   useEffect(() => {
     const subEnd = VLCPlayerEmitter.addListener('onPlayerEndReached', () => {
-      changeTrack();
+      if (repeatRef.current) changeTrack(true, shuffleRef.current);
     });
 
     return () => {
       subEnd.remove();
     };
   }, []);
+
+  useEffect(() => {
+    repeatRef.current = Boolean(sequenceStatus?.repeat);
+  }, [sequenceStatus?.repeat]);
+
+  useEffect(() => {
+    shuffleRef.current = Boolean(sequenceStatus?.shuffle);
+  }, [sequenceStatus?.shuffle]);
 
   useEffect(() => {
     if (status?.duration) {
@@ -48,17 +66,6 @@ export function PlayPanel() {
 
   const handleNewPosition = (seek: number) => {
     VLCPlayer.seek(seek);
-  };
-
-  const handleStartStop = () => {
-    if (status?.isPlaying) {
-      isHandlePause.current = true;
-
-      VLCPlayer.pause();
-      return;
-    }
-
-    VLCPlayer.resume();
   };
 
   const handleDownLoadFile = async () => {
@@ -83,30 +90,7 @@ export function PlayPanel() {
           <TrackSmall track={track} isOneLineTitle={false} />
         </View>
 
-        <View style={styles.panelCenter}>
-          <IconButton
-            name="play-skip-back"
-            color="#fff"
-            size={24}
-            onPress={() => changeTrack(false)}
-          />
-
-          <IconButton
-            name={
-              status?.isPlaying ? 'pause-circle-outline' : 'play-circle-outline'
-            }
-            color="#ff0"
-            size={48}
-            onPress={handleStartStop}
-          />
-
-          <IconButton
-            name="play-skip-forward"
-            color="#fff"
-            size={24}
-            onPress={changeTrack}
-          />
-        </View>
+        <PlayPanelControl isShuffle={Boolean(sequenceStatus?.shuffle)} />
 
         <View style={styles.panelRight}>
           <IconButton
@@ -133,13 +117,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 16,
     alignItems: 'center',
-  },
-  panelCenter: {
-    flex: 1,
-    flexDirection: 'row',
-    gap: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   panelRight: {
     flexDirection: 'row',

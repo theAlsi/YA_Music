@@ -1,0 +1,101 @@
+import { useEffect, useState } from 'react';
+
+import { StyleSheet, View } from 'react-native';
+
+import { useMusicStore, SequenceStatus } from '@entities/music';
+
+import { VLCPlayer } from '@shared/native';
+import { usePlayer } from '@shared/player-context';
+import { getFieldFromStorage } from '@shared/storage';
+import { IconButton } from '@shared/ui';
+
+interface PlayPanelControlProps {
+  isShuffle: boolean;
+}
+
+export function PlayPanelControl({ isShuffle }: PlayPanelControlProps) {
+  const { status } = usePlayer();
+
+  const changeTrack = useMusicStore(s => s.changeTrack);
+  const setSequenceStatus = useMusicStore(s => s.setSequenceStatus);
+
+  const [sequence, setSequence] = useState<SequenceStatus | null>(null);
+
+  useEffect(() => {
+    const loadStatus = async () => {
+      const sequenceStorage = (await getFieldFromStorage(
+        'sequenceStatus',
+      )) as SequenceStatus;
+
+      setSequence(sequenceStorage);
+    };
+
+    loadStatus();
+  }, []);
+
+  const handleStartStop = () => {
+    if (status?.isPlaying) {
+      VLCPlayer.pause();
+
+      return;
+    }
+
+    VLCPlayer.resume();
+  };
+
+  const handleSetSequence = (key: keyof SequenceStatus) => {
+    setSequence(prev => ({ ...prev, [key]: !sequence?.[key] }));
+    setSequenceStatus(key, !sequence?.[key]);
+  };
+
+  return (
+    <View style={styles.panelCenter}>
+      <IconButton
+        name="shuffle-outline"
+        color={sequence?.shuffle ? '#ff0' : '#fff'}
+        size={24}
+        onPress={() => handleSetSequence('shuffle')}
+      />
+
+      <IconButton
+        name="play-skip-back"
+        color="#fff"
+        size={24}
+        onPress={() => changeTrack(false, isShuffle)}
+      />
+
+      <IconButton
+        name={
+          status?.isPlaying ? 'pause-circle-outline' : 'play-circle-outline'
+        }
+        color="#ff0"
+        size={48}
+        onPress={handleStartStop}
+      />
+
+      <IconButton
+        name="play-skip-forward"
+        color="#fff"
+        size={24}
+        onPress={() => changeTrack(true, isShuffle)}
+      />
+
+      <IconButton
+        name="repeat-outline"
+        color={sequence?.repeat ? '#ff0' : '#fff'}
+        size={24}
+        onPress={() => handleSetSequence('repeat')}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  panelCenter: {
+    flex: 1,
+    flexDirection: 'row',
+    gap: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
