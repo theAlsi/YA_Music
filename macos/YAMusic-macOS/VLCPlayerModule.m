@@ -6,6 +6,8 @@
 RCT_EXTERN_METHOD(initialize)
 RCT_EXTERN_METHOD(play:(NSString *)urlString)
 RCT_EXTERN_METHOD(pause)
+RCT_EXTERN_METHOD(stop)
+RCT_EXTERN_METHOD(resume)
 RCT_EXTERN_METHOD(setEqualizerPreset:(NSString *)presetName)
 RCT_EXTERN_METHOD(setEqualizerBand:(NSInteger *)bandIndex gain:(float *)gain)
 RCT_EXTERN_METHOD(disableEqualizer)

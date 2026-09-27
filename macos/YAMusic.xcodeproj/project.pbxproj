@@ -35,6 +35,8 @@
 		FA5C6CEF30682269007B7126 /* Octicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FA5C6CDB30682269007B7126 /* Octicons.ttf */; };
 		FA5C6CF030682269007B7126 /* SimpleLineIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FA5C6CDC30682269007B7126 /* SimpleLineIcons.ttf */; };
 		FA5C6CF130682269007B7126 /* Zocial.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FA5C6CDD30682269007B7126 /* Zocial.ttf */; };
+		FA93A18A306923830044374A /* TrackDownloaderModule.m in Sources */ = {isa = PBXBuildFile; fileRef = FA93A189306923830044374A /* TrackDownloaderModule.m */; };
+		FA93A18C306924E90044374A /* TrackDownloaderModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA93A18B306924E90044374A /* TrackDownloaderModule.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -73,6 +75,8 @@
 		FA5C6CDB30682269007B7126 /* Octicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Octicons.ttf; sourceTree = "<group>"; };
 		FA5C6CDC30682269007B7126 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = SimpleLineIcons.ttf; sourceTree = "<group>"; };
 		FA5C6CDD30682269007B7126 /* Zocial.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Zocial.ttf; sourceTree = "<group>"; };
+		FA93A189306923830044374A /* TrackDownloaderModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TrackDownloaderModule.m; sourceTree = "<group>"; };
+		FA93A18B306924E90044374A /* TrackDownloaderModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackDownloaderModule.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -115,6 +119,8 @@
 				514201592437B4B40078DB4F /* YAMusic.entitlements */,
 				FA5C6B193065ACE9007B7126 /* VLCPlayerModule.swift */,
 				FA5C6B1B3065AD17007B7126 /* VLCPlayerModule.m */,
+				FA93A189306923830044374A /* TrackDownloaderModule.m */,
+				FA93A18B306924E90044374A /* TrackDownloaderModule.swift */,
 			);
 			path = "YAMusic-macOS";
 			sourceTree = "<group>";
@@ -421,6 +427,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				514201582437B4B40078DB4F /* main.m in Sources */,
+				FA93A18A306923830044374A /* TrackDownloaderModule.m in Sources */,
+				FA93A18C306924E90044374A /* TrackDownloaderModule.swift in Sources */,
 				5142014D2437B4B30078DB4F /* AppDelegate.mm in Sources */,
 				FA5C6B1C3065AD17007B7126 /* VLCPlayerModule.m in Sources */,
 				FA5C6B1A3065ACE9007B7126 /* VLCPlayerModule.swift in Sources */,
@@ -502,6 +510,7 @@
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
 				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				INFOPLIST_FILE = "YAMusic-macos/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
@@ -537,6 +546,7 @@
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
 				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				INFOPLIST_FILE = "YAMusic-macos/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;

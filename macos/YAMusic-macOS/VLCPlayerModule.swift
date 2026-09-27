@@ -23,7 +23,13 @@ class VLCPlayerModule: RCTEventEmitter {
   }
 
   override func supportedEvents() -> [String]! {
-    return ["onLoudnessUpdate"]
+    return [
+      "onLoudnessUpdate",
+      "onPlayerStateChanged",
+      "onPlayerTimeChanged",
+      "onPlayerEndReached",
+      "onPlayerError"
+    ]
   }
 
   override func startObserving() { hasListeners = true }
@@ -57,7 +63,10 @@ class VLCPlayerModule: RCTEventEmitter {
         return
       }
       
-      self.player = VLCMediaPlayer()
+      let player = VLCMediaPlayer()
+      player.delegate = self
+      self.player = player
+      
       print("VLC плеер инициализирован")
     }
   }
@@ -88,6 +97,20 @@ class VLCPlayerModule: RCTEventEmitter {
     DispatchQueue.main.async {
       self.player?.pause()
     }
+  }
+  
+  @objc
+  func stop() {
+    DispatchQueue.main.async {
+      self.player?.stop()
+    }
+  }
+  
+  @objc
+  func resume() {
+      DispatchQueue.main.async {
+          self.player?.play()
+      }
   }
 
   @objc
@@ -209,5 +232,75 @@ class VLCPlayerModule: RCTEventEmitter {
           player.time = time
           resolve(nil)
       }
+  }
+  
+  // Получение статуса VLC
+  @objc
+  func getState(_ resolve: @escaping RCTPromiseResolveBlock,
+                rejecter reject: @escaping RCTPromiseRejectBlock) {
+    guard let player = self.player else {
+      resolve("stopped")
+      return
+    }
+    
+    resolve(stateToString(player.state))
+  }
+  private func stateToString(_ state: VLCMediaPlayerState) -> String {
+      switch state {
+      case .stopped:    return "stopped"
+      case .opening:    return "opening"
+      case .buffering:  return "buffering"
+      case .playing:    return "playing"
+      case .paused:     return "paused"
+      case .ended:      return "ended"
+      case .error:      return "error"
+      @unknown default: return "unknown"
+    }
+  }
+}
+
+// MARK: - VLCMediaPlayerDelegate
+
+extension VLCPlayerModule: VLCMediaPlayerDelegate {
+
+  /// Вызывается при любом изменении состояния плеера
+  func mediaPlayerStateChanged(_ aNotification: Notification) {
+    guard hasListeners, let player = self.player else { return }
+    
+    let stateStr = stateToString(player.state)
+    
+    sendEvent(withName: "onPlayerStateChanged", body: [
+      "state": stateStr,
+      "isPlaying": player.isPlaying,
+      "position": player.position,                  // 0.0 ... 1.0
+      "time": Int(player.time.intValue),            // мс
+      "duration": Int(player.media?.length.intValue ?? 0)
+    ])
+  }
+
+  /// Вызывается регулярно во время воспроизведения — можно использовать для прогресс-бара
+  func mediaPlayerTimeChanged(_ aNotification: Notification) {
+    guard hasListeners, let player = self.player else { return }
+    
+    sendEvent(withName: "onPlayerTimeChanged", body: [
+      "time": Int(player.time.intValue),             // мс
+      "duration": Int(player.media?.length.intValue ?? 0),
+      "position": player.position,                   // 0.0 ... 1.0
+      "remaining": Int(player.remainingTime?.intValue ?? 0) // мс до конца
+    ])
+  }
+
+  /// Трек завершён
+  func mediaPlayerEndReached(_ aNotification: Notification!) {
+    guard hasListeners else { return }
+    sendEvent(withName: "onPlayerEndReached", body: [:])
+  }
+
+  /// Ошибка воспроизведения (некоторые версии VLCKit вызывают этот метод)
+  func mediaPlayerEncounteredError(_ aNotification: Notification!) {
+    guard hasListeners else { return }
+    sendEvent(withName: "onPlayerError", body: [
+      "message": "VLC encountered an error"
+    ])
   }
 }
