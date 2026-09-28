@@ -10,9 +10,8 @@ import { PlayListItem } from './PlayListItem';
 import { PlayListItemsProps } from '../types';
 
 export function PlayList() {
-  const { playlists } = useLoadPlaylist();
+  const { playlists, currentPlaylistIndex, onLoadPlaylist } = useLoadPlaylist();
 
-  //   console.log(playlists);
   const playlistsItem = useMemo(() => {
     const items = playlists.map<PlayListItemsProps>(list => ({
       id: list.uid,
@@ -29,7 +28,13 @@ export function PlayList() {
       <FlatList
         horizontal
         data={playlistsItem}
-        renderItem={({ item }) => <PlayListItem playlist={item} />}
+        renderItem={({ item }) => (
+          <PlayListItem
+            playlist={item}
+            currentPlaylistIndex={currentPlaylistIndex}
+            onClickPlaylist={onLoadPlaylist}
+          />
+        )}
       />
     </View>
   );
@@ -43,10 +48,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     height: 130,
     flexDirection: 'row',
-  },
-  wrapperAdd: {
-    height: '100%',
-    aspectRatio: 1 / 1,
-    borderWidth: 1,
   },
 });

@@ -1,3 +1,5 @@
+import { Track } from './track';
+
 export interface StationId {
   type: string;
   tag: string;
@@ -96,3 +98,25 @@ export interface RotorDashboard {
   pumpkin: boolean;
   stations: StationsItem[];
 }
+
+export type SequenceItem = {
+  type: string;
+  track: Track;
+  liked: boolean;
+  trackParameters: {
+    bpm: number;
+    hue: number;
+    energy: number;
+  };
+};
+
+export type StationTracksResult = {
+  id: {
+    type: string;
+    tag: string;
+  };
+  sequence: SequenceItem[];
+  batchId: string;
+  pumpkin: boolean;
+  radioSessionId: string;
+};

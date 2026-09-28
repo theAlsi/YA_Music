@@ -3,6 +3,7 @@ import type {
   Playlist,
   RotorDashboard,
   ServiseResult,
+  StationTracksResult,
   TrackDownloadInfo,
   TrackFileInfo,
 } from '@shared/types';
@@ -61,7 +62,13 @@ export const getRotorDashboard = (signal?: AbortSignal) =>
     .get<ServiseResult<RotorDashboard>>('/rotor/stations/dashboard', { signal })
     .then(r => r.data);
 
-export const getRotorById = (signal?: AbortSignal, stationId?: string) =>
+export const getStationByIdService = (
+  signal?: AbortSignal,
+  stationId?: string,
+) =>
   apiClient
-    .get(`/rotor/station/${stationId}/tracks`, { signal })
+    .get<ServiseResult<StationTracksResult>>(
+      `/rotor/station/${stationId}/tracks`,
+      { signal },
+    )
     .then(r => r.data);

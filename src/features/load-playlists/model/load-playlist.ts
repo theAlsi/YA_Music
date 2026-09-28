@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useShallow } from 'zustand/shallow';
 
@@ -13,14 +13,25 @@ interface UseLoadPlaylist {
   playlists: Playlist[];
   isLoading: boolean;
   error: Error | null;
+  currentPlaylistIndex: string | null;
+  onLoadPlaylist: (playListId: number) => void;
 }
 
 export const useLoadPlaylist = (): UseLoadPlaylist => {
-  const { setUserId, setKinds, setPlaylist, playlists } = useMusicStore(
+  const {
+    setUserId,
+    setKinds,
+    sourceDefault,
+    setSourceDefault,
+    setPlaylists,
+    playlists,
+  } = useMusicStore(
     useShallow(s => ({
       setUserId: s.setUserId,
       setKinds: s.setKinds,
-      setPlaylist: s.setPlaylist,
+      sourceDefault: s.sourceDefault,
+      setSourceDefault: s.setSourceDefault,
+      setPlaylists: s.setPlaylist,
       playlists: s.playlists,
     })),
   );
@@ -32,6 +43,11 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
   const { run: getAccount } = useApi(getAccountSettings);
   const { run: getPlaylists } = useApi(getUserPlaylistsByIds);
   const { run: getKinds } = useApi(getPlaylistsKinds);
+
+  const currentPlaylistIndex = useMemo(
+    () => (sourceDefault?.source === 'playlist' ? sourceDefault.id : null),
+    [sourceDefault],
+  );
 
   const loadPlaylists = useCallback(async () => {
     setIsLoading(true);
@@ -74,7 +90,7 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
         return;
       }
 
-      setPlaylist(playlistsResult.result);
+      setPlaylists(playlistsResult.result);
     } catch (err) {
       if (mountedRef.current) {
         setError(err instanceof Error ? err : new Error('Неизвестная ошибка'));
@@ -84,7 +100,7 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
         setIsLoading(false);
       }
     }
-  }, [setUserId, setKinds, setPlaylist]);
+  }, [setUserId, setKinds]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -95,9 +111,23 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
     };
   }, [loadPlaylists]);
 
+  const onLoadPlaylist = useCallback(
+    (playListId: number) => {
+      if (playListId === 0) return;
+
+      setSourceDefault({
+        source: 'playlist',
+        id: String(playListId),
+      });
+    },
+    [playlists],
+  );
+
   return {
     playlists,
     isLoading,
     error,
+    currentPlaylistIndex,
+    onLoadPlaylist,
   };
 };

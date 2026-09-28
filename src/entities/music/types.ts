@@ -4,7 +4,15 @@ export type SequenceStatus = {
   shuffle?: boolean;
   repeat?: boolean;
 };
+
+export type Source = 'playlist' | 'station';
+
+export interface SourceDefault {
+  source: Source;
+  id: string;
+}
 export interface MusicStoreState {
+  sourceDefault: SourceDefault | null;
   userId: number | null;
   kinds: number[];
   playlists: Playlist[];
@@ -14,9 +22,10 @@ export interface MusicStoreState {
   currentPreset: string | null;
   currentBand: Record<number, number> | null;
   urlTrack: string | null;
-  currentPlaylistId: number;
   sequenceStatus: SequenceStatus | null;
+  tracks: Track[];
 
+  setSourceDefault: (source: SourceDefault) => void;
   setUserId: (uid: number) => void;
   setKinds: (kinds: number[]) => void;
   setPlaylist: (playlists: Playlist[]) => void;
@@ -25,7 +34,7 @@ export interface MusicStoreState {
   setCurrentPreset: (preset: string | null) => void;
   setCurrentBand: (index: number, bandLevel: number) => void;
   setUrlTrack: (url: string) => void;
-  setCurrentPlaylistId: (playListId: number) => void;
   changeTrack: (next?: boolean, isShuffle?: boolean) => void;
   setSequenceStatus: (key: keyof SequenceStatus, value: boolean) => void;
+  setTracks: (tracks: Track[]) => void;
 }

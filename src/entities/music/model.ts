@@ -18,8 +18,9 @@ export const useMusicStore = create<MusicStoreState>()(
       currentPreset: null,
       currentBand: null,
       urlTrack: null,
-      currentPlaylistId: 0,
       sequenceStatus: null,
+      sourceDefault: null,
+      tracks: [],
 
       setUserId: uid => set({ userId: uid }),
       setKinds: kinds => set({ kinds }),
@@ -39,14 +40,10 @@ export const useMusicStore = create<MusicStoreState>()(
           },
         })),
       setUrlTrack: urlTrack => set({ urlTrack }),
-      setCurrentPlaylistId: playListId =>
-        set({ currentPlaylistId: playListId }),
       changeTrack: (next = true, isShuffle = false) => {
-        const { currentPlaylistId, playlists, currentTrack } = get();
+        const { tracks, currentTrack } = get();
 
-        const playlist = playlists[currentPlaylistId];
-
-        const foundTrackIndex = playlist.tracks.findIndex(
+        const foundTrackIndex = tracks.findIndex(
           track => String(track.id) === currentTrack?.id,
         );
 
@@ -54,21 +51,21 @@ export const useMusicStore = create<MusicStoreState>()(
 
         if (isShuffle) {
           // Если включено перемешивание, то получаем случайнок число от 0 до количества треков, кроме найденного
-          newIndex = randomExcept(playlist.tracks.length, foundTrackIndex);
+          newIndex = randomExcept(tracks.length, foundTrackIndex);
         } else {
           // Выбираем следующий трек (если next - true) или предыдущий (если next - false)
           const newTrackIndex = foundTrackIndex + (next ? 1 : -1);
 
           // Просто если больше количества трэков, берем 0, если меньше 0, то последний
           newIndex =
-            newTrackIndex >= playlist.tracks.length
+            newTrackIndex >= tracks.length
               ? 0
               : newTrackIndex < 0
-              ? playlist.tracks.length - 1
+              ? tracks.length - 1
               : newTrackIndex;
         }
 
-        set({ currentTrack: playlist.tracks[newIndex].track });
+        set({ currentTrack: tracks[newIndex] });
       },
       setSequenceStatus: (key, value) =>
         set(state => ({
@@ -77,6 +74,8 @@ export const useMusicStore = create<MusicStoreState>()(
             [key]: value,
           },
         })),
+      setSourceDefault: source => set({ sourceDefault: source }),
+      setTracks: tracks => set({ tracks }),
     }),
     {
       name: 'ya-player-storage',
@@ -85,6 +84,7 @@ export const useMusicStore = create<MusicStoreState>()(
         currentBand: state.currentBand,
         currentPreset: state.currentPreset,
         sequenceStatus: state.sequenceStatus,
+        sourceDefault: state.sourceDefault,
       }),
     },
   ),

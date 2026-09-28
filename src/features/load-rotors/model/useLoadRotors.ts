@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+import { useMusicStore } from '@entities/music';
 
 import { getRotorDashboard } from '@shared/api';
 import { useApi } from '@shared/lib';
@@ -8,16 +10,26 @@ interface UseLoadRotors {
   stations: StationsItem[];
   isLoading: boolean;
   error: Error | null;
+  currentStationIndex: string | null;
+  onLoadStation: (stationId: string) => void;
 }
 
 export const useLoadRotors = (): UseLoadRotors => {
   const mountedRef = useRef(true);
+
+  const sourceDefault = useMusicStore(s => s.sourceDefault);
+  const setSourceDefault = useMusicStore(s => s.setSourceDefault);
 
   const [stations, setStations] = useState<StationsItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
   const { run: getRotors } = useApi(getRotorDashboard);
+
+  const currentStationIndex = useMemo(
+    () => (sourceDefault?.source === 'station' ? sourceDefault.id : null),
+    [sourceDefault],
+  );
 
   const loadRotors = useCallback(async () => {
     setIsLoading(true);
@@ -42,6 +54,13 @@ export const useLoadRotors = (): UseLoadRotors => {
     }
   }, [getRotors]);
 
+  const onLoadStation = useCallback((stationId: string) => {
+    setSourceDefault({
+      source: 'station',
+      id: stationId,
+    });
+  }, []);
+
   useEffect(() => {
     mountedRef.current = true;
     loadRotors();
@@ -55,5 +74,7 @@ export const useLoadRotors = (): UseLoadRotors => {
     stations,
     isLoading,
     error,
+    currentStationIndex,
+    onLoadStation,
   };
 };

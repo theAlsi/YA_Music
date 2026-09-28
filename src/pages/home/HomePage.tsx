@@ -1,8 +1,4 @@
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
-
-import { useMusicStore } from '@entities/music';
-
-// import { useLoadPlaylist } from '@features/load-playlists';
+import { StyleSheet, View } from 'react-native';
 
 import { Equalizer } from '@widgets/equalizer';
 import { PlayPanel } from '@widgets/play-panel';
@@ -13,15 +9,9 @@ import { TrackList } from '@widgets/tracklist';
 import { BACKGROUND_BASE } from '@shared/theme';
 
 export function HomePage() {
-  const playlists = useMusicStore(s => s.playlists);
-
   return (
     <View style={styles.container}>
-      {playlists.length ? (
-        <TrackList playlist={playlists[0]} />
-      ) : (
-        <ActivityIndicator size="large" />
-      )}
+      <TrackList />
 
       <View style={styles.wrapperAdditional}>
         <Rotors />

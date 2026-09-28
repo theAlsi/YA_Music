@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
 
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import {
+  COLOR_ACTIVE,
   COLOR_BUTTON,
   COLOR_TEXT_BASE,
   COLOR_TEXT_SECONDARY,
@@ -14,32 +15,56 @@ import { PlayListItemsProps } from '../types';
 
 interface PlayListItemProps {
   playlist: PlayListItemsProps;
+  currentPlaylistIndex: string | null;
+  onClickPlaylist?: (playlistId: number) => void;
 }
 
-export function PlayListItem({ playlist }: PlayListItemProps) {
+export function PlayListItem({
+  playlist,
+  currentPlaylistIndex,
+  onClickPlaylist,
+}: PlayListItemProps) {
   const image = useMemo(
     () => `https://${playlist?.ogImage?.replace('%%', DEFAULT_SIZE_AVATAR)}`,
     [playlist?.ogImage],
   );
 
-  return playlist.id !== 0 ? (
-    <View style={styles.wrapperItem}>
-      <View style={styles.wrapperImage}>
-        <Image source={{ uri: image }} style={styles.image} />
-      </View>
+  const isActive = useMemo(
+    () => currentPlaylistIndex === String(playlist.id),
+    [currentPlaylistIndex],
+  );
 
-      <View style={styles.wrapperText}>
-        <Text style={styles.textTitle}>{playlist.title}</Text>
+  const activeStyle = {
+    ...styles.wrapperItem,
+    borderColor: isActive ? COLOR_ACTIVE : COLOR_BUTTON,
+  };
 
-        <Text style={styles.textCount}>{playlist.countTracks} треков</Text>
-      </View>
-    </View>
-  ) : (
-    <View style={styles.wrapperAdd}>
-      <Text style={styles.textPlus}>+</Text>
+  const handleClickPlaylist = () => {
+    onClickPlaylist?.(playlist.id);
+  };
 
-      <Text style={styles.textNew}>{playlist.title}</Text>
-    </View>
+  return (
+    <Pressable onPress={handleClickPlaylist}>
+      {playlist.id !== 0 ? (
+        <View style={activeStyle}>
+          <View style={styles.wrapperImage}>
+            <Image source={{ uri: image }} style={styles.image} />
+          </View>
+
+          <View style={styles.wrapperText}>
+            <Text style={styles.textTitle}>{playlist.title}</Text>
+
+            <Text style={styles.textCount}>{playlist.countTracks} треков</Text>
+          </View>
+        </View>
+      ) : (
+        <View style={styles.wrapperNew}>
+          <Text style={styles.textPlus}>+</Text>
+
+          <Text style={styles.textNew}>{playlist.title}</Text>
+        </View>
+      )}
+    </Pressable>
   );
 }
 
@@ -53,6 +78,7 @@ const styles = StyleSheet.create({
     padding: 8,
     gap: 16,
     cursor: 'pointer',
+    borderWidth: 3,
   },
   wrapperImage: {
     height: '100%',
@@ -74,7 +100,7 @@ const styles = StyleSheet.create({
     color: COLOR_TEXT_SECONDARY,
     fontSize: 10,
   },
-  wrapperAdd: {
+  wrapperNew: {
     borderWidth: 2,
     borderRadius: RADIUS_PANEL,
     borderStyle: 'dashed',
@@ -84,6 +110,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 32,
     cursor: 'pointer',
+    height: '100%',
   },
   textNew: {
     color: COLOR_TEXT_SECONDARY,
