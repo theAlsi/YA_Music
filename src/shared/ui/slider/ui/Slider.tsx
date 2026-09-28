@@ -11,6 +11,7 @@ import {
 
 import {
   COLOR_ACTIVE,
+  COLOR_BUTTON,
   COLOR_TEXT_BASE,
   COLOR_TEXT_SECONDARY,
 } from '@shared/theme';
@@ -139,7 +140,7 @@ const styles = StyleSheet.create({
   track: {
     flex: 1,
     width: 6,
-    backgroundColor: '#2a3550',
+    backgroundColor: COLOR_BUTTON,
     borderRadius: 2,
     justifyContent: 'center',
     alignItems: 'center',

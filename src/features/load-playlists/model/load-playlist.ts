@@ -4,12 +4,7 @@ import { useShallow } from 'zustand/shallow';
 
 import { useMusicStore } from '@entities/music';
 
-import {
-  getPlaylistsKinds,
-  getRotor,
-  getRotorById,
-  getUserPlaylistsByIds,
-} from '@shared/api';
+import { getPlaylistsKinds, getUserPlaylistsByIds } from '@shared/api';
 import { getAccountSettings } from '@shared/api';
 import { useApi } from '@shared/lib';
 import { Playlist } from '@shared/types';
@@ -37,9 +32,6 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
   const { run: getAccount } = useApi(getAccountSettings);
   const { run: getPlaylists } = useApi(getUserPlaylistsByIds);
   const { run: getKinds } = useApi(getPlaylistsKinds);
-
-  const { run: getRotors } = useApi(getRotor);
-  const { run: getRotor1 } = useApi(getRotorById);
 
   const loadPlaylists = useCallback(async () => {
     setIsLoading(true);
@@ -83,9 +75,6 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
       }
 
       setPlaylist(playlistsResult.result);
-
-      console.log(await getRotors());
-      console.log(await getRotor1('genre:allrock'));
     } catch (err) {
       if (mountedRef.current) {
         setError(err instanceof Error ? err : new Error('Неизвестная ошибка'));

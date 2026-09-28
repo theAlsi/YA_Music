@@ -31,4 +31,5 @@ export interface Playlist {
   visibility: 'public' | 'private';
   likesCount: number;
   tracks: Array<TrackItem>;
+  backgroundImageUrl?: string;
 }

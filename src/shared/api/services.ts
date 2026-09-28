@@ -1,6 +1,7 @@
 import type {
   Account,
   Playlist,
+  RotorDashboard,
   ServiseResult,
   TrackDownloadInfo,
   TrackFileInfo,
@@ -55,8 +56,10 @@ export const getFileInfo = (signal?: AbortSignal, params?: any) =>
     })
     .then(r => r.data);
 
-export const getRotor = (signal?: AbortSignal) =>
-  apiClient.get('/rotor/stations/dashboard', { signal }).then(r => r.data);
+export const getRotorDashboard = (signal?: AbortSignal) =>
+  apiClient
+    .get<ServiseResult<RotorDashboard>>('/rotor/stations/dashboard', { signal })
+    .then(r => r.data);
 
 export const getRotorById = (signal?: AbortSignal, stationId?: string) =>
   apiClient

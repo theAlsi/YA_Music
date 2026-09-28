@@ -1,37 +1,33 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { useLoadPlaylist } from '@features/load-playlists';
+import { useMusicStore } from '@entities/music';
+
+// import { useLoadPlaylist } from '@features/load-playlists';
 
 import { Equalizer } from '@widgets/equalizer';
 import { PlayPanel } from '@widgets/play-panel';
 import { PlayList } from '@widgets/playlist';
+import { Rotors } from '@widgets/rotor';
+import { TrackList } from '@widgets/tracklist';
 
 import { BACKGROUND_BASE } from '@shared/theme';
 
 export function HomePage() {
-  const { playlists, isLoading, error } = useLoadPlaylist();
-
-  if (isLoading) {
-    return (
-      <View style={styles.container}>
-        <ActivityIndicator size="large" />
-      </View>
-    );
-  }
-
-  if (error) {
-    return (
-      <View style={styles.container}>
-        <Text style={styles.error}>{error.message}</Text>
-      </View>
-    );
-  }
+  const playlists = useMusicStore(s => s.playlists);
 
   return (
     <View style={styles.container}>
-      {playlists.length && <PlayList playlist={playlists[0]} />}
+      {playlists.length ? (
+        <TrackList playlist={playlists[0]} />
+      ) : (
+        <ActivityIndicator size="large" />
+      )}
 
       <View style={styles.wrapperAdditional}>
+        <Rotors />
+
+        <PlayList />
+
         <View style={styles.fullInform} />
 
         <Equalizer />

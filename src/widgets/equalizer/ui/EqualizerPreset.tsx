@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useSelectBand } from '@features/select-band';
 
-import { COLOR_ACTIVE } from '@shared/theme';
+import { COLOR_ACTIVE, COLOR_BUTTON } from '@shared/theme';
 
 import { PresetsTranslate } from '../config';
 
@@ -27,7 +27,7 @@ export function EqualizerPreset({ preset }: EqualizerPresetProps) {
 
   const wrapperStyle = {
     ...styles.wrapper,
-    backgroundColor: isActive ? COLOR_ACTIVE : '#2a3550',
+    backgroundColor: isActive ? COLOR_ACTIVE : COLOR_BUTTON,
   };
 
   const handleClickPreset = () => {

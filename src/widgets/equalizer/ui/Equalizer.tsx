@@ -92,7 +92,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   presets: {
-    paddingHorizontal: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
   },
   equalizer: {
     flex: 1,

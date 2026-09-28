@@ -3,3 +3,5 @@ export const BACKGROUND_SURFACE = '#1a2235';
 export const COLOR_ACTIVE = '#3882f6';
 export const COLOR_TEXT_BASE = '#e6eaf2';
 export const COLOR_TEXT_SECONDARY = '#9aa4c0';
+export const RADIUS_PANEL = 16;
+export const COLOR_BUTTON = '#2a3550';

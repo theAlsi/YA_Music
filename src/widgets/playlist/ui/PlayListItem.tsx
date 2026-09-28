@@ -1,75 +1,95 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
-import Animated from 'react-native-reanimated';
+import {
+  COLOR_BUTTON,
+  COLOR_TEXT_BASE,
+  COLOR_TEXT_SECONDARY,
+  RADIUS_PANEL,
+} from '@shared/theme';
+import { DEFAULT_SIZE_AVATAR } from '@shared/ui/track-small/config';
 
-import { useSelectTrack } from '@features/select-track';
-
-import { formatDuration } from '@shared/lib';
-import { COLOR_TEXT_SECONDARY } from '@shared/theme';
-import { Track } from '@shared/types';
-import { TrackSmall } from '@shared/ui';
+import { PlayListItemsProps } from '../types';
 
 interface PlayListItemProps {
-  track?: Track;
+  playlist: PlayListItemsProps;
 }
 
-export function PlayListItem({ track }: PlayListItemProps) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  const { currentTrack, selectTrack } = useSelectTrack();
-
-  const isActive = useMemo(
-    () => track?.id === String(currentTrack?.id),
-    [track?.id, currentTrack?.id],
+export function PlayListItem({ playlist }: PlayListItemProps) {
+  const image = useMemo(
+    () => `https://${playlist?.ogImage?.replace('%%', DEFAULT_SIZE_AVATAR)}`,
+    [playlist?.ogImage],
   );
 
-  const containerStyle = {
-    ...styles.playlistItem,
-    backgroundColor: isHovered || isActive ? '#2A3550' : 'inherit', // rgba(255,255,255,0.08)
-    cursor: 'pointer',
-  };
+  return playlist.id !== 0 ? (
+    <View style={styles.wrapperItem}>
+      <View style={styles.wrapperImage}>
+        <Image source={{ uri: image }} style={styles.image} />
+      </View>
 
-  const handleClickTrack = () => {
-    if (!track?.id) return;
+      <View style={styles.wrapperText}>
+        <Text style={styles.textTitle}>{playlist.title}</Text>
 
-    selectTrack(track);
-  };
+        <Text style={styles.textCount}>{playlist.countTracks} треков</Text>
+      </View>
+    </View>
+  ) : (
+    <View style={styles.wrapperAdd}>
+      <Text style={styles.textPlus}>+</Text>
 
-  return (
-    <Pressable onPress={handleClickTrack}>
-      <Animated.View
-        style={containerStyle}
-        {...({
-          onMouseEnter: () => setIsHovered(true),
-          onMouseLeave: () => setIsHovered(false),
-        } as any)}
-      >
-        <TrackSmall track={track || null} />
-
-        <View>
-          <Text style={styles.duration}>
-            {formatDuration(track?.durationMs)}
-          </Text>
-        </View>
-      </Animated.View>
-    </Pressable>
+      <Text style={styles.textNew}>{playlist.title}</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  playlistItem: {
+  wrapperItem: {
+    backgroundColor: COLOR_BUTTON,
     flexDirection: 'row',
-    height: 56,
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 16,
-    width: '100%',
+    borderRadius: RADIUS_PANEL,
+    marginHorizontal: 4,
     alignItems: 'center',
+    padding: 8,
+    gap: 16,
+    cursor: 'pointer',
+  },
+  wrapperImage: {
+    height: '100%',
+    aspectRatio: 1 / 1,
+    borderRadius: RADIUS_PANEL,
     overflow: 'hidden',
   },
-  duration: {
+  wrapperText: {
+    gap: 8,
+  },
+  image: {
+    height: '100%',
+    aspectRatio: 1 / 1,
+  },
+  textTitle: {
+    color: COLOR_TEXT_BASE,
+  },
+  textCount: {
+    color: COLOR_TEXT_SECONDARY,
+    fontSize: 10,
+  },
+  wrapperAdd: {
+    borderWidth: 2,
+    borderRadius: RADIUS_PANEL,
+    borderStyle: 'dashed',
+    borderColor: COLOR_BUTTON,
+    marginHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 32,
+    cursor: 'pointer',
+  },
+  textNew: {
+    color: COLOR_TEXT_SECONDARY,
+  },
+  textPlus: {
+    fontSize: 32,
     color: COLOR_TEXT_SECONDARY,
   },
 });

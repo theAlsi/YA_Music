@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native';
 
-import { COLOR_ACTIVE } from '@shared/theme';
+import { COLOR_ACTIVE, COLOR_BUTTON } from '@shared/theme';
 
 interface ProgressBarProps {
   duration: number;
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   },
   track: {
     height: 4,
-    backgroundColor: '#2a3550',
+    backgroundColor: COLOR_BUTTON,
     borderRadius: 2,
     width: '100%',
     justifyContent: 'center',
