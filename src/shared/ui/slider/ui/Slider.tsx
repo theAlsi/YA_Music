@@ -117,6 +117,13 @@ export function Slider({
         {...panResponder.panHandlers}
       >
         <Animated.View
+          style={[
+            styles.thumbGrad,
+            { transform: [{ translateY: thumbPosition }] },
+          ]}
+        />
+
+        <Animated.View
           style={[styles.thumb, { transform: [{ translateY: thumbPosition }] }]}
         />
       </View>
@@ -154,6 +161,12 @@ const styles = StyleSheet.create({
     borderColor: COLOR_TEXT_BASE,
     position: 'absolute',
     cursor: 'pointer',
+  },
+  thumbGrad: {
+    height: 60,
+    width: 6,
+    position: 'absolute',
+    experimental_backgroundImage: `linear-gradient(0deg,${COLOR_BUTTON} 0%,${COLOR_ACTIVE} 50%,${COLOR_BUTTON} 100%)`,
   },
   band: {
     color: COLOR_TEXT_SECONDARY,
