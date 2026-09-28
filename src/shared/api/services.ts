@@ -72,3 +72,24 @@ export const getStationByIdService = (
       { signal },
     )
     .then(r => r.data);
+
+export const setLikeTrackService = async (
+  signal?: AbortSignal,
+  userId?: string,
+  formData?: { 'track-ids'?: string[] },
+) => {
+  const params = new URLSearchParams();
+
+  if (formData?.['track-ids']?.length) {
+    formData['track-ids'].forEach(id => params.append('track-ids', id));
+  }
+
+  const { data } = await apiClient.post<
+    ServiseResult<unknown>
+  >(`/users/${userId}/likes/tracks/add-multiple`, params, {
+    signal,
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+  });
+
+  return data;
+};

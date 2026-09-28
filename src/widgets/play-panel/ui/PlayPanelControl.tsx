@@ -49,8 +49,19 @@ export function PlayPanelControl({ isShuffle }: PlayPanelControlProps) {
     setSequenceStatus(key, !sequence?.[key]);
   };
 
+  const handleLike = (isLike: boolean) => {
+    console.log(isLike);
+  };
+
   return (
     <View style={styles.panelCenter}>
+      <IconButton
+        name="heart-dislike-outline"
+        color={COLOR_ACTIVE}
+        size={24}
+        onPress={() => handleLike(false)}
+      />
+
       <IconButton
         name="shuffle-outline"
         color={sequence?.shuffle ? COLOR_ACTIVE : '#fff'}
@@ -86,6 +97,13 @@ export function PlayPanelControl({ isShuffle }: PlayPanelControlProps) {
         color={sequence?.repeat ? COLOR_ACTIVE : '#fff'}
         size={24}
         onPress={() => handleSetSequence('repeat')}
+      />
+
+      <IconButton
+        name="heart-outline"
+        color={COLOR_ACTIVE}
+        size={24}
+        onPress={() => handleLike(true)}
       />
     </View>
   );
