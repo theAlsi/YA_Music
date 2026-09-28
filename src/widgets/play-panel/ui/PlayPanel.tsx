@@ -9,6 +9,7 @@ import { useMusicStore } from '@entities/music';
 import { normalizedTitleTrack } from '@shared/lib';
 import { VLCPlayer, TrackDownload, VLCPlayerEmitter } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
+import { BACKGROUND_SURFACE } from '@shared/theme';
 import { IconButton, ProgressBar, TrackSmall } from '@shared/ui';
 
 import { PlayPanelControl } from './PlayPanelControl';
@@ -109,7 +110,7 @@ export function PlayPanel() {
 const styles = StyleSheet.create({
   player: {
     height: 100,
-    backgroundColor: '#282c34',
+    backgroundColor: BACKGROUND_SURFACE,
     borderRadius: 16,
   },
   panel: {

@@ -1,5 +1,6 @@
 import { FlatList, StyleSheet, View } from 'react-native';
 
+import { BACKGROUND_SURFACE } from '@shared/theme';
 import { Playlist } from '@shared/types';
 
 import { PlayListItem } from './PlayListItem';
@@ -23,7 +24,7 @@ export function PlayList({ playlist }: PlayListProps) {
 const styles = StyleSheet.create({
   playlist: {
     width: 300,
-    backgroundColor: '#282c34',
+    backgroundColor: BACKGROUND_SURFACE,
     borderRadius: 16,
   },
 });

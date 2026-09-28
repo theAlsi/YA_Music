@@ -7,6 +7,7 @@ import Animated from 'react-native-reanimated';
 import { useSelectTrack } from '@features/select-track';
 
 import { formatDuration } from '@shared/lib';
+import { COLOR_TEXT_SECONDARY } from '@shared/theme';
 import { Track } from '@shared/types';
 import { TrackSmall } from '@shared/ui';
 
@@ -26,8 +27,7 @@ export function PlayListItem({ track }: PlayListItemProps) {
 
   const containerStyle = {
     ...styles.playlistItem,
-    backgroundColor:
-      isHovered || isActive ? 'rgba(255,255,255,0.08)' : 'inherit',
+    backgroundColor: isHovered || isActive ? '#2A3550' : 'inherit', // rgba(255,255,255,0.08)
     cursor: 'pointer',
   };
 
@@ -49,7 +49,9 @@ export function PlayListItem({ track }: PlayListItemProps) {
         <TrackSmall track={track || null} />
 
         <View>
-          <Text>{formatDuration(track?.durationMs)}</Text>
+          <Text style={styles.duration}>
+            {formatDuration(track?.durationMs)}
+          </Text>
         </View>
       </Animated.View>
     </Pressable>
@@ -66,5 +68,8 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
     overflow: 'hidden',
+  },
+  duration: {
+    color: COLOR_TEXT_SECONDARY,
   },
 });

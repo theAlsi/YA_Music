@@ -6,6 +6,8 @@ import { Equalizer } from '@widgets/equalizer';
 import { PlayPanel } from '@widgets/play-panel';
 import { PlayList } from '@widgets/playlist';
 
+import { BACKGROUND_BASE } from '@shared/theme';
+
 export function HomePage() {
   const { playlists, isLoading, error } = useLoadPlaylist();
 
@@ -46,7 +48,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#0c091c',
+    backgroundColor: BACKGROUND_BASE,
     padding: 16,
     gap: 16,
   },

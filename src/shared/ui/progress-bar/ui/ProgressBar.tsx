@@ -8,6 +8,8 @@ import {
   View,
 } from 'react-native';
 
+import { COLOR_ACTIVE } from '@shared/theme';
+
 interface ProgressBarProps {
   duration: number;
   ratio: number;
@@ -119,7 +121,7 @@ const styles = StyleSheet.create({
   },
   track: {
     height: 4,
-    backgroundColor: '#898989',
+    backgroundColor: '#2a3550',
     borderRadius: 2,
     width: '100%',
     justifyContent: 'center',
@@ -128,7 +130,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     height: 4,
-    backgroundColor: '#ff0',
+    backgroundColor: COLOR_ACTIVE,
     borderRadius: 2,
   },
   thumb: {
@@ -136,6 +138,6 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: '#ff0',
+    backgroundColor: COLOR_ACTIVE,
   },
 });

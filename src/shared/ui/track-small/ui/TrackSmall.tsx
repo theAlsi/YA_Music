@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 
 import { Image, StyleSheet, Text, View } from 'react-native';
 
+import { COLOR_TEXT_BASE, COLOR_TEXT_SECONDARY } from '@shared/theme';
 import { Track } from '@shared/types';
 
 import { DEFAULT_SIZE_AVATAR } from '../config';
@@ -60,11 +61,11 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   text: {
-    color: '#fff',
+    color: COLOR_TEXT_BASE,
     fontSize: 12,
   },
   textArtist: {
-    color: '#898989',
+    color: COLOR_TEXT_SECONDARY,
     fontSize: 12,
   },
   avatar: {

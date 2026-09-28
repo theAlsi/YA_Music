@@ -4,6 +4,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useSelectBand } from '@features/select-band';
 
+import { COLOR_ACTIVE } from '@shared/theme';
+
 import { PresetsTranslate } from '../config';
 
 interface EqualizerPresetProps {
@@ -20,7 +22,12 @@ export function EqualizerPreset({ preset }: EqualizerPresetProps) {
 
   const activeStyle = {
     ...styles.text,
-    color: isActive ? 'white' : '#898989',
+    color: isActive ? 'white' : '#9aa4c0',
+  };
+
+  const wrapperStyle = {
+    ...styles.wrapper,
+    backgroundColor: isActive ? COLOR_ACTIVE : '#2a3550',
   };
 
   const handleClickPreset = () => {
@@ -29,7 +36,7 @@ export function EqualizerPreset({ preset }: EqualizerPresetProps) {
 
   return (
     <Pressable onPress={handleClickPreset}>
-      <View style={styles.wrapper}>
+      <View style={wrapperStyle}>
         <Text style={activeStyle}>{PresetsTranslate?.[preset] || preset}</Text>
       </View>
     </Pressable>
@@ -38,7 +45,6 @@ export function EqualizerPreset({ preset }: EqualizerPresetProps) {
 
 const styles = StyleSheet.create({
   wrapper: {
-    backgroundColor: 'rgba(255,255,255,0.08)',
     marginVertical: 4,
     padding: 8,
     justifyContent: 'center',
@@ -47,6 +53,6 @@ const styles = StyleSheet.create({
     cursor: 'pointer',
   },
   text: {
-    color: '#898989',
+    color: '#e6eaf2',
   },
 });

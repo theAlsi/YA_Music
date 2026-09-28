@@ -8,6 +8,7 @@ import { useSelectBand } from '@features/select-band';
 
 import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
+import { BACKGROUND_SURFACE } from '@shared/theme';
 import { LoudnessMeter, Slider } from '@shared/ui';
 
 import { BANDS } from '../config';
@@ -84,7 +85,7 @@ export function Equalizer() {
 
 const styles = StyleSheet.create({
   wrapper: {
-    backgroundColor: '#282c34',
+    backgroundColor: BACKGROUND_SURFACE,
     borderRadius: 16,
     flexDirection: 'row',
     height: 250,

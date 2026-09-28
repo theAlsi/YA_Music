@@ -54,3 +54,11 @@ export const getFileInfo = (signal?: AbortSignal, params?: any) =>
       signal,
     })
     .then(r => r.data);
+
+export const getRotor = (signal?: AbortSignal) =>
+  apiClient.get('/rotor/stations/dashboard', { signal }).then(r => r.data);
+
+export const getRotorById = (signal?: AbortSignal, stationId?: string) =>
+  apiClient
+    .get(`/rotor/station/${stationId}/tracks`, { signal })
+    .then(r => r.data);

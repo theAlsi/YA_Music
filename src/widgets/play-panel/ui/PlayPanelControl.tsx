@@ -7,6 +7,7 @@ import { useMusicStore, SequenceStatus } from '@entities/music';
 import { VLCPlayer } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
 import { getFieldFromStorage } from '@shared/storage';
+import { COLOR_ACTIVE } from '@shared/theme';
 import { IconButton } from '@shared/ui';
 
 interface PlayPanelControlProps {
@@ -52,7 +53,7 @@ export function PlayPanelControl({ isShuffle }: PlayPanelControlProps) {
     <View style={styles.panelCenter}>
       <IconButton
         name="shuffle-outline"
-        color={sequence?.shuffle ? '#ff0' : '#fff'}
+        color={sequence?.shuffle ? COLOR_ACTIVE : '#fff'}
         size={24}
         onPress={() => handleSetSequence('shuffle')}
       />
@@ -68,7 +69,7 @@ export function PlayPanelControl({ isShuffle }: PlayPanelControlProps) {
         name={
           status?.isPlaying ? 'pause-circle-outline' : 'play-circle-outline'
         }
-        color="#ff0"
+        color={COLOR_ACTIVE}
         size={48}
         onPress={handleStartStop}
       />
@@ -82,7 +83,7 @@ export function PlayPanelControl({ isShuffle }: PlayPanelControlProps) {
 
       <IconButton
         name="repeat-outline"
-        color={sequence?.repeat ? '#ff0' : '#fff'}
+        color={sequence?.repeat ? COLOR_ACTIVE : '#fff'}
         size={24}
         onPress={() => handleSetSequence('repeat')}
       />

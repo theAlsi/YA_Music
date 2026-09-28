@@ -9,6 +9,12 @@ import {
   View,
 } from 'react-native';
 
+import {
+  COLOR_ACTIVE,
+  COLOR_TEXT_BASE,
+  COLOR_TEXT_SECONDARY,
+} from '@shared/theme';
+
 import { BAND_VALUE, THUMB_Y } from '../config';
 
 /**
@@ -132,8 +138,8 @@ const styles = StyleSheet.create({
   },
   track: {
     flex: 1,
-    width: 3,
-    backgroundColor: '#898989',
+    width: 6,
+    backgroundColor: '#2a3550',
     borderRadius: 2,
     justifyContent: 'center',
     alignItems: 'center',
@@ -142,14 +148,14 @@ const styles = StyleSheet.create({
     width: 15,
     height: THUMB_Y,
     borderRadius: 10,
-    backgroundColor: '#333',
+    backgroundColor: COLOR_ACTIVE,
     borderWidth: 2,
-    borderColor: '#ff0',
+    borderColor: COLOR_TEXT_BASE,
     position: 'absolute',
     cursor: 'pointer',
   },
   band: {
-    color: '#898989',
+    color: COLOR_TEXT_SECONDARY,
     fontSize: 12,
   },
 });
