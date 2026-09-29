@@ -8,6 +8,7 @@ class VLCPlayerModule: RCTEventEmitter {
   private var hasListeners = false
   private var lastTimeEventSent: TimeInterval = 0
   private var didEmitEndForCurrentTrack = false
+  private var didEmitStartForCurrentTrack = false
 
   override init() {
     super.init()
@@ -30,6 +31,7 @@ class VLCPlayerModule: RCTEventEmitter {
       "onPlayerStateChanged",
       "onPlayerTimeChanged",
       "onPlayerEndReached",
+      "onPlayerStart",
       "onPlayerError"
     ]
   }
@@ -88,6 +90,7 @@ class VLCPlayerModule: RCTEventEmitter {
       let media = VLCMedia(url: url)
       
       self.didEmitEndForCurrentTrack = false
+      self.didEmitStartForCurrentTrack = false
       
       // Устанавливаем новое медиа и запускаем
       player.media = media
@@ -289,6 +292,13 @@ extension VLCPlayerModule: VLCMediaPlayerDelegate {
     
     if !didEmitEndForCurrentTrack && !player.isPlaying && player.position >= 0.90 {
       sendEvent(withName: "onPlayerEndReached", body: [:])
+    }
+    
+    if player.state == .playing {
+      if !didEmitStartForCurrentTrack {
+        didEmitStartForCurrentTrack = true
+        sendEvent(withName: "onPlayerStart", body: [:])
+      }
     }
   }
 
