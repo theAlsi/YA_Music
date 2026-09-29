@@ -6,7 +6,7 @@ import { PlayList } from '@widgets/playlist';
 import { Rotors } from '@widgets/rotor';
 import { TrackList } from '@widgets/tracklist';
 
-import { BACKGROUND_BASE } from '@shared/theme';
+import { BACKGROUND_BASE, BACKGROUND_SURFACE } from '@shared/theme';
 
 export function HomePage() {
   return (
@@ -18,9 +18,15 @@ export function HomePage() {
 
         <PlayList />
 
-        <View style={styles.fullInform} />
+        <View style={styles.wrapperCenter}>
+          <View style={styles.wrapperLeft}>
+            <View style={styles.fullInform} />
 
-        <Equalizer />
+            <Equalizer />
+          </View>
+
+          <View style={styles.fullInform} />
+        </View>
 
         <PlayPanel />
       </View>
@@ -38,13 +44,21 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 16,
   },
+  wrapperCenter: {
+    flex: 1,
+    flexDirection: 'row',
+    gap: 16,
+  },
   wrapperAdditional: {
     flex: 1,
     gap: 16,
   },
+  wrapperLeft: {
+    gap: 16,
+  },
   fullInform: {
     flex: 1,
-    backgroundColor: '#282c34',
+    backgroundColor: BACKGROUND_SURFACE,
     borderRadius: 16,
   },
   error: {

@@ -61,7 +61,7 @@ export function Equalizer() {
         />
       </View>
 
-      <View>
+      <View style={styles.wrapperEqualizer}>
         <View style={styles.equalizer}>
           <Slider isWidthAuto band="уровень" />
 
@@ -98,5 +98,11 @@ const styles = StyleSheet.create({
   equalizer: {
     flex: 1,
     flexDirection: 'row',
+    overflow: 'hidden',
+  },
+  wrapperEqualizer: {
+    paddingVertical: 8,
+    overflow: 'hidden',
+    paddingRight: 16,
   },
 });
