@@ -116,7 +116,6 @@ const styles = StyleSheet.create({
   wrapperLavel: {
     alignItems: 'center',
     flexDirection: 'column',
-    flex: 1,
     justifyContent: 'space-between',
     paddingTop: 4,
     paddingBottom: 24,
