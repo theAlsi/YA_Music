@@ -12,9 +12,16 @@ import { IconButton } from '@shared/ui';
 
 interface PlayPanelControlProps {
   isShuffle: boolean;
+  isLiked: boolean;
+
+  onLikeClick: (isLike: boolean) => void;
 }
 
-export function PlayPanelControl({ isShuffle }: PlayPanelControlProps) {
+export function PlayPanelControl({
+  isShuffle,
+  isLiked,
+  onLikeClick,
+}: PlayPanelControlProps) {
   const { status } = usePlayer();
 
   const changeTrack = useMusicStore(s => s.changeTrack);
@@ -50,7 +57,7 @@ export function PlayPanelControl({ isShuffle }: PlayPanelControlProps) {
   };
 
   const handleLike = (isLike: boolean) => {
-    console.log(isLike);
+    onLikeClick(isLike);
   };
 
   return (
@@ -100,7 +107,7 @@ export function PlayPanelControl({ isShuffle }: PlayPanelControlProps) {
       />
 
       <IconButton
-        name="heart-outline"
+        name={isLiked ? 'heart-sharp' : 'heart-outline'}
         color={COLOR_ACTIVE}
         size={24}
         onPress={() => handleLike(true)}

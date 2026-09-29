@@ -1,5 +1,6 @@
 import type {
   Account,
+  LikeTracksService,
   Playlist,
   RotorDashboard,
   ServiseResult,
@@ -73,23 +74,42 @@ export const getStationByIdService = (
     )
     .then(r => r.data);
 
-export const setLikeTrackService = async (
+export const setLikeTrackService = (
   signal?: AbortSignal,
   userId?: string,
-  formData?: { 'track-ids'?: string[] },
-) => {
-  const params = new URLSearchParams();
+  trackId?: string,
+) =>
+  apiClient
+    .post(`users/${userId}/likes/tracks/add`, null, {
+      params: { 'track-id': trackId },
+      signal,
+    })
+    .then(r => r.data);
 
-  if (formData?.['track-ids']?.length) {
-    formData['track-ids'].forEach(id => params.append('track-ids', id));
-  }
+export const setDislikeTrackService = (
+  signal?: AbortSignal,
+  userId?: string,
+  trackId?: string,
+) =>
+  apiClient
+    .post(`users/${userId}/dislikes/tracks/add`, null, {
+      params: { 'track-id': trackId },
+      signal,
+    })
+    .then(r => r.data);
 
-  const { data } = await apiClient.post<
-    ServiseResult<unknown>
-  >(`/users/${userId}/likes/tracks/add-multiple`, params, {
-    signal,
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-  });
+export const removeLikeTrackService = (
+  signal?: AbortSignal,
+  userId?: string,
+  trackId?: string,
+) =>
+  apiClient
+    .post(`users/${userId}/likes/tracks/${trackId}/remove`, null, { signal })
+    .then(r => r.data);
 
-  return data;
-};
+export const getLikeTraksService = (signal?: AbortSignal, userId?: string) =>
+  apiClient
+    .get<ServiseResult<LikeTracksService>>(`/users/${userId}/likes/tracks`, {
+      signal,
+    })
+    .then(r => r.data);

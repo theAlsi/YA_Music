@@ -4,7 +4,7 @@ import { useShallow } from 'zustand/shallow';
 
 import { useMusicStore } from '@entities/music';
 
-import { getStationByIdService } from '@shared/api';
+import { getLikeTraksService, getStationByIdService } from '@shared/api';
 import { useApi } from '@shared/lib';
 import { Track } from '@shared/types';
 
@@ -15,20 +15,24 @@ interface UseLoadTracks {
 }
 
 export const useLoadTracks = (): UseLoadTracks => {
-  const { sourceDefault, playlists, tracks, setTracks } = useMusicStore(
-    useShallow(s => ({
-      sourceDefault: s.sourceDefault,
-      playlists: s.playlists,
-      tracks: s.tracks,
-      setTracks: s.setTracks,
-    })),
-  );
+  const { sourceDefault, playlists, tracks, setTracks, userId, setLikeTracks } =
+    useMusicStore(
+      useShallow(s => ({
+        sourceDefault: s.sourceDefault,
+        playlists: s.playlists,
+        tracks: s.tracks,
+        setTracks: s.setTracks,
+        userId: s.userId,
+        setLikeTracks: s.setLikeTracks,
+      })),
+    );
 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
   const mountedRef = useRef(true);
 
   const { run: getStationById } = useApi(getStationByIdService);
+  const { run: getLikeTraks } = useApi(getLikeTraksService);
 
   const loadStation = useCallback(
     async (stationId?: string): Promise<Track[]> => {
@@ -67,8 +71,24 @@ export const useLoadTracks = (): UseLoadTracks => {
     [],
   );
 
+  const loadLikes = useCallback(async () => {
+    try {
+      const likesResult = await getLikeTraks(String(userId));
+
+      if (!likesResult) return;
+
+      const likeTracks = likesResult.result.library.tracks;
+
+      setLikeTracks(likeTracks);
+    } catch (err) {
+      console.error(err);
+    }
+  }, [userId, setLikeTracks]);
+
   useEffect(() => {
     mountedRef.current = true;
+
+    loadLikes();
 
     if (sourceDefault?.source === 'playlist') {
       const foundPlaylist = playlists.find(

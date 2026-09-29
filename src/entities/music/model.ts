@@ -21,6 +21,7 @@ export const useMusicStore = create<MusicStoreState>()(
       sequenceStatus: null,
       sourceDefault: null,
       tracks: [],
+      likeTracks: [],
 
       setUserId: uid => set({ userId: uid }),
       setKinds: kinds => set({ kinds }),
@@ -76,6 +77,19 @@ export const useMusicStore = create<MusicStoreState>()(
         })),
       setSourceDefault: source => set({ sourceDefault: source }),
       setTracks: tracks => set({ tracks }),
+      setLikeTracks: likeTracks => {
+        const tracks =
+          likeTracks?.map(track => `${track.id}:${track.albumId}`) || [];
+
+        set({ likeTracks: tracks });
+      },
+      removeLikeTrack: trackId => {
+        const { likeTracks } = get();
+
+        const filterLikeTracks = likeTracks.filter(track => track !== trackId);
+
+        set({ likeTracks: filterLikeTracks });
+      },
     }),
     {
       name: 'ya-player-storage',

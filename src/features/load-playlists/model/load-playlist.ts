@@ -15,6 +15,7 @@ interface UseLoadPlaylist {
   error: Error | null;
   currentPlaylistIndex: string | null;
   onLoadPlaylist: (playListId: number) => void;
+  onRefrashPlaylist: () => Promise<void>;
 }
 
 export const useLoadPlaylist = (): UseLoadPlaylist => {
@@ -25,9 +26,13 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
     setSourceDefault,
     setPlaylists,
     playlists,
+    userId,
+    kinds,
   } = useMusicStore(
     useShallow(s => ({
+      userId: s.userId,
       setUserId: s.setUserId,
+      kinds: s.kinds,
       setKinds: s.setKinds,
       sourceDefault: s.sourceDefault,
       setSourceDefault: s.setSourceDefault,
@@ -48,6 +53,34 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
     () => (sourceDefault?.source === 'playlist' ? sourceDefault.id : null),
     [sourceDefault],
   );
+
+  const onRefrashPlaylist = useCallback(async () => {
+    if (!userId) return;
+
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const playlistsResult = await getPlaylists(userId, kinds.join(', '));
+
+      if (!mountedRef.current) return;
+
+      if (!playlistsResult) {
+        setError(new Error('Не удалось загрузить плейлисты'));
+        return;
+      }
+
+      setPlaylists(playlistsResult.result);
+    } catch (err) {
+      if (mountedRef.current) {
+        setError(err instanceof Error ? err : new Error('Неизвестная ошибка'));
+      }
+    } finally {
+      if (mountedRef.current) {
+        setIsLoading(false);
+      }
+    }
+  }, [userId, kinds, getPlaylists]);
 
   const loadPlaylists = useCallback(async () => {
     setIsLoading(true);
@@ -129,5 +162,6 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
     error,
     currentPlaylistIndex,
     onLoadPlaylist,
+    onRefrashPlaylist,
   };
 };

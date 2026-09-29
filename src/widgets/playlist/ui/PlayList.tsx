@@ -2,16 +2,24 @@ import { useMemo } from 'react';
 
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { useLoadPlaylist } from '@features/load-playlists';
-
 import { BACKGROUND_SURFACE } from '@shared/theme';
+import { Playlist } from '@shared/types';
 
 import { PlayListItem } from './PlayListItem';
 import { PlayListItemsProps } from '../types';
 
-export function PlayList() {
-  const { playlists, currentPlaylistIndex, onLoadPlaylist } = useLoadPlaylist();
+interface PlayListProps {
+  playlists: Playlist[];
+  currentPlaylistIndex: string | null;
 
+  onLoadPlaylist: (playListId: number) => void;
+}
+
+export function PlayList({
+  playlists,
+  currentPlaylistIndex,
+  onLoadPlaylist,
+}: PlayListProps) {
   const playlistsItem = useMemo(() => {
     const items = playlists.map<PlayListItemsProps>(list => ({
       id: list.uid,

@@ -194,3 +194,16 @@ export interface TrackFileInfo {
     urls: string[];
   };
 }
+
+export interface TrackLike {
+  id: string;
+  albumId: string;
+  timestamp: string;
+}
+export interface LikeTracksService {
+  library: {
+    playlistUuid: string;
+    revision: number;
+    tracks: TrackLike[];
+  };
+}

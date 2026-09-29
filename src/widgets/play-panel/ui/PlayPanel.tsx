@@ -1,57 +1,40 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
-import { useShallow } from 'zustand/shallow';
-
-import { useMusicStore } from '@entities/music';
+import { SequenceStatus } from '@entities/music';
 
 import { normalizedTitleTrack } from '@shared/lib';
-import { VLCPlayer, TrackDownload, VLCPlayerEmitter } from '@shared/native';
+import { VLCPlayer, TrackDownload } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
 import { BACKGROUND_SURFACE } from '@shared/theme';
+import { Track } from '@shared/types';
 import { IconButton, ProgressBar, TrackSmall } from '@shared/ui';
 
 import { PlayPanelControl } from './PlayPanelControl';
 
-export function PlayPanel() {
-  const { status, position } = usePlayer();
+interface PlayPanelProps {
+  isNotTrack: boolean;
+  track: Track | null;
+  urlTrack: string | null;
+  sequenceStatus: SequenceStatus | null;
+  isLiked: boolean;
+  onLikeClick: (isLike: boolean) => void;
+}
 
-  const repeatRef = useRef(false);
-  const shuffleRef = useRef(false);
+export function PlayPanel({
+  isNotTrack,
+  track,
+  urlTrack,
+  sequenceStatus,
+  isLiked,
+  onLikeClick,
+}: PlayPanelProps) {
+  const { status, position } = usePlayer();
 
   const [duration, setDuration] = useState(0);
   const [ratio, setRatio] = useState(0);
   const [isDraging, setIsDraging] = useState(false);
-
-  const { track, urlTrack, changeTrack, sequenceStatus } = useMusicStore(
-    useShallow(s => ({
-      track: s.currentTrack,
-      urlTrack: s.urlTrack,
-      changeTrack: s.changeTrack,
-      sequenceStatus: s.sequenceStatus,
-    })),
-  );
-
-  const isNotTrack = useMemo(() => !track, [track]);
-
-  useEffect(() => {
-    const subEnd = VLCPlayerEmitter.addListener('onPlayerEndReached', () => {
-      if (repeatRef.current) changeTrack(true, shuffleRef.current);
-    });
-
-    return () => {
-      subEnd.remove();
-    };
-  }, []);
-
-  useEffect(() => {
-    repeatRef.current = Boolean(sequenceStatus?.repeat);
-  }, [sequenceStatus?.repeat]);
-
-  useEffect(() => {
-    shuffleRef.current = Boolean(sequenceStatus?.shuffle);
-  }, [sequenceStatus?.shuffle]);
 
   useEffect(() => {
     if (status?.duration) {
@@ -91,7 +74,11 @@ export function PlayPanel() {
           <TrackSmall track={track} isOneLineTitle={false} />
         </View>
 
-        <PlayPanelControl isShuffle={Boolean(sequenceStatus?.shuffle)} />
+        <PlayPanelControl
+          isShuffle={Boolean(sequenceStatus?.shuffle)}
+          isLiked={isLiked}
+          onLikeClick={onLikeClick}
+        />
 
         <View style={styles.panelRight}>
           <IconButton
