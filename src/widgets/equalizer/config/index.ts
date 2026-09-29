@@ -32,3 +32,5 @@ export const PresetsTranslate: Record<string, string> = {
   'Soft rock': 'Мягкий рок',
   Techno: 'Техно',
 };
+
+export const EQUALIZER_LEVEL = ['20dB', '0dB', '-20dB'];

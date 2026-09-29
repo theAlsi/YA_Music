@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { View, FlatList, StyleSheet } from 'react-native';
+import { View, FlatList, StyleSheet, Text } from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
@@ -8,10 +8,10 @@ import { useSelectBand } from '@features/select-band';
 
 import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
-import { BACKGROUND_SURFACE } from '@shared/theme';
+import { BACKGROUND_SURFACE, COLOR_TEXT_SECONDARY } from '@shared/theme';
 import { LoudnessMeter, Slider } from '@shared/ui';
 
-import { BANDS } from '../config';
+import { BANDS, EQUALIZER_LEVEL } from '../config';
 import { EqualizerPreset } from './EqualizerPreset';
 
 export function Equalizer() {
@@ -65,6 +65,14 @@ export function Equalizer() {
         <View style={styles.equalizer}>
           <Slider isWidthAuto band="уровень" />
 
+          <View style={styles.wrapperLavel}>
+            {EQUALIZER_LEVEL.map(item => (
+              <Text key={item} style={styles.textLavel}>
+                {item}
+              </Text>
+            ))}
+          </View>
+
           {BANDS.map((band, index) => (
             <Slider
               key={band}
@@ -104,5 +112,16 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     overflow: 'hidden',
     paddingRight: 16,
+  },
+  wrapperLavel: {
+    alignItems: 'center',
+    flexDirection: 'column',
+    flex: 1,
+    justifyContent: 'space-between',
+    paddingTop: 4,
+    paddingBottom: 24,
+  },
+  textLavel: {
+    color: COLOR_TEXT_SECONDARY,
   },
 });
