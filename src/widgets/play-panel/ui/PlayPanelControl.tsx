@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
@@ -26,8 +26,14 @@ export function PlayPanelControl({
 
   const changeTrack = useMusicStore(s => s.changeTrack);
   const setSequenceStatus = useMusicStore(s => s.setSequenceStatus);
+  const sourceDefault = useMusicStore(s => s.sourceDefault);
 
   const [sequence, setSequence] = useState<SequenceStatus | null>(null);
+
+  const isNotShuffle = useMemo(
+    () => sourceDefault?.source === 'station',
+    [sourceDefault?.source],
+  );
 
   useEffect(() => {
     const loadStatus = async () => {
@@ -71,8 +77,15 @@ export function PlayPanelControl({
 
       <IconButton
         name="shuffle-outline"
-        color={sequence?.shuffle ? COLOR_ACTIVE : '#fff'}
+        color={
+          isNotShuffle
+            ? 'rgba(255,255,255,0.2)'
+            : sequence?.shuffle
+            ? COLOR_ACTIVE
+            : '#fff'
+        }
         size={24}
+        disabled={isNotShuffle}
         onPress={() => handleSetSequence('shuffle')}
       />
 
@@ -80,7 +93,7 @@ export function PlayPanelControl({
         name="play-skip-back"
         color="#fff"
         size={24}
-        onPress={() => changeTrack(false, isShuffle)}
+        onPress={() => changeTrack(false, !isNotShuffle && isShuffle)}
       />
 
       <IconButton
@@ -96,7 +109,7 @@ export function PlayPanelControl({
         name="play-skip-forward"
         color="#fff"
         size={24}
-        onPress={() => changeTrack(true, isShuffle)}
+        onPress={() => changeTrack(true, !isNotShuffle && isShuffle)}
       />
 
       <IconButton
