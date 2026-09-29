@@ -207,3 +207,14 @@ export interface LikeTracksService {
     tracks: TrackLike[];
   };
 }
+
+export type FeedbackType = 'trackStarted' | 'like' | 'unlike' | 'dislike';
+
+export interface FeedbackPayload {
+  type: FeedbackType;
+  trackId: string;
+  timestamp: string;
+  batchId: string;
+  from: string;
+  totalPlayedSeconds?: number;
+}

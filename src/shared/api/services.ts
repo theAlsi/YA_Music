@@ -1,5 +1,6 @@
 import type {
   Account,
+  FeedbackPayload,
   LikeTracksService,
   Playlist,
   RotorDashboard,
@@ -112,4 +113,28 @@ export const getLikeTraksService = (signal?: AbortSignal, userId?: string) =>
     .get<ServiseResult<LikeTracksService>>(`/users/${userId}/likes/tracks`, {
       signal,
     })
+    .then(r => r.data);
+
+export const feedbackStationService = (
+  signal?: AbortSignal,
+  radioSessionId?: string,
+  payload?: FeedbackPayload,
+) =>
+  apiClient
+    .post(
+      `rotor/session/${radioSessionId}/feedback/`,
+      {
+        event: {
+          type: payload?.type,
+          timestamp: new Date().toISOString(),
+          trackId: payload?.trackId,
+          ...(payload?.totalPlayedSeconds && {
+            totalPlayedSeconds: payload.totalPlayedSeconds,
+          }),
+        },
+        batchId: payload?.batchId,
+        from: payload?.from,
+      },
+      { signal },
+    )
     .then(r => r.data);

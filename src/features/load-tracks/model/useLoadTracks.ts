@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useShallow } from 'zustand/shallow';
 
+import { useFeedbackStore } from '@entities/feedback-store';
 import { useMusicStore } from '@entities/music';
 
 import { getLikeTraksService, getStationByIdService } from '@shared/api';
@@ -27,9 +28,12 @@ export const useLoadTracks = (): UseLoadTracks => {
       })),
     );
 
+  const setStation = useFeedbackStore(s => s.setStation);
+
+  const mountedRef = useRef(true);
+
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
-  const mountedRef = useRef(true);
 
   const { run: getStationById } = useApi(getStationByIdService);
   const { run: getLikeTraks } = useApi(getLikeTraksService);
@@ -48,6 +52,11 @@ export const useLoadTracks = (): UseLoadTracks => {
         if (!stations) return [];
 
         const stationResult = stations.result;
+
+        setStation({
+          radioSessionId: stationResult.radioSessionId,
+          batchId: stationResult.batchId,
+        });
 
         const tracksStation = stationResult.sequence.reduce(
           (acc, seq) => (seq.type === 'track' ? [...acc, seq.track] : acc),

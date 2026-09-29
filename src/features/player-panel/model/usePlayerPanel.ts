@@ -2,11 +2,15 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 
 import { useShallow } from 'zustand/shallow';
 
+import { useFeedbackStore } from '@entities/feedback-store';
 import { SequenceStatus, useMusicStore } from '@entities/music';
+
+import { useFeedbackBridge } from '@features/feedback-bridge';
 
 import { removeLikeTrackService, setLikeTrackService } from '@shared/api';
 import { useApi } from '@shared/lib';
 import { VLCPlayerEmitter } from '@shared/native';
+import { usePlayer } from '@shared/player-context';
 import { Track } from '@shared/types';
 
 interface UsePlayerPanel {
@@ -20,6 +24,9 @@ interface UsePlayerPanel {
 }
 
 export const usePlayerPanel = (): UsePlayerPanel => {
+  const { position } = usePlayer();
+  const { sendFeedback } = useFeedbackBridge();
+
   const repeatRef = useRef(false);
   const shuffleRef = useRef(false);
 
@@ -46,6 +53,9 @@ export const usePlayerPanel = (): UsePlayerPanel => {
     })),
   );
 
+  const setTrack = useFeedbackStore(s => s.setTrack);
+  const markStarted = useFeedbackStore(s => s.markStarted);
+
   const trackLikeId = useMemo(() => {
     const trackIds =
       track?.albums?.map(album => `${track.id}:${album.id}`) || [];
@@ -55,10 +65,15 @@ export const usePlayerPanel = (): UsePlayerPanel => {
 
   const isLiked = useMemo(() => Boolean(trackLikeId), [trackLikeId]);
 
+  const isNotTrack = useMemo(() => !track, [track]);
+
   useEffect(() => {
-    const subEnd = VLCPlayerEmitter.addListener('onPlayerEndReached', () => {
-      if (repeatRef.current) changeTrack(true, shuffleRef.current);
-    });
+    const subEnd = VLCPlayerEmitter.addListener(
+      'onPlayerEndReached',
+      async () => {
+        if (repeatRef.current) changeTrack(true, shuffleRef.current);
+      },
+    );
 
     return () => {
       subEnd.remove();
@@ -73,22 +88,36 @@ export const usePlayerPanel = (): UsePlayerPanel => {
     shuffleRef.current = Boolean(sequenceStatus?.shuffle);
   }, [sequenceStatus?.shuffle]);
 
-  const isNotTrack = useMemo(() => !track, [track]);
+  useEffect(() => {
+    setTrack(`${track?.id}:${track?.albums?.[0]?.id}`);
+  }, [track]);
 
   const onLikeClick = useCallback(
     async (isLike: boolean) => {
       if (!userId || !track) return;
 
+      markStarted(position);
+
       if (isLike) {
         if (isLiked && trackLikeId) {
+          await sendFeedback('unlike');
+
           await removeLike(String(userId), trackLikeId);
           removeLikeTrack(trackLikeId);
 
           return;
         }
 
+        await sendFeedback('like');
+
         await setLike(String(userId), `${track.id}:${track.albums?.[0].id}`);
+
+        return;
       }
+
+      await sendFeedback('dislike');
+
+      changeTrack(true, shuffleRef.current);
     },
     [track, userId, isLiked, trackLikeId],
   );
