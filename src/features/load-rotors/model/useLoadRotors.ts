@@ -52,7 +52,7 @@ export const useLoadRotors = (): UseLoadRotors => {
         setIsLoading(false);
       }
     }
-  }, [getRotors]);
+  }, []);
 
   const onLoadStation = useCallback((stationId: string) => {
     setSourceDefault({

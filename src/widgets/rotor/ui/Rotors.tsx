@@ -1,3 +1,5 @@
+import React from 'react';
+
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
 import { useLoadRotors } from '@features/load-rotors';
@@ -6,7 +8,7 @@ import { BACKGROUND_SURFACE, RADIUS_PANEL } from '@shared/theme';
 
 import { RotorStation } from './RotorStation';
 
-export function Rotors() {
+const RotorsComponent = () => {
   const { stations, currentStationIndex, onLoadStation } = useLoadRotors();
 
   return (
@@ -28,7 +30,9 @@ export function Rotors() {
       )}
     </View>
   );
-}
+};
+
+export const Rotors = React.memo(RotorsComponent);
 
 const styles = StyleSheet.create({
   wrapper: {

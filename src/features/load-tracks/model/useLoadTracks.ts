@@ -86,9 +86,11 @@ export const useLoadTracks = (): UseLoadTracks => {
   }, [userId, setLikeTracks]);
 
   useEffect(() => {
-    mountedRef.current = true;
-
     loadLikes();
+  }, [playlists]);
+
+  useEffect(() => {
+    mountedRef.current = true;
 
     if (sourceDefault?.source === 'playlist') {
       const foundPlaylist = playlists.find(
@@ -114,7 +116,7 @@ export const useLoadTracks = (): UseLoadTracks => {
     return () => {
       mountedRef.current = false;
     };
-  }, [sourceDefault, playlists]);
+  }, [sourceDefault]);
 
   return {
     tracks,

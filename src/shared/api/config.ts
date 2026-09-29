@@ -30,7 +30,7 @@ apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 });
 
 // apiClient.interceptors.response.use(
-//   (response: AxiosResponse) => {
+//   response => {
 //     // Успешный ответ
 //     console.log('[RESPONSE]', {
 //       status: response.status,
@@ -41,7 +41,7 @@ apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 
 //     return response;
 //   },
-//   (error: AxiosError) => {
+//   error => {
 //     // Ошибка: сеть, 4xx, 5xx, таймаут и т.д.
 //     console.log('[RESPONSE ERROR]', {
 //       message: error.message,

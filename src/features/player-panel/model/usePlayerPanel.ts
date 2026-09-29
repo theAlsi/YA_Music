@@ -90,7 +90,7 @@ export const usePlayerPanel = (): UsePlayerPanel => {
         await setLike(String(userId), `${track.id}:${track.albums?.[0].id}`);
       }
     },
-    [track, userId],
+    [track, userId, isLiked, trackLikeId],
   );
 
   return {
