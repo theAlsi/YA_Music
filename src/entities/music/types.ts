@@ -35,7 +35,7 @@ export interface MusicStoreState {
   setCurrentPreset: (preset: string | null) => void;
   setCurrentBand: (index: number, bandLevel: number) => void;
   setUrlTrack: (url: string) => void;
-  changeTrack: (next?: boolean, isShuffle?: boolean) => void;
+  changeTrack: (next?: boolean) => void;
   setSequenceStatus: (key: keyof SequenceStatus, value: boolean) => void;
   setTracks: (tracks: Track[]) => void;
   setLikeTracks: (tracks: TrackLike[]) => void;

@@ -1,6 +1,7 @@
 import { useCallback, useEffect } from 'react';
 
 import { useFeedbackStore } from '@entities/feedback-store';
+import { useMusicStore } from '@entities/music';
 
 import { feedbackStationService } from '@shared/api';
 import { useApi } from '@shared/lib';
@@ -44,6 +45,16 @@ export const useFeedbackBridge = (): UseFeedbackBridge => {
     [feedbackStation],
   );
 
+  const onPlayerEnd = useCallback(async (): Promise<void> => {
+    const musicStore = useMusicStore.getState();
+
+    const isPlaylist = musicStore.sourceDefault?.source === 'playlist';
+
+    if (isPlaylist) {
+      musicStore.changeTrack(true);
+    }
+  }, []);
+
   useEffect(() => {
     const subStart = VLCPlayerEmitter.addListener('onPlayerStart', () => {
       useFeedbackStore.getState().markStarted();
@@ -51,8 +62,16 @@ export const useFeedbackBridge = (): UseFeedbackBridge => {
       sendFeedback('trackStarted');
     });
 
+    const subEnd = VLCPlayerEmitter.addListener(
+      'onPlayerEndReached',
+      async () => {
+        await onPlayerEnd();
+      },
+    );
+
     return () => {
       subStart.remove();
+      subEnd.remove();
     };
   }, []);
 

@@ -11,14 +11,12 @@ import { COLOR_ACTIVE } from '@shared/theme';
 import { IconButton } from '@shared/ui';
 
 interface PlayPanelControlProps {
-  isShuffle: boolean;
   isLiked: boolean;
 
   onLikeClick: (isLike: boolean) => void;
 }
 
 export function PlayPanelControl({
-  isShuffle,
   isLiked,
   onLikeClick,
 }: PlayPanelControlProps) {
@@ -30,8 +28,8 @@ export function PlayPanelControl({
 
   const [sequence, setSequence] = useState<SequenceStatus | null>(null);
 
-  const isNotShuffle = useMemo(
-    () => sourceDefault?.source === 'station',
+  const isPlaylist = useMemo(
+    () => sourceDefault?.source === 'playlist',
     [sourceDefault?.source],
   );
 
@@ -75,25 +73,20 @@ export function PlayPanelControl({
         onPress={() => handleLike(false)}
       />
 
-      <IconButton
-        name="shuffle-outline"
-        color={
-          isNotShuffle
-            ? 'rgba(255,255,255,0.2)'
-            : sequence?.shuffle
-            ? COLOR_ACTIVE
-            : '#fff'
-        }
-        size={24}
-        disabled={isNotShuffle}
-        onPress={() => handleSetSequence('shuffle')}
-      />
+      {isPlaylist && (
+        <IconButton
+          name="shuffle-outline"
+          color={sequence?.shuffle ? COLOR_ACTIVE : '#fff'}
+          size={24}
+          onPress={() => handleSetSequence('shuffle')}
+        />
+      )}
 
       <IconButton
         name="play-skip-back"
         color="#fff"
         size={24}
-        onPress={() => changeTrack(false, !isNotShuffle && isShuffle)}
+        onPress={() => changeTrack(false)}
       />
 
       <IconButton
@@ -109,15 +102,17 @@ export function PlayPanelControl({
         name="play-skip-forward"
         color="#fff"
         size={24}
-        onPress={() => changeTrack(true, !isNotShuffle && isShuffle)}
+        onPress={() => changeTrack(true)}
       />
 
-      <IconButton
-        name="repeat-outline"
-        color={sequence?.repeat ? COLOR_ACTIVE : '#fff'}
-        size={24}
-        onPress={() => handleSetSequence('repeat')}
-      />
+      {isPlaylist && (
+        <IconButton
+          name="repeat-outline"
+          color={sequence?.repeat ? COLOR_ACTIVE : '#fff'}
+          size={24}
+          onPress={() => handleSetSequence('repeat')}
+        />
+      )}
 
       <IconButton
         name={isLiked ? 'heart-sharp' : 'heart-outline'}

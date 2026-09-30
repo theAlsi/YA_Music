@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 
 import { useShallow } from 'zustand/shallow';
 
@@ -9,7 +9,6 @@ import { useFeedbackBridge } from '@features/feedback-bridge';
 
 import { removeLikeTrackService, setLikeTrackService } from '@shared/api';
 import { useApi } from '@shared/lib';
-import { VLCPlayerEmitter } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
 import { Track } from '@shared/types';
 
@@ -26,9 +25,6 @@ interface UsePlayerPanel {
 export const usePlayerPanel = (): UsePlayerPanel => {
   const { position } = usePlayer();
   const { sendFeedback } = useFeedbackBridge();
-
-  const repeatRef = useRef(false);
-  const shuffleRef = useRef(false);
 
   const { run: setLike } = useApi(setLikeTrackService);
   const { run: removeLike } = useApi(removeLikeTrackService);
@@ -68,27 +64,6 @@ export const usePlayerPanel = (): UsePlayerPanel => {
   const isNotTrack = useMemo(() => !track, [track]);
 
   useEffect(() => {
-    const subEnd = VLCPlayerEmitter.addListener(
-      'onPlayerEndReached',
-      async () => {
-        if (repeatRef.current) changeTrack(true, shuffleRef.current);
-      },
-    );
-
-    return () => {
-      subEnd.remove();
-    };
-  }, []);
-
-  useEffect(() => {
-    repeatRef.current = Boolean(sequenceStatus?.repeat);
-  }, [sequenceStatus?.repeat]);
-
-  useEffect(() => {
-    shuffleRef.current = Boolean(sequenceStatus?.shuffle);
-  }, [sequenceStatus?.shuffle]);
-
-  useEffect(() => {
     setTrack(`${track?.id}:${track?.albums?.[0]?.id}`);
   }, [track]);
 
@@ -117,7 +92,7 @@ export const usePlayerPanel = (): UsePlayerPanel => {
 
       await sendFeedback('dislike');
 
-      changeTrack(true, shuffleRef.current);
+      changeTrack(true);
     },
     [track, userId, isLiked, trackLikeId],
   );

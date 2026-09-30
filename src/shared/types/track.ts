@@ -208,7 +208,13 @@ export interface LikeTracksService {
   };
 }
 
-export type FeedbackType = 'trackStarted' | 'like' | 'unlike' | 'dislike';
+export type FeedbackType =
+  | 'trackStarted'
+  | 'trackFinished'
+  | 'like'
+  | 'unlike'
+  | 'dislike'
+  | 'skip';
 
 export interface FeedbackPayload {
   type: FeedbackType;

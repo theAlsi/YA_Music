@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
-import { SequenceStatus } from '@entities/music';
-
 import { normalizedTitleTrack } from '@shared/lib';
 import { VLCPlayer, TrackDownload } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
@@ -17,7 +15,6 @@ interface PlayPanelProps {
   isNotTrack: boolean;
   track: Track | null;
   urlTrack: string | null;
-  sequenceStatus: SequenceStatus | null;
   isLiked: boolean;
   onLikeClick: (isLike: boolean) => void;
 }
@@ -26,7 +23,6 @@ export function PlayPanel({
   isNotTrack,
   track,
   urlTrack,
-  sequenceStatus,
   isLiked,
   onLikeClick,
 }: PlayPanelProps) {
@@ -74,11 +70,7 @@ export function PlayPanel({
           <TrackSmall track={track} isOneLineTitle={false} />
         </View>
 
-        <PlayPanelControl
-          isShuffle={Boolean(sequenceStatus?.shuffle)}
-          isLiked={isLiked}
-          onLikeClick={onLikeClick}
-        />
+        <PlayPanelControl isLiked={isLiked} onLikeClick={onLikeClick} />
 
         <View style={styles.panelRight}>
           <IconButton

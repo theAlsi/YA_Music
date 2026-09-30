@@ -41,8 +41,8 @@ export const useMusicStore = create<MusicStoreState>()(
           },
         })),
       setUrlTrack: urlTrack => set({ urlTrack }),
-      changeTrack: (next = true, isShuffle = false) => {
-        const { tracks, currentTrack } = get();
+      changeTrack: (next = true) => {
+        const { tracks, currentTrack, sequenceStatus, sourceDefault } = get();
 
         const foundTrackIndex = tracks.findIndex(
           track => String(track.id) === currentTrack?.id,
@@ -50,7 +50,7 @@ export const useMusicStore = create<MusicStoreState>()(
 
         let newIndex = 0;
 
-        if (isShuffle) {
+        if (sourceDefault?.source === 'playlist' && sequenceStatus?.shuffle) {
           // Если включено перемешивание, то получаем случайнок число от 0 до количества треков, кроме найденного
           newIndex = randomExcept(tracks.length, foundTrackIndex);
         } else {

@@ -15,7 +15,7 @@ export function HomePage() {
   const { playlists, currentPlaylistIndex, onLoadPlaylist, onRefrashPlaylist } =
     useLoadPlaylist();
 
-  const { isNotTrack, track, urlTrack, sequenceStatus, isLiked, onLikeClick } =
+  const { isNotTrack, track, urlTrack, isLiked, onLikeClick } =
     usePlayerPanel();
 
   const handleLikeClicked = async (isLike: boolean) => {
@@ -50,7 +50,6 @@ export function HomePage() {
         <PlayPanel
           track={track}
           urlTrack={urlTrack}
-          sequenceStatus={sequenceStatus}
           isLiked={isLiked}
           isNotTrack={isNotTrack}
           onLikeClick={handleLikeClicked}

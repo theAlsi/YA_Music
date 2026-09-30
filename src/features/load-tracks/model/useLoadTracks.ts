@@ -96,27 +96,27 @@ export const useLoadTracks = (): UseLoadTracks => {
 
   useEffect(() => {
     loadLikes();
-  }, [playlists]);
+
+    if (sourceDefault?.source === 'station') return;
+
+    const foundPlaylist = playlists.find(
+      list => String(list.uid) === sourceDefault?.id,
+    );
+
+    if (!foundPlaylist) return;
+
+    const tracksMap = foundPlaylist.tracks.reduce(
+      (acc, item) => (item?.track ? [...acc, item.track] : acc),
+      [] as Track[],
+    );
+
+    setTracks(tracksMap);
+  }, [playlists, sourceDefault]);
 
   useEffect(() => {
     mountedRef.current = true;
 
-    if (sourceDefault?.source === 'playlist') {
-      const foundPlaylist = playlists.find(
-        list => String(list.uid) === sourceDefault.id,
-      );
-
-      if (!foundPlaylist) return;
-
-      const tracksMap = foundPlaylist.tracks.reduce(
-        (acc, item) => (item?.track ? [...acc, item.track] : acc),
-        [] as Track[],
-      );
-
-      setTracks(tracksMap);
-
-      return;
-    }
+    if (sourceDefault?.source === 'playlist') return;
 
     loadStation(sourceDefault?.id).then(res => {
       setTracks(res);
