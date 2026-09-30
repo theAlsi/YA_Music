@@ -5,7 +5,11 @@ import { useShallow } from 'zustand/shallow';
 import { useFeedbackStore } from '@entities/feedback-store';
 import { useMusicStore } from '@entities/music';
 
-import { getLikeTraksService, getStationByIdService } from '@shared/api';
+import {
+  getLikeTraksService,
+  getSessionTracksService,
+  getStationByIdService,
+} from '@shared/api';
 import { useApi } from '@shared/lib';
 import { Track } from '@shared/types';
 
@@ -16,19 +20,37 @@ interface UseLoadTracks {
 }
 
 export const useLoadTracks = (): UseLoadTracks => {
-  const { sourceDefault, playlists, tracks, setTracks, userId, setLikeTracks } =
-    useMusicStore(
+  const {
+    sourceDefault,
+    playlists,
+    tracks,
+    setTracks,
+    userId,
+    setLikeTracks,
+    changeTrack,
+    currentTrack,
+  } = useMusicStore(
+    useShallow(s => ({
+      sourceDefault: s.sourceDefault,
+      playlists: s.playlists,
+      tracks: s.tracks,
+      setTracks: s.setTracks,
+      userId: s.userId,
+      setLikeTracks: s.setLikeTracks,
+      changeTrack: s.changeTrack,
+      currentTrack: s.currentTrack,
+    })),
+  );
+
+  const { setStation, pendingTracks, pendingFeedbacks, radioSessionId } =
+    useFeedbackStore(
       useShallow(s => ({
-        sourceDefault: s.sourceDefault,
-        playlists: s.playlists,
-        tracks: s.tracks,
-        setTracks: s.setTracks,
-        userId: s.userId,
-        setLikeTracks: s.setLikeTracks,
+        radioSessionId: s.radioSessionId,
+        setStation: s.setStation,
+        pendingFeedbacks: s.pendingFeedbacks,
+        pendingTracks: s.pendingTracks,
       })),
     );
-
-  const setStation = useFeedbackStore(s => s.setStation);
 
   const mountedRef = useRef(true);
 
@@ -37,6 +59,7 @@ export const useLoadTracks = (): UseLoadTracks => {
 
   const { run: getStationById } = useApi(getStationByIdService);
   const { run: getLikeTraks } = useApi(getLikeTraksService);
+  const { run: getSessionTraks } = useApi(getSessionTracksService);
 
   const loadStation = useCallback(
     async (stationId?: string): Promise<Track[]> => {
@@ -81,6 +104,8 @@ export const useLoadTracks = (): UseLoadTracks => {
   );
 
   const loadLikes = useCallback(async () => {
+    if (!userId) return;
+
     try {
       const likesResult = await getLikeTraks(String(userId));
 
@@ -93,6 +118,54 @@ export const useLoadTracks = (): UseLoadTracks => {
       console.error(err);
     }
   }, [userId, setLikeTracks]);
+
+  const loadRotorTracks = useCallback(async (): Promise<void> => {
+    if (!radioSessionId) return;
+
+    try {
+      // Получаем новую партию трэков на основе массива предыдущих трэков и фидбэков
+      const getSession = await getSessionTraks(
+        radioSessionId,
+        pendingTracks,
+        pendingFeedbacks,
+      );
+
+      if (!getSession) return;
+
+      const sessionResult = getSession.result;
+
+      // Сохраняем новый batchId
+      setStation({
+        radioSessionId,
+        batchId: sessionResult.batchId,
+      });
+
+      // Выбираем трэки
+      const tracksStation = sessionResult.sequence.reduce(
+        (acc, seq) => (seq.type === 'track' ? [...acc, seq.track] : acc),
+        [] as Track[],
+      );
+
+      // Находим индекс текущего трэка
+      const foundIndex = tracks.findIndex(
+        track => track.id === currentTrack?.id,
+      );
+
+      // И заменяем все последующие на новые
+      const newTracks = [...tracks.slice(0, foundIndex + 1), ...tracksStation];
+
+      setTracks(newTracks);
+    } catch (err) {
+      console.error(err);
+    }
+  }, [
+    radioSessionId,
+    getSessionTraks,
+    pendingTracks,
+    pendingFeedbacks,
+    tracks,
+    currentTrack,
+  ]);
 
   useEffect(() => {
     loadLikes();
@@ -126,6 +199,20 @@ export const useLoadTracks = (): UseLoadTracks => {
       mountedRef.current = false;
     };
   }, [sourceDefault]);
+
+  useEffect(() => {
+    if (!pendingFeedbacks.length) return;
+
+    const lastPending = pendingFeedbacks[pendingFeedbacks.length - 1];
+
+    const lastType = lastPending.event.type;
+
+    if (!['dislike', 'skip'].includes(lastType)) return;
+
+    loadRotorTracks().then(() => {
+      changeTrack(true);
+    });
+  }, [pendingFeedbacks]);
 
   return {
     tracks,

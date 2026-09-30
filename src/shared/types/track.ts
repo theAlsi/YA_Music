@@ -223,4 +223,17 @@ export interface FeedbackPayload {
   batchId: string;
   from: string;
   totalPlayedSeconds?: number;
+  trackLengthSeconds?: number;
+}
+
+export interface PendingFeedback {
+  from: string;
+  batchId: string;
+  event: {
+    type: FeedbackType;
+    timestamp: string;
+    trackId: string;
+    totalPlayedSeconds?: number;
+    trackLengthSeconds?: number;
+  };
 }

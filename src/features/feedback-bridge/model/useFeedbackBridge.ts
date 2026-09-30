@@ -48,11 +48,17 @@ export const useFeedbackBridge = (): UseFeedbackBridge => {
   const onPlayerEnd = useCallback(async (): Promise<void> => {
     const musicStore = useMusicStore.getState();
 
-    const isPlaylist = musicStore.sourceDefault?.source === 'playlist';
+    const isRotor = musicStore.sourceDefault?.source === 'station';
 
-    if (isPlaylist) {
-      musicStore.changeTrack(true);
+    if (isRotor) {
+      // При прослушивании канала и окончании трэка сохраняем фидбэк в массив
+      const feedBackStore = useFeedbackStore.getState();
+
+      feedBackStore.markStarted();
+      feedBackStore.addPendingFeedback('trackFinished');
     }
+
+    musicStore.changeTrack(true);
   }, []);
 
   useEffect(() => {
@@ -61,6 +67,7 @@ export const useFeedbackBridge = (): UseFeedbackBridge => {
 
       if (musicStore.sourceDefault?.source === 'playlist') return;
 
+      // Отправляем фидбэк только при прослушивании канала
       useFeedbackStore.getState().markStarted();
 
       sendFeedback('trackStarted');

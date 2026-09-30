@@ -20,6 +20,7 @@ interface UsePlayerPanel {
   isLiked: boolean;
 
   onLikeClick: (isLike: boolean) => Promise<void>;
+  onChangeTrack: (next: boolean) => void;
 }
 
 export const usePlayerPanel = (): UsePlayerPanel => {
@@ -37,6 +38,7 @@ export const usePlayerPanel = (): UsePlayerPanel => {
     userId,
     likeTracks,
     removeLikeTrack,
+    sourceDefault,
   } = useMusicStore(
     useShallow(s => ({
       track: s.currentTrack,
@@ -46,11 +48,17 @@ export const usePlayerPanel = (): UsePlayerPanel => {
       userId: s.userId,
       likeTracks: s.likeTracks,
       removeLikeTrack: s.removeLikeTrack,
+      sourceDefault: s.sourceDefault,
     })),
   );
 
-  const setTrack = useFeedbackStore(s => s.setTrack);
-  const markStarted = useFeedbackStore(s => s.markStarted);
+  const { setTrack, markStarted, addPendingFeedback } = useFeedbackStore(
+    useShallow(s => ({
+      setTrack: s.setTrack,
+      markStarted: s.markStarted,
+      addPendingFeedback: s.addPendingFeedback,
+    })),
+  );
 
   const trackLikeId = useMemo(() => {
     const trackIds =
@@ -64,14 +72,14 @@ export const usePlayerPanel = (): UsePlayerPanel => {
   const isNotTrack = useMemo(() => !track, [track]);
 
   useEffect(() => {
-    setTrack(`${track?.id}:${track?.albums?.[0]?.id}`);
+    if (track) setTrack(track);
   }, [track]);
 
   const onLikeClick = useCallback(
     async (isLike: boolean) => {
       if (!userId || !track) return;
 
-      markStarted(position);
+      markStarted((track.durationMs / 1000) * (position / 100));
 
       if (isLike) {
         if (isLiked && trackLikeId) {
@@ -90,12 +98,22 @@ export const usePlayerPanel = (): UsePlayerPanel => {
         return;
       }
 
-      await sendFeedback('dislike');
-
-      changeTrack(true);
+      addPendingFeedback('dislike');
     },
     [track, userId, isLiked, trackLikeId],
   );
+
+  const onChangeTrack = async (next: boolean) => {
+    if (sourceDefault?.source === 'station' && track && next) {
+      markStarted((track.durationMs / 1000) * (position / 100));
+
+      addPendingFeedback('skip');
+
+      return;
+    }
+
+    changeTrack(next);
+  };
 
   return {
     isNotTrack,
@@ -105,5 +123,6 @@ export const usePlayerPanel = (): UsePlayerPanel => {
     isLiked,
 
     onLikeClick,
+    onChangeTrack,
   };
 };

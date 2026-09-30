@@ -2,6 +2,7 @@ import type {
   Account,
   FeedbackPayload,
   LikeTracksService,
+  PendingFeedback,
   Playlist,
   RotorDashboard,
   ServiseResult,
@@ -135,6 +136,20 @@ export const feedbackStationService = (
         batchId: payload?.batchId,
         from: payload?.from,
       },
+      { signal },
+    )
+    .then(r => r.data);
+
+export const getSessionTracksService = (
+  signal?: AbortSignal,
+  radioSessionId?: string,
+  queue?: string[],
+  feedbacks?: PendingFeedback[],
+) =>
+  apiClient
+    .post<ServiseResult<StationTracksResult>>(
+      `rotor/session/${radioSessionId}/tracks`,
+      { queue, feedbacks },
       { signal },
     )
     .then(r => r.data);

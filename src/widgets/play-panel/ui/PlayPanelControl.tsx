@@ -14,15 +14,16 @@ interface PlayPanelControlProps {
   isLiked: boolean;
 
   onLikeClick: (isLike: boolean) => void;
+  onChangeTrack: (next: boolean) => void;
 }
 
 export function PlayPanelControl({
   isLiked,
   onLikeClick,
+  onChangeTrack,
 }: PlayPanelControlProps) {
   const { status } = usePlayer();
 
-  const changeTrack = useMusicStore(s => s.changeTrack);
   const setSequenceStatus = useMusicStore(s => s.setSequenceStatus);
   const sourceDefault = useMusicStore(s => s.sourceDefault);
 
@@ -86,7 +87,7 @@ export function PlayPanelControl({
         name="play-skip-back"
         color="#fff"
         size={24}
-        onPress={() => changeTrack(false)}
+        onPress={() => onChangeTrack(false)}
       />
 
       <IconButton
@@ -102,7 +103,7 @@ export function PlayPanelControl({
         name="play-skip-forward"
         color="#fff"
         size={24}
-        onPress={() => changeTrack(true)}
+        onPress={() => onChangeTrack(true)}
       />
 
       {isPlaylist && (

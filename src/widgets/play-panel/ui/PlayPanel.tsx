@@ -17,6 +17,7 @@ interface PlayPanelProps {
   urlTrack: string | null;
   isLiked: boolean;
   onLikeClick: (isLike: boolean) => void;
+  onChangeTrack: (next: boolean) => void;
 }
 
 export function PlayPanel({
@@ -25,6 +26,7 @@ export function PlayPanel({
   urlTrack,
   isLiked,
   onLikeClick,
+  onChangeTrack,
 }: PlayPanelProps) {
   const { status, position } = usePlayer();
 
@@ -70,7 +72,11 @@ export function PlayPanel({
           <TrackSmall track={track} isOneLineTitle={false} />
         </View>
 
-        <PlayPanelControl isLiked={isLiked} onLikeClick={onLikeClick} />
+        <PlayPanelControl
+          isLiked={isLiked}
+          onLikeClick={onLikeClick}
+          onChangeTrack={onChangeTrack}
+        />
 
         <View style={styles.panelRight}>
           <IconButton
