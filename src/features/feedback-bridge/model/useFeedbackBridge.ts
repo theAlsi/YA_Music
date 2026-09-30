@@ -57,6 +57,10 @@ export const useFeedbackBridge = (): UseFeedbackBridge => {
 
   useEffect(() => {
     const subStart = VLCPlayerEmitter.addListener('onPlayerStart', () => {
+      const musicStore = useMusicStore.getState();
+
+      if (musicStore.sourceDefault?.source === 'playlist') return;
+
       useFeedbackStore.getState().markStarted();
 
       sendFeedback('trackStarted');
