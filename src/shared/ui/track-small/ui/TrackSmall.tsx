@@ -36,7 +36,9 @@ export function TrackSmall({ track, isOneLineTitle = true }: TrackSmallProps) {
           {track?.title}
         </Text>
 
-        <Text style={styles.textArtist}>{track?.artists?.[0]?.name}</Text>
+        <Text style={styles.textArtist} {...titleProps}>
+          {track?.artists?.[0]?.name}
+        </Text>
       </View>
     </View>
   );

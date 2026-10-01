@@ -140,6 +140,7 @@ export interface Track {
   storageDir: string;
   title: string;
   type: string;
+  backgroundVideoUri?: string;
 }
 
 export interface TrackItem {

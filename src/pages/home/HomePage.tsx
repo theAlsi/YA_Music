@@ -3,13 +3,15 @@ import { StyleSheet, View } from 'react-native';
 import { useLoadPlaylist } from '@features/load-playlists';
 import { usePlayerPanel } from '@features/player-panel';
 
+import { Album } from '@widgets/album';
+import { Artists } from '@widgets/artist';
 import { Equalizer } from '@widgets/equalizer';
 import { PlayPanel } from '@widgets/play-panel';
 import { PlayList } from '@widgets/playlist';
 import { Rotors } from '@widgets/rotor';
 import { TrackList } from '@widgets/tracklist';
 
-import { BACKGROUND_BASE, BACKGROUND_SURFACE } from '@shared/theme';
+import { BACKGROUND_BASE } from '@shared/theme';
 
 export function HomePage() {
   const { playlists, currentPlaylistIndex, onLoadPlaylist, onRefrashPlaylist } =
@@ -39,12 +41,12 @@ export function HomePage() {
 
         <View style={styles.wrapperCenter}>
           <View style={styles.wrapperLeft}>
-            <View style={styles.fullInform} />
+            <Album />
 
             <Equalizer />
           </View>
 
-          <View style={styles.fullInform} />
+          <Artists />
         </View>
 
         <PlayPanel
@@ -81,11 +83,7 @@ const styles = StyleSheet.create({
   },
   wrapperLeft: {
     gap: 16,
-  },
-  fullInform: {
-    flex: 1,
-    backgroundColor: BACKGROUND_SURFACE,
-    borderRadius: 16,
+    // width: 580,
   },
   error: {
     color: 'red',

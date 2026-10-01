@@ -6,3 +6,5 @@ export const COLOR_TEXT_SECONDARY = '#9aa4c0';
 export const RADIUS_PANEL = 16;
 export const COLOR_BUTTON = '#2a3550';
 export const LINEAR_GRADIENT = 'linear-gradient(135deg, #4f88ff, #112ed3)';
+
+export const ALBUM_SIZE = '400x400';
