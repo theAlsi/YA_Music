@@ -203,15 +203,27 @@ export const useLoadTracks = (): UseLoadTracks => {
   useEffect(() => {
     if (!pendingFeedbacks.length) return;
 
+    const loadNextTracks = async () => {
+      await loadRotorTracks();
+
+      changeTrack(true);
+    };
+
     const lastPending = pendingFeedbacks[pendingFeedbacks.length - 1];
 
     const lastType = lastPending.event.type;
 
+    if (lastType === 'trackFinished') {
+      const isLastTrack = currentTrack?.id === tracks.at(-1)?.id;
+
+      isLastTrack ? loadNextTracks() : changeTrack(true);
+
+      return;
+    }
+
     if (!['dislike', 'skip'].includes(lastType)) return;
 
-    loadRotorTracks().then(() => {
-      changeTrack(true);
-    });
+    loadNextTracks();
   }, [pendingFeedbacks]);
 
   return {

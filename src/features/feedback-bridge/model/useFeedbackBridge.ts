@@ -56,6 +56,8 @@ export const useFeedbackBridge = (): UseFeedbackBridge => {
 
       feedBackStore.markStarted();
       feedBackStore.addPendingFeedback('trackFinished');
+
+      return;
     }
 
     musicStore.changeTrack(true);
