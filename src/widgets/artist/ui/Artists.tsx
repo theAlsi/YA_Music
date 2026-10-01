@@ -14,8 +14,6 @@ const ArtistsComponent = () => {
 
   const urlVideo = track?.backgroundVideoUri || null;
 
-  console.log('Track', track, urlVideo);
-
   return (
     <View style={styles.wrapper}>
       {urlVideo && (
