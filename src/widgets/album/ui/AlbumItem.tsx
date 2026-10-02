@@ -63,6 +63,7 @@ const styles = StyleSheet.create({
     height: '100%',
     aspectRatio: 1 / 1,
     overflow: 'hidden',
+    maxWidth: '35%',
   },
   wrapperTitle: {
     gap: 4,

@@ -46,7 +46,6 @@ const styles = StyleSheet.create({
     backgroundColor: BACKGROUND_SURFACE,
     borderRadius: RADIUS_PANEL,
     flexWrap: 'wrap',
-    borderWidth: 2,
     flexDirection: 'column',
   },
   wrapperArtists: {
@@ -60,6 +59,8 @@ const styles = StyleSheet.create({
     flex: 1,
     width: '100%',
     height: '100%',
+    borderRadius: RADIUS_PANEL,
+    overflow: 'hidden',
   },
   video: {
     width: '100%',
