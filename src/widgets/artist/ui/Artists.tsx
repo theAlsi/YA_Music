@@ -1,11 +1,15 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
 import { VLCVideo } from '@shared/native';
-import { BACKGROUND_SURFACE, COLOR_TEXT_SECONDARY } from '@shared/theme';
+import {
+  BACKGROUND_SURFACE,
+  COLOR_TEXT_SECONDARY,
+  RADIUS_PANEL,
+} from '@shared/theme';
 
 import { ArtistItem } from './ArtistItem';
 
@@ -23,8 +27,6 @@ const ArtistsComponent = () => {
       )}
       {!urlVideo && (
         <View style={styles.wrapperArtists}>
-          <Text style={styles.title}>Исполнители</Text>
-
           {track &&
             track.artists.length &&
             track.artists.map(artist => (
@@ -42,14 +44,17 @@ const styles = StyleSheet.create({
   wrapper: {
     flex: 1,
     backgroundColor: BACKGROUND_SURFACE,
-    borderRadius: 16,
+    borderRadius: RADIUS_PANEL,
     flexWrap: 'wrap',
     borderWidth: 2,
     flexDirection: 'column',
   },
   wrapperArtists: {
     flex: 1,
-    padding: 16,
+    flexDirection: 'column',
+    width: '100%',
+    overflow: 'hidden',
+    borderRadius: RADIUS_PANEL,
   },
   wrapperVideo: {
     flex: 1,

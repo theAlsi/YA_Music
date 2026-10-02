@@ -2,7 +2,13 @@ import React, { useMemo } from 'react';
 
 import { Image, StyleSheet, Text, View } from 'react-native';
 
-import { ALBUM_SIZE, COLOR_TEXT_BASE, RADIUS_PANEL } from '@shared/theme';
+import {
+  ALBUM_SIZE,
+  BACKGROUND_SURFACE,
+  COLOR_TEXT_BASE,
+  LINEAR_GRADIENT,
+  RADIUS_PANEL,
+} from '@shared/theme';
 import { Artist } from '@shared/types';
 
 interface ArtistItemProps {
@@ -17,14 +23,14 @@ const ArtistItemComponent = ({ artist }: ArtistItemProps) => {
 
   return (
     <View style={styles.wrapper}>
-      <Text style={styles.name}>{artist.name}</Text>
+      <Image
+        source={{ uri: imageUrl }}
+        style={styles.avatar}
+        resizeMode="cover"
+      />
 
-      <View style={styles.wrapperAvatar}>
-        <Image
-          source={{ uri: imageUrl }}
-          style={styles.avatar}
-          resizeMode="contain"
-        />
+      <View style={styles.wrapperName}>
+        <Text style={styles.name}>{artist.name}</Text>
       </View>
     </View>
   );
@@ -35,25 +41,26 @@ export const ArtistItem = React.memo(ArtistItemComponent);
 const styles = StyleSheet.create({
   wrapper: {
     flex: 1,
-    flexDirection: 'column',
-    gap: 8,
-    borderWidth: 1,
-  },
-  wrapperAvatar: {
-    borderRadius: RADIUS_PANEL,
-    // width: '100%',
-    // height: '100%',
-    // aspectRatio: 1 / 1,
-    overflow: 'hidden',
-    flex: 1,
+    width: '100%',
+    height: '100%',
   },
   avatar: {
     width: '100%',
     height: '100%',
   },
+  wrapperName: {
+    position: 'absolute',
+    backgroundColor: BACKGROUND_SURFACE,
+    top: 8,
+    left: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: RADIUS_PANEL,
+    experimental_backgroundImage: LINEAR_GRADIENT,
+  },
   name: {
     color: COLOR_TEXT_BASE,
-    fontSize: 20,
+    fontSize: 12,
     fontWeight: 'bold',
   },
 });
