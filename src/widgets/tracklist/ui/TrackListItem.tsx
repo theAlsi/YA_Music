@@ -14,9 +14,10 @@ import { IconEqualizer, TrackSmall } from '@shared/ui';
 
 interface TrackListItemProps {
   track?: Track;
+  index?: number;
 }
 
-export function TrackListItem({ track }: TrackListItemProps) {
+export function TrackListItem({ track, index }: TrackListItemProps) {
   const { status } = usePlayer();
 
   const [isHovered, setIsHovered] = useState(false);
@@ -64,6 +65,8 @@ export function TrackListItem({ track }: TrackListItemProps) {
             style={styles.iconEqul}
           />
         )}
+
+        {!isActive && index && <Text style={styles.iconEqul}>{index}.</Text>}
       </Animated.View>
     </Pressable>
   );
@@ -87,5 +90,6 @@ const styles = StyleSheet.create({
   iconEqul: {
     position: 'absolute',
     left: 2,
+    color: COLOR_TEXT_SECONDARY,
   },
 });

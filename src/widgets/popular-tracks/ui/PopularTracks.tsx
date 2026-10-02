@@ -1,6 +1,10 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
+
+import { useLoadPopularTracks } from '@features/load-populat-tracks';
+
+import { TrackListItem } from '@widgets/tracklist';
 
 import {
   BACKGROUND_SURFACE,
@@ -9,9 +13,21 @@ import {
 } from '@shared/theme';
 
 const PopularTracksComponent = () => {
+  const { popularTracks } = useLoadPopularTracks();
+
   return (
     <View style={styles.wrapper}>
       <Text style={styles.title}>Популярные треки</Text>
+
+      <FlatList
+        data={popularTracks}
+        keyExtractor={item => item.id}
+        renderItem={({ item, index }) => (
+          <View style={styles.wrapperItem}>
+            <TrackListItem track={item} index={index + 1} />
+          </View>
+        )}
+      />
     </View>
   );
 };
@@ -24,6 +40,9 @@ const styles = StyleSheet.create({
     backgroundColor: BACKGROUND_SURFACE,
     flex: 1,
     padding: RADIUS_PANEL,
+  },
+  wrapperItem: {
+    flex: 1,
   },
   title: {
     color: COLOR_TEXT_SECONDARY,
