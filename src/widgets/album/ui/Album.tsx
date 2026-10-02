@@ -8,12 +8,22 @@ import { BACKGROUND_SURFACE, COLOR_TEXT_SECONDARY } from '@shared/theme';
 
 import { AlbumItem } from './AlbumItem';
 
-const AlbumComponent = () => {
+interface AlbumProps {
+  width: number;
+}
+
+const AlbumComponent = ({ width }: AlbumProps) => {
   const track = useMusicStore(s => s.currentTrack);
 
+  const styleWrapper = {
+    ...styles.wrapper,
+    width,
+  };
+
   return (
-    <View style={styles.wrapper}>
+    <View style={styleWrapper}>
       <Text style={styles.title}>Альбомы</Text>
+
       {track &&
         track.albums.map(album => <AlbumItem key={album.id} album={album} />)}
     </View>
@@ -25,7 +35,6 @@ export const Album = React.memo(AlbumComponent);
 const styles = StyleSheet.create({
   wrapper: {
     flex: 1,
-    // width: '100%',
     backgroundColor: BACKGROUND_SURFACE,
     borderRadius: 16,
     flexWrap: 'wrap',

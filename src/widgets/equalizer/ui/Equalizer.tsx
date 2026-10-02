@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 
-import { View, FlatList, StyleSheet, Text } from 'react-native';
+import {
+  View,
+  FlatList,
+  StyleSheet,
+  Text,
+  LayoutChangeEvent,
+} from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
@@ -14,7 +20,11 @@ import { LoudnessMeter, Slider } from '@shared/ui';
 import { BANDS, EQUALIZER_LEVEL } from '../config';
 import { EqualizerPreset } from './EqualizerPreset';
 
-export function Equalizer() {
+interface EqualizerProps {
+  onLayout?: (event: LayoutChangeEvent) => void;
+}
+
+export function Equalizer({ onLayout }: EqualizerProps) {
   const presets = useMusicStore(s => s.presets);
 
   const [bands, setBands] = useState<Record<number, number> | null>(null);
@@ -53,7 +63,7 @@ export function Equalizer() {
   };
 
   return (
-    <View style={styles.wrapper}>
+    <View style={styles.wrapper} onLayout={onLayout}>
       <View style={styles.presets}>
         <FlatList
           data={presets}

@@ -56,6 +56,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     gap: 8,
+    width: '100%',
   },
   wrapperAvatar: {
     borderRadius: RADIUS_PANEL,
@@ -65,6 +66,7 @@ const styles = StyleSheet.create({
   },
   wrapperTitle: {
     gap: 4,
+    flex: 1,
   },
   avatar: {
     height: '100%',
@@ -78,6 +80,7 @@ const styles = StyleSheet.create({
     color: COLOR_TEXT_BASE,
     fontSize: 20,
     fontWeight: 'bold',
+    width: '100%',
   },
   label: {
     color: COLOR_TEXT_SECONDARY,

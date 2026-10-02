@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { StyleSheet, View } from 'react-native';
 
 import { useLoadPlaylist } from '@features/load-playlists';
@@ -14,6 +16,8 @@ import { TrackList } from '@widgets/tracklist';
 import { BACKGROUND_BASE } from '@shared/theme';
 
 export function HomePage() {
+  const [widthEqualizer, setWidthEqualizer] = useState(0);
+
   const { playlists, currentPlaylistIndex, onLoadPlaylist, onRefrashPlaylist } =
     useLoadPlaylist();
 
@@ -41,9 +45,11 @@ export function HomePage() {
 
         <View style={styles.wrapperCenter}>
           <View style={styles.wrapperLeft}>
-            <Album />
+            <Album width={widthEqualizer} />
 
-            <Equalizer />
+            <Equalizer
+              onLayout={e => setWidthEqualizer(e.nativeEvent.layout.width)}
+            />
           </View>
 
           <Artists />
@@ -83,7 +89,6 @@ const styles = StyleSheet.create({
   },
   wrapperLeft: {
     gap: 16,
-    // width: 580,
   },
   error: {
     color: 'red',
