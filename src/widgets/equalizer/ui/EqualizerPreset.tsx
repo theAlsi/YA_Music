@@ -57,6 +57,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 16,
     cursor: 'pointer',
+    width: 150,
   },
   text: {
     color: '#e6eaf2',

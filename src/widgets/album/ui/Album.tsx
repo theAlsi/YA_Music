@@ -8,20 +8,11 @@ import { BACKGROUND_SURFACE, COLOR_TEXT_SECONDARY } from '@shared/theme';
 
 import { AlbumItem } from './AlbumItem';
 
-interface AlbumProps {
-  width: number;
-}
-
-const AlbumComponent = ({ width }: AlbumProps) => {
+const AlbumComponent = () => {
   const track = useMusicStore(s => s.currentTrack);
 
-  const styleWrapper = {
-    ...styles.wrapper,
-    width,
-  };
-
   return (
-    <View style={styleWrapper}>
+    <View style={styles.wrapper}>
       <Text style={styles.title}>Альбомы</Text>
 
       {track &&

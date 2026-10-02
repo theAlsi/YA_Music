@@ -64,9 +64,10 @@ export function Equalizer({ onLayout }: EqualizerProps) {
 
   return (
     <View style={styles.wrapper} onLayout={onLayout}>
-      <View style={styles.presets}>
+      <View style={styles.wrapperPresets}>
         <FlatList
           data={presets}
+          numColumns={2}
           renderItem={({ item }) => <EqualizerPreset preset={item} />}
         />
       </View>
@@ -109,19 +110,20 @@ const styles = StyleSheet.create({
     height: 250,
     overflow: 'hidden',
   },
-  presets: {
+  wrapperPresets: {
     paddingHorizontal: 16,
     paddingVertical: 8,
-  },
-  equalizer: {
     flex: 1,
-    flexDirection: 'row',
-    overflow: 'hidden',
   },
   wrapperEqualizer: {
     paddingVertical: 8,
     overflow: 'hidden',
     paddingRight: 16,
+  },
+  equalizer: {
+    flex: 1,
+    flexDirection: 'row',
+    overflow: 'hidden',
   },
   wrapperLavel: {
     alignItems: 'center',

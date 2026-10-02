@@ -42,11 +42,10 @@ export const Artists = React.memo(ArtistsComponent);
 
 const styles = StyleSheet.create({
   wrapper: {
-    flex: 1,
     backgroundColor: BACKGROUND_SURFACE,
     borderRadius: RADIUS_PANEL,
-    flexWrap: 'wrap',
-    flexDirection: 'column',
+    height: '100%',
+    aspectRatio: 9 / 16,
   },
   wrapperArtists: {
     flex: 1,
