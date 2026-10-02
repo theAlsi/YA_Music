@@ -7,15 +7,18 @@ import Animated from 'react-native-reanimated';
 import { useSelectTrack } from '@features/select-track';
 
 import { formatDuration } from '@shared/lib';
+import { usePlayer } from '@shared/player-context';
 import { COLOR_TEXT_SECONDARY, HEIGHT_TRACK_ITEM } from '@shared/theme';
 import { Track } from '@shared/types';
-import { TrackSmall } from '@shared/ui';
+import { IconEqualizer, TrackSmall } from '@shared/ui';
 
 interface TrackListItemProps {
   track?: Track;
 }
 
 export function TrackListItem({ track }: TrackListItemProps) {
+  const { status } = usePlayer();
+
   const [isHovered, setIsHovered] = useState(false);
 
   const { currentTrack, selectTrack } = useSelectTrack();
@@ -27,7 +30,7 @@ export function TrackListItem({ track }: TrackListItemProps) {
 
   const containerStyle = {
     ...styles.playlistItem,
-    backgroundColor: isHovered || isActive ? '#2A3550' : 'inherit', // rgba(255,255,255,0.08)
+    backgroundColor: isHovered || isActive ? '#2A3550' : 'inherit',
     cursor: 'pointer',
   };
 
@@ -53,6 +56,14 @@ export function TrackListItem({ track }: TrackListItemProps) {
             {formatDuration(track?.durationMs)}
           </Text>
         </View>
+
+        {isActive && (
+          <IconEqualizer
+            playing={status?.isPlaying || false}
+            size={15}
+            style={styles.iconEqul}
+          />
+        )}
       </Animated.View>
     </Pressable>
   );
@@ -63,7 +74,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: HEIGHT_TRACK_ITEM,
     paddingVertical: 8,
-    paddingHorizontal: 16,
+    paddingLeft: 20,
+    paddingRight: 16,
     borderRadius: 16,
     width: '100%',
     alignItems: 'center',
@@ -71,5 +83,9 @@ const styles = StyleSheet.create({
   },
   duration: {
     color: COLOR_TEXT_SECONDARY,
+  },
+  iconEqul: {
+    position: 'absolute',
+    left: 2,
   },
 });

@@ -1,9 +1,11 @@
 import type {
   Account,
+  AlbumsByAristService,
   FeedbackPayload,
   LikeTracksService,
   PendingFeedback,
   Playlist,
+  PopularTracksService,
   RotorDashboard,
   ServiseResult,
   StationTracksResult,
@@ -150,6 +152,29 @@ export const getSessionTracksService = (
     .post<ServiseResult<StationTracksResult>>(
       `rotor/session/${radioSessionId}/tracks`,
       { queue, feedbacks },
+      { signal },
+    )
+    .then(r => r.data);
+
+// Получение трэков артиста по ID
+export const getPopularTracksService = (
+  signal?: AbortSignal,
+  artistId?: string,
+) =>
+  apiClient
+    .get<ServiseResult<PopularTracksService>>(`/artists/${artistId}/tracks`, {
+      signal,
+    })
+    .then(r => r.data);
+
+// Получение трэков артиста по ID
+export const getAlbumByAristIdService = (
+  signal?: AbortSignal,
+  artistId?: string,
+) =>
+  apiClient
+    .get<ServiseResult<AlbumsByAristService>>(
+      `/artists/${artistId}/blocks/artist-albums`,
       { signal },
     )
     .then(r => r.data);
