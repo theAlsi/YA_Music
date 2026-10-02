@@ -4,7 +4,7 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { useLoadTracks } from '@features/load-tracks';
 
-import { BACKGROUND_SURFACE } from '@shared/theme';
+import { BACKGROUND_SURFACE, HEIGHT_TRACK_ITEM } from '@shared/theme';
 import { Track } from '@shared/types';
 
 import { TrackListItem } from './TrackListItem';
@@ -29,8 +29,13 @@ export function TrackList() {
       <FlatList
         ref={trackListRef}
         data={tracks}
-        keyExtractor={item => String(item.id)}
+        keyExtractor={item => `${item.id}:${item.albums?.[0]?.id}`}
         renderItem={({ item }) => <TrackListItem track={item} />}
+        getItemLayout={(_data, index) => ({
+          length: HEIGHT_TRACK_ITEM,
+          offset: HEIGHT_TRACK_ITEM * index,
+          index,
+        })}
       />
     </View>
   );

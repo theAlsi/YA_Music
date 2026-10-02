@@ -141,15 +141,20 @@ export const useLoadTracks = (): UseLoadTracks => {
         batchId: sessionResult.batchId,
       });
 
-      // Выбираем трэки
-      const tracksStation = sessionResult.sequence.reduce(
-        (acc, seq) => (seq.type === 'track' ? [...acc, seq.track] : acc),
-        [] as Track[],
-      );
-
       // Находим индекс текущего трэка
       const foundIndex = tracks.findIndex(
         track => track.id === currentTrack?.id,
+      );
+
+      const oldTrackIds = tracks.slice(0, foundIndex + 1).map(tr => tr.id);
+
+      // Выбираем трэки
+      const tracksStation = sessionResult.sequence.reduce(
+        (acc, seq) =>
+          seq.type === 'track' && !oldTrackIds.includes(seq.track.id)
+            ? [...acc, seq.track]
+            : acc,
+        [] as Track[],
       );
 
       // И заменяем все последующие на новые
