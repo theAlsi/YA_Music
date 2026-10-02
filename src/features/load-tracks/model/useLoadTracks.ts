@@ -14,6 +14,7 @@ import { useApi } from '@shared/lib';
 import { Track } from '@shared/types';
 
 interface UseLoadTracks {
+  track: Track | null;
   tracks: Track[];
   isLoading: boolean;
   error: Error | null;
@@ -227,6 +228,7 @@ export const useLoadTracks = (): UseLoadTracks => {
   }, [pendingFeedbacks]);
 
   return {
+    track: currentTrack,
     tracks,
     isLoading,
     error,

@@ -7,7 +7,7 @@ import Animated from 'react-native-reanimated';
 import { useSelectTrack } from '@features/select-track';
 
 import { formatDuration } from '@shared/lib';
-import { COLOR_TEXT_SECONDARY } from '@shared/theme';
+import { COLOR_TEXT_SECONDARY, HEIGHT_TRACK_ITEM } from '@shared/theme';
 import { Track } from '@shared/types';
 import { TrackSmall } from '@shared/ui';
 
@@ -61,7 +61,7 @@ export function TrackListItem({ track }: TrackListItemProps) {
 const styles = StyleSheet.create({
   playlistItem: {
     flexDirection: 'row',
-    height: 56,
+    height: HEIGHT_TRACK_ITEM,
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderRadius: 16,

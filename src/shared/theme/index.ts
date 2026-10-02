@@ -8,3 +8,5 @@ export const COLOR_BUTTON = '#2a3550';
 export const LINEAR_GRADIENT = 'linear-gradient(135deg, #4f88ff, #112ed3)';
 
 export const ALBUM_SIZE = '400x400';
+
+export const HEIGHT_TRACK_ITEM = 56;
