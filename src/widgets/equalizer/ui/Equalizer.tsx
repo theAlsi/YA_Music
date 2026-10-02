@@ -68,7 +68,11 @@ export function Equalizer({ onLayout }: EqualizerProps) {
         <FlatList
           data={presets}
           numColumns={2}
-          renderItem={({ item }) => <EqualizerPreset preset={item} />}
+          renderItem={({ item }) => (
+            <View style={styles.wrapperPresetItem}>
+              <EqualizerPreset preset={item} />
+            </View>
+          )}
         />
       </View>
 
@@ -111,8 +115,11 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   wrapperPresets: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 8,
     paddingVertical: 8,
+    flex: 1,
+  },
+  wrapperPresetItem: {
     flex: 1,
   },
   wrapperEqualizer: {

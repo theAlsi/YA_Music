@@ -52,12 +52,12 @@ export function EqualizerPreset({ preset }: EqualizerPresetProps) {
 const styles = StyleSheet.create({
   wrapper: {
     marginVertical: 4,
+    marginHorizontal: 8,
     padding: 8,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 16,
     cursor: 'pointer',
-    width: 150,
   },
   text: {
     color: '#e6eaf2',
