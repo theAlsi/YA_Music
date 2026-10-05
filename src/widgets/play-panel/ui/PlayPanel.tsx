@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { normalizedTitleTrack } from '@shared/lib';
 import { VLCPlayer, TrackDownload } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
-import { BACKGROUND_SURFACE } from '@shared/theme';
+import { BACKGROUND_SURFACE, COLOR_ACTIVE } from '@shared/theme';
 import { Track } from '@shared/types';
 import { IconButton, ProgressBar, TrackSmall } from '@shared/ui';
 
@@ -81,7 +81,7 @@ export function PlayPanel({
         <View style={styles.panelRight}>
           <IconButton
             name="download-outline"
-            color="#fff"
+            color={COLOR_ACTIVE}
             size={24}
             onPress={handleDownLoadFile}
             disabled={isNotTrack}

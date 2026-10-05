@@ -85,7 +85,7 @@ export function PlayPanelControl({
 
       <IconButton
         name="play-skip-back"
-        color="#fff"
+        color={COLOR_ACTIVE}
         size={24}
         onPress={() => onChangeTrack(false)}
       />
@@ -101,7 +101,7 @@ export function PlayPanelControl({
 
       <IconButton
         name="play-skip-forward"
-        color="#fff"
+        color={COLOR_ACTIVE}
         size={24}
         onPress={() => onChangeTrack(true)}
       />

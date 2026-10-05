@@ -30,8 +30,7 @@ export const useLoadPopularTracks = (): UseLoadPopularTracks => {
 
         const tracks = result?.result?.tracks;
 
-        if (tracks)
-          setpopularTracks(tracks.filter(item => item.id !== track?.id));
+        if (tracks) setpopularTracks(tracks);
       } catch (err) {
         if (mountedRef.current) console.error(err);
       }
