@@ -22,6 +22,7 @@ export const useMusicStore = create<MusicStoreState>()(
       sourceDefault: null,
       tracks: [],
       likeTracks: [],
+      volume: 0,
 
       setUserId: uid => set({ userId: uid }),
       setKinds: kinds => set({ kinds }),
@@ -90,6 +91,7 @@ export const useMusicStore = create<MusicStoreState>()(
 
         set({ likeTracks: filterLikeTracks });
       },
+      setVolume: volume => set({ volume }),
     }),
     {
       name: 'ya-player-storage',
@@ -99,6 +101,7 @@ export const useMusicStore = create<MusicStoreState>()(
         currentPreset: state.currentPreset,
         sequenceStatus: state.sequenceStatus,
         sourceDefault: state.sourceDefault,
+        volume: state.volume,
       }),
     },
   ),

@@ -205,6 +205,59 @@ class VLCPlayerModule: RCTEventEmitter {
       return bandsInfo
   }
   
+  @objc
+  func setVolume(_ volume: NSNumber,
+                 resolver resolve: @escaping RCTPromiseResolveBlock,
+                 rejecter reject: @escaping RCTPromiseRejectBlock) {
+      DispatchQueue.main.async {
+        guard let player = self.player else {
+          reject("NO_PLAYER", "Плеер не инициализирован", nil)
+          return
+        }
+        
+        let vol = max(0, min(200, volume.int32Value))
+        player.audio?.volume = vol
+        resolve(Int(player.audio?.volume ?? 0))
+      }
+  }
+  
+  @objc
+  func getVolume(_ resolve: @escaping RCTPromiseResolveBlock,
+                 rejecter reject: @escaping RCTPromiseRejectBlock) {
+    guard let player = self.player else {
+      resolve(["volume": 0, "mute": true])
+      return
+    }
+    
+    resolve([
+      "volume": Int(player.audio?.volume ?? 0),
+      "mute": player.audio?.isMuted ?? false
+    ])
+  }
+  
+  @objc
+  func setMute(_ mute: Bool,
+               resolver resolve: @escaping RCTPromiseResolveBlock,
+               rejecter reject: @escaping RCTPromiseRejectBlock) {
+      DispatchQueue.main.async {
+          guard let player = self.player else {
+              reject("NO_PLAYER", "Плеер не инициализирован", nil)
+              return
+          }
+        
+        player.audio?.isMuted = mute
+        
+        resolve(player.audio?.isMuted)
+      }
+  }
+
+  /// Проверить, включён ли mute.
+  @objc
+  func isMuted(_ resolve: @escaping RCTPromiseResolveBlock,
+               rejecter reject: @escaping RCTPromiseRejectBlock) {
+    resolve(self.player?.audio?.isMuted ?? false)
+  }
+  
   // Получить текущую позицию в миллисекундах
   @objc
   func getPosition(_ resolve: @escaping RCTPromiseResolveBlock,

@@ -21,6 +21,7 @@ export interface MusicStoreState {
   presets: string[];
   currentPreset: string | null;
   currentBand: Record<number, number> | null;
+  volume: number;
   urlTrack: string | null;
   sequenceStatus: SequenceStatus | null;
   tracks: Track[];
@@ -40,4 +41,5 @@ export interface MusicStoreState {
   setTracks: (tracks: Track[]) => void;
   setLikeTracks: (tracks: TrackLike[]) => void;
   removeLikeTrack: (trackId: string) => void;
+  setVolume: (volume: number) => void;
 }

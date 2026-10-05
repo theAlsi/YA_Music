@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import {
   View,
@@ -11,7 +11,9 @@ import {
 import { useMusicStore } from '@entities/music';
 
 import { useSelectBand } from '@features/select-band';
+import { useSelectVolume } from '@features/select-volume';
 
+import { normalizedVolume, sliderValueFromVolume } from '@shared/lib';
 import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
 import { BACKGROUND_SURFACE, COLOR_TEXT_SECONDARY } from '@shared/theme';
@@ -24,12 +26,14 @@ interface EqualizerProps {
   onLayout?: (event: LayoutChangeEvent) => void;
 }
 
-export function Equalizer({ onLayout }: EqualizerProps) {
+const EqualizerComponent = ({ onLayout }: EqualizerProps) => {
   const presets = useMusicStore(s => s.presets);
 
   const [bands, setBands] = useState<Record<number, number> | null>(null);
 
   const { selectBand, currentPreset } = useSelectBand();
+
+  const { setVolume, volume } = useSelectVolume();
 
   useEffect(() => {
     const loadBands = async () => {
@@ -62,6 +66,10 @@ export function Equalizer({ onLayout }: EqualizerProps) {
     selectBand(index, value);
   };
 
+  const handleSetAudioLevel = (value: number) => {
+    setVolume(normalizedVolume(value));
+  };
+
   return (
     <View style={styles.wrapper} onLayout={onLayout}>
       <View style={styles.wrapperPresets}>
@@ -78,7 +86,12 @@ export function Equalizer({ onLayout }: EqualizerProps) {
 
       <View style={styles.wrapperEqualizer}>
         <View style={styles.equalizer}>
-          <Slider isWidthAuto band="уровень" />
+          <Slider
+            isWidthAuto
+            band="уровень"
+            initialValue={sliderValueFromVolume(volume)}
+            onSlidingComplete={handleSetAudioLevel}
+          />
 
           <View style={styles.wrapperLavel}>
             {EQUALIZER_LEVEL.map(item => (
@@ -104,7 +117,9 @@ export function Equalizer({ onLayout }: EqualizerProps) {
       <View />
     </View>
   );
-}
+};
+
+export const Equalizer = React.memo(EqualizerComponent);
 
 const styles = StyleSheet.create({
   wrapper: {
