@@ -4,7 +4,7 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { useLoadPopularTracks } from '@features/load-populat-tracks';
 
-import { TrackListItem } from '@widgets/tracklist';
+import { TrackListItem } from '@widgets/track-list-item';
 
 import {
   BACKGROUND_SURFACE,

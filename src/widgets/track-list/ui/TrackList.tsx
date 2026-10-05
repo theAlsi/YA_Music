@@ -4,10 +4,10 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { useLoadTracks } from '@features/load-tracks';
 
+import { TrackListItem } from '@widgets/track-list-item';
+
 import { BACKGROUND_SURFACE, HEIGHT_TRACK_ITEM } from '@shared/theme';
 import { Track } from '@shared/types';
-
-import { TrackListItem } from './TrackListItem';
 
 export function TrackList() {
   const { track, tracks } = useLoadTracks();

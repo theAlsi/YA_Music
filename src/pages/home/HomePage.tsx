@@ -10,7 +10,7 @@ import { PlayPanel } from '@widgets/play-panel';
 import { PlayList } from '@widgets/playlist';
 import { PopularTracks } from '@widgets/popular-tracks';
 import { Rotors } from '@widgets/rotor';
-import { TrackList } from '@widgets/tracklist';
+import { TrackList } from '@widgets/track-list';
 
 import { BACKGROUND_BASE } from '@shared/theme';
 
