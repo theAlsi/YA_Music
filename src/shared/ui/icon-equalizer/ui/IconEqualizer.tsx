@@ -27,7 +27,7 @@ export function IconEqualizer({
 
   useEffect(() => {
     if (!playing) {
-      // на паузе — «схлопываем» в базу
+      // на паузе — сворачиваем в базу
       setHeights(Array(BAR_COUNT).fill(BASE));
       targetsRef.current = Array(BAR_COUNT).fill(BASE);
 

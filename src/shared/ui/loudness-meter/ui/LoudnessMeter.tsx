@@ -8,7 +8,13 @@ import {
   Animated,
 } from 'react-native';
 
-import { COLOR_BUTTON } from '@shared/theme';
+import {
+  COLOR_ACTIVE,
+  COLOR_BUTTON,
+  COLOR_MAX,
+  COLOR_MEGA_ACTIVE,
+  COLOR_PICK,
+} from '@shared/theme';
 
 const { VLCPlayerModule } = NativeModules;
 const emitter = new NativeEventEmitter(VLCPlayerModule);
@@ -18,17 +24,21 @@ export function LoudnessMeter() {
   const currentValue = useRef(0);
 
   useEffect(() => {
-    const sub = emitter.addListener('onLoudnessUpdate', ({ normalized }) => {
-      const isRising = normalized > currentValue.current;
-      currentValue.current = normalized;
+    const subLoudness = emitter.addListener(
+      'onLoudnessUpdate',
+      ({ normalized }) => {
+        const isRising = normalized > currentValue.current;
+        currentValue.current = normalized;
 
-      Animated.timing(level, {
-        toValue: normalized,
-        duration: isRising ? 30 : 350,
-        useNativeDriver: false,
-      }).start();
-    });
-    return () => sub.remove();
+        Animated.timing(level, {
+          toValue: normalized,
+          duration: isRising ? 30 : 350,
+          useNativeDriver: false,
+        }).start();
+      },
+    );
+
+    return () => subLoudness.remove();
   }, []);
 
   const width = level.interpolate({
@@ -38,7 +48,7 @@ export function LoudnessMeter() {
 
   const backgroundColor = level.interpolate({
     inputRange: [0, 0.6, 0.85, 1],
-    outputRange: ['#4cd964', '#4cd964', '#ffcc00', '#ff3b30'],
+    outputRange: [COLOR_ACTIVE, COLOR_MEGA_ACTIVE, COLOR_MAX, COLOR_PICK],
   });
   return (
     <View style={styles.track}>
