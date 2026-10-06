@@ -15,14 +15,14 @@ interface ProgressBarProps {
   ratio: number;
 
   onSeekPlayer?: (position: number) => void;
-  onDraging?: (isDraging: boolean) => void;
+  onDragging?: (isDragging: boolean) => void;
 }
 
 export function ProgressBar({
   duration,
   ratio,
   onSeekPlayer,
-  onDraging,
+  onDragging,
 }: ProgressBarProps) {
   const trackWidthRef = useRef(0);
   const currentDuration = useRef(0);
@@ -49,7 +49,7 @@ export function ProgressBar({
   }, [duration, ratio]);
 
   useEffect(() => {
-    onDraging?.(isDragging);
+    onDragging?.(isDragging);
   }, [isDragging]);
 
   const onTrackLayout = (e: LayoutChangeEvent) => {

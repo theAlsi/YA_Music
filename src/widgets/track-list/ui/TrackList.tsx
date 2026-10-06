@@ -25,7 +25,7 @@ export function TrackList() {
   }, [track]);
 
   return (
-    <View style={styles.tracklist}>
+    <View style={styles.trackList}>
       <FlatList
         ref={trackListRef}
         data={tracks}
@@ -42,7 +42,7 @@ export function TrackList() {
 }
 
 const styles = StyleSheet.create({
-  tracklist: {
+  trackList: {
     width: 300,
     backgroundColor: BACKGROUND_SURFACE,
     borderRadius: 16,

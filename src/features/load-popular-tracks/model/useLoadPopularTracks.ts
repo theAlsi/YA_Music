@@ -17,7 +17,7 @@ export const useLoadPopularTracks = (): UseLoadPopularTracks => {
 
   const track = useMusicStore(s => s.currentTrack);
 
-  const [popularTracks, setpopularTracks] = useState<Track[]>([]);
+  const [popularTracks, setPopularTracks] = useState<Track[]>([]);
 
   const loadPopularTracks = useCallback(
     async (artistId: string): Promise<void> => {
@@ -30,7 +30,7 @@ export const useLoadPopularTracks = (): UseLoadPopularTracks => {
 
         const tracks = result?.result?.tracks;
 
-        if (tracks) setpopularTracks(tracks);
+        if (tracks) setPopularTracks(tracks);
       } catch (err) {
         if (mountedRef.current) console.error(err);
       }

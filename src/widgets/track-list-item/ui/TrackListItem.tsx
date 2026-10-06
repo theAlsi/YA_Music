@@ -62,11 +62,11 @@ export function TrackListItem({ track, index }: TrackListItemProps) {
           <IconEqualizer
             playing={status?.isPlaying || false}
             size={15}
-            style={styles.iconEqul}
+            style={styles.iconEqual}
           />
         )}
 
-        {!isActive && index && <Text style={styles.iconEqul}>{index}.</Text>}
+        {!isActive && index && <Text style={styles.iconEqual}>{index}.</Text>}
       </Animated.View>
     </Pressable>
   );
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
   duration: {
     color: COLOR_TEXT_SECONDARY,
   },
-  iconEqul: {
+  iconEqual: {
     position: 'absolute',
     left: 2,
     color: COLOR_TEXT_SECONDARY,

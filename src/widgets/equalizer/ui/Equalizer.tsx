@@ -93,9 +93,9 @@ const EqualizerComponent = ({ onLayout }: EqualizerProps) => {
             onSlidingComplete={handleSetAudioLevel}
           />
 
-          <View style={styles.wrapperLavel}>
+          <View style={styles.wrapperLevel}>
             {EQUALIZER_LEVEL.map(item => (
-              <Text key={item} style={styles.textLavel}>
+              <Text key={item} style={styles.textLevel}>
                 {item}
               </Text>
             ))}
@@ -147,14 +147,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     overflow: 'hidden',
   },
-  wrapperLavel: {
+  wrapperLevel: {
     alignItems: 'center',
     flexDirection: 'column',
     justifyContent: 'space-between',
     paddingTop: 4,
     paddingBottom: 24,
   },
-  textLavel: {
+  textLevel: {
     color: COLOR_TEXT_SECONDARY,
   },
 });

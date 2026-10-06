@@ -32,7 +32,7 @@ export function PlayPanel({
 
   const [duration, setDuration] = useState(0);
   const [ratio, setRatio] = useState(0);
-  const [isDraging, setIsDraging] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     if (status?.duration) {
@@ -41,10 +41,10 @@ export function PlayPanel({
   }, [status?.isPlaying]);
 
   useEffect(() => {
-    if (isDraging || duration === 0) return;
+    if (isDragging || duration === 0) return;
 
     setRatio(position / 100);
-  }, [duration, isDraging, position]);
+  }, [duration, isDragging, position]);
 
   const handleNewPosition = (seek: number) => {
     VLCPlayer.seek(seek);
@@ -64,7 +64,7 @@ export function PlayPanel({
         duration={duration}
         ratio={ratio}
         onSeekPlayer={handleNewPosition}
-        onDraging={isDrag => setIsDraging(isDrag)}
+        onDragging={isDrag => setIsDragging(isDrag)}
       />
 
       <View style={styles.panel}>

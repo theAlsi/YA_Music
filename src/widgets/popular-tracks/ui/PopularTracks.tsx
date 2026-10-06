@@ -2,7 +2,7 @@ import React from 'react';
 
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
-import { useLoadPopularTracks } from '@features/load-populat-tracks';
+import { useLoadPopularTracks } from '@features/load-popular-tracks';
 
 import { TrackListItem } from '@widgets/track-list-item';
 

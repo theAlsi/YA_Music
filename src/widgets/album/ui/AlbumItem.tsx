@@ -10,11 +10,11 @@ import {
 } from '@shared/theme';
 import { Album } from '@shared/types';
 
-interface AlbuItemProps {
+interface AlbumItemProps {
   album: Album;
 }
 
-const AlbumItemComponent = ({ album }: AlbuItemProps) => {
+const AlbumItemComponent = ({ album }: AlbumItemProps) => {
   const imageUrl = useMemo(
     () => `https://${album.ogImage.replace('%%', ALBUM_SIZE)}`,
     [album.ogImage],
