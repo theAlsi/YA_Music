@@ -11,9 +11,9 @@ import {
 import {
   COLOR_ACTIVE,
   COLOR_BUTTON,
-  COLOR_MAX,
-  COLOR_MEGA_ACTIVE,
-  COLOR_PICK,
+  COLOR_ACCENT_PURPLE,
+  COLOR_ACCENT_INDIGO,
+  COLOR_ACCENT_MAGENTA,
 } from '@shared/theme';
 
 const { VLCPlayerModule } = NativeModules;
@@ -48,7 +48,12 @@ export function LoudnessMeter() {
 
   const backgroundColor = level.interpolate({
     inputRange: [0, 0.6, 0.85, 1],
-    outputRange: [COLOR_ACTIVE, COLOR_MEGA_ACTIVE, COLOR_MAX, COLOR_PICK],
+    outputRange: [
+      COLOR_ACTIVE,
+      COLOR_ACCENT_INDIGO,
+      COLOR_ACCENT_PURPLE,
+      COLOR_ACCENT_MAGENTA,
+    ],
   });
   return (
     <View style={styles.track}>

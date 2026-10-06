@@ -8,7 +8,11 @@ import { useSelectTrack } from '@features/select-track';
 
 import { formatDuration } from '@shared/lib';
 import { usePlayer } from '@shared/player-context';
-import { COLOR_TEXT_SECONDARY, HEIGHT_TRACK_ITEM } from '@shared/theme';
+import {
+  COLOR_ACCENT,
+  COLOR_TEXT_SECONDARY,
+  HEIGHT_TRACK_ITEM,
+} from '@shared/theme';
 import { Track } from '@shared/types';
 import { IconEqualizer, TrackSmall } from '@shared/ui';
 
@@ -36,7 +40,7 @@ export function TrackListItem({
 
   const containerStyle = {
     ...styles.playlistItem,
-    backgroundColor: isHovered || isActive ? '#2A3550' : 'inherit',
+    backgroundColor: isHovered || isActive ? COLOR_ACCENT : 'inherit',
     cursor: 'pointer',
   };
 
