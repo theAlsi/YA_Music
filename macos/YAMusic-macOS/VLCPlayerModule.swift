@@ -51,7 +51,7 @@ class VLCPlayerModule: RCTEventEmitter {
 
     // Нормализуем в 0…1 для удобства UI (диапазон −40…0 LUFS)
     let normalized = max(0.0, min(1.0, (value + 40.0) / 40.0))
-
+    
     sendEvent(withName: "onLoudnessUpdate", body: [
       "loudness": value,       // сырое значение в LUFS
       "normalized": normalized, // 0…1 для индикатора
@@ -352,6 +352,15 @@ extension VLCPlayerModule: VLCMediaPlayerDelegate {
         didEmitStartForCurrentTrack = true
         sendEvent(withName: "onPlayerStart", body: [:])
       }
+    }
+    
+    if player.state == .paused {
+      // Если плеер на паузе/остановлен — отдаём минимум
+      sendEvent(withName: "onLoudnessUpdate", body: [
+        "loudness": -40.0,   // минимум в LUFS
+        "normalized": 0.0,   // минимум для индикатора
+        "date": 0
+      ])
     }
   }
 
