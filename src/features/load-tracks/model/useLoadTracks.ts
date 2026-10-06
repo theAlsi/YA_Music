@@ -6,7 +6,7 @@ import { useFeedbackStore } from '@entities/feedback-store';
 import { useMusicStore } from '@entities/music';
 
 import {
-  getLikeTraksService,
+  getLikeTracksService,
   getSessionTracksService,
   getStationByIdService,
 } from '@shared/api';
@@ -59,8 +59,8 @@ export const useLoadTracks = (): UseLoadTracks => {
   const [error, setError] = useState<Error | null>(null);
 
   const { run: getStationById } = useApi(getStationByIdService);
-  const { run: getLikeTraks } = useApi(getLikeTraksService);
-  const { run: getSessionTraks } = useApi(getSessionTracksService);
+  const { run: getLikeTracks } = useApi(getLikeTracksService);
+  const { run: getSessionTracks } = useApi(getSessionTracksService);
 
   const loadStation = useCallback(
     async (stationId?: string): Promise<Track[]> => {
@@ -108,7 +108,7 @@ export const useLoadTracks = (): UseLoadTracks => {
     if (!userId) return;
 
     try {
-      const likesResult = await getLikeTraks(String(userId));
+      const likesResult = await getLikeTracks(String(userId));
 
       if (!likesResult) return;
 
@@ -124,8 +124,8 @@ export const useLoadTracks = (): UseLoadTracks => {
     if (!radioSessionId) return;
 
     try {
-      // Получаем новую партию трэков на основе массива предыдущих трэков и фидбэков
-      const getSession = await getSessionTraks(
+      // Получаем новую партию треков на основе массива предыдущих треков и фидбек
+      const getSession = await getSessionTracks(
         radioSessionId,
         pendingTracks,
         pendingFeedbacks,
@@ -141,14 +141,14 @@ export const useLoadTracks = (): UseLoadTracks => {
         batchId: sessionResult.batchId,
       });
 
-      // Находим индекс текущего трэка
+      // Находим индекс текущего трека
       const foundIndex = tracks.findIndex(
         track => track.id === currentTrack?.id,
       );
 
       const oldTrackIds = tracks.slice(0, foundIndex + 1).map(tr => tr.id);
 
-      // Выбираем трэки
+      // Выбираем треки
       const tracksStation = sessionResult.sequence.reduce(
         (acc, seq) =>
           seq.type === 'track' && !oldTrackIds.includes(seq.track.id)
@@ -166,7 +166,7 @@ export const useLoadTracks = (): UseLoadTracks => {
     }
   }, [
     radioSessionId,
-    getSessionTraks,
+    getSessionTracks,
     pendingTracks,
     pendingFeedbacks,
     tracks,

@@ -24,7 +24,11 @@ const PopularTracksComponent = () => {
         keyExtractor={item => item.id}
         renderItem={({ item, index }) => (
           <View style={styles.wrapperItem}>
-            <TrackListItem track={item} index={index + 1} />
+            <TrackListItem
+              track={item}
+              index={index + 1}
+              isSaveCurrentTrack={false}
+            />
           </View>
         )}
       />

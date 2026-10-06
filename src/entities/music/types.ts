@@ -17,7 +17,7 @@ export interface MusicStoreState {
   kinds: number[];
   playlists: Playlist[];
   currentTrack: Track | null;
-  playRequestId: number;
+  currentTrackId: string | null;
   presets: string[];
   currentPreset: string | null;
   currentBand: Record<number, number> | null;
@@ -31,7 +31,7 @@ export interface MusicStoreState {
   setUserId: (uid: number) => void;
   setKinds: (kinds: number[]) => void;
   setPlaylist: (playlists: Playlist[]) => void;
-  setCurrentTrack: (track: Track | null) => void;
+  setCurrentTrack: (track: Track | null, isSaveCurrentTrack?: boolean) => void;
   setPresets: (presets: string[]) => void;
   setCurrentPreset: (preset: string | null) => void;
   setCurrentBand: (index: number, bandLevel: number) => void;

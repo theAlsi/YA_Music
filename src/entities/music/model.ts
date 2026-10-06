@@ -13,7 +13,7 @@ export const useMusicStore = create<MusicStoreState>()(
       kinds: [],
       playlists: [],
       currentTrack: null,
-      playRequestId: 0,
+      currentTrackId: null,
       presets: [],
       currentPreset: null,
       currentBand: null,
@@ -27,11 +27,11 @@ export const useMusicStore = create<MusicStoreState>()(
       setUserId: uid => set({ userId: uid }),
       setKinds: kinds => set({ kinds }),
       setPlaylist: playlists => set({ playlists }),
-      setCurrentTrack: track =>
-        set(state => ({
+      setCurrentTrack: (track, isSave = true) =>
+        set({
           currentTrack: track,
-          playRequestId: state.playRequestId + 1,
-        })),
+          ...(isSave && { currentTrackId: track?.id || null }),
+        }),
       setPresets: presets => set({ presets }),
       setCurrentPreset: preset => set({ currentPreset: preset }),
       setCurrentBand: (index, bandLevel) =>
@@ -43,22 +43,28 @@ export const useMusicStore = create<MusicStoreState>()(
         })),
       setUrlTrack: urlTrack => set({ urlTrack }),
       changeTrack: (next = true) => {
-        const { tracks, currentTrack, sequenceStatus, sourceDefault } = get();
+        const {
+          tracks,
+          // currentTrack,
+          sequenceStatus,
+          sourceDefault,
+          currentTrackId,
+        } = get();
 
         const foundTrackIndex = tracks.findIndex(
-          track => String(track.id) === currentTrack?.id,
+          track => String(track.id) === currentTrackId,
         );
 
         let newIndex = 0;
 
         if (sourceDefault?.source === 'playlist' && sequenceStatus?.shuffle) {
-          // Если включено перемешивание, то получаем случайнок число от 0 до количества треков, кроме найденного
+          // Если включено перемешивание, то получаем случайное число от 0 до количества треков, кроме найденного
           newIndex = randomExcept(tracks.length, foundTrackIndex);
         } else {
           // Выбираем следующий трек (если next - true) или предыдущий (если next - false)
           const newTrackIndex = foundTrackIndex + (next ? 1 : -1);
 
-          // Просто если больше количества трэков, берем 0, если меньше 0, то последний
+          // Просто если больше количества треков, берем 0, если меньше 0, то последний
           newIndex =
             newTrackIndex >= tracks.length
               ? 0
@@ -67,7 +73,10 @@ export const useMusicStore = create<MusicStoreState>()(
               : newTrackIndex;
         }
 
-        set({ currentTrack: tracks[newIndex] });
+        set({
+          currentTrack: tracks[newIndex],
+          currentTrackId: tracks[newIndex].id,
+        });
       },
       setSequenceStatus: (key, value) =>
         set(state => ({

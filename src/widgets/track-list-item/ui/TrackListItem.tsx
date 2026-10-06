@@ -15,9 +15,14 @@ import { IconEqualizer, TrackSmall } from '@shared/ui';
 interface TrackListItemProps {
   track?: Track;
   index?: number;
+  isSaveCurrentTrack?: boolean;
 }
 
-export function TrackListItem({ track, index }: TrackListItemProps) {
+export function TrackListItem({
+  track,
+  index,
+  isSaveCurrentTrack = true,
+}: TrackListItemProps) {
   const { status } = usePlayer();
 
   const [isHovered, setIsHovered] = useState(false);
@@ -38,7 +43,7 @@ export function TrackListItem({ track, index }: TrackListItemProps) {
   const handleClickTrack = () => {
     if (!track?.id) return;
 
-    selectTrack(track);
+    selectTrack(track, isSaveCurrentTrack);
   };
 
   return (

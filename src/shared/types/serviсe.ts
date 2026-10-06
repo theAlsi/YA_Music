@@ -7,7 +7,7 @@ export type InvocationInfo = {
   'app-name'?: string;
 };
 
-export type ServiseResult<T> = {
+export type ServiceResult<T> = {
   invocationInfo: InvocationInfo;
   result: T;
 };

@@ -1,13 +1,13 @@
 import type {
   Account,
-  AlbumsByAristService,
+  AlbumsByArtistService,
   FeedbackPayload,
   LikeTracksService,
   PendingFeedback,
   Playlist,
   PopularTracksService,
   RotorDashboard,
-  ServiseResult,
+  ServiceResult,
   StationTracksResult,
   TrackDownloadInfo,
   TrackFileInfo,
@@ -17,7 +17,7 @@ import { apiClient } from './config';
 
 export const getAccountSettings = (signal?: AbortSignal) =>
   apiClient
-    .get<ServiseResult<Account>>('/account/settings', { signal })
+    .get<ServiceResult<Account>>('/account/settings', { signal })
     .then(r => r.data);
 
 export const getUserPlaylistsByIds = (
@@ -28,7 +28,7 @@ export const getUserPlaylistsByIds = (
   richTracks = true,
 ) =>
   apiClient
-    .get<ServiseResult<Playlist[]>>(`/users/${userId}/playlists`, {
+    .get<ServiceResult<Playlist[]>>(`/users/${userId}/playlists`, {
       params: { kinds, mixed, richTracks },
       signal,
     })
@@ -40,7 +40,7 @@ export const getPlaylistsKinds = (
   addPlaylistWithLikes = true,
 ) =>
   apiClient
-    .get<ServiseResult<number[]>>(`/users/${userId}/playlists/list/kinds`, {
+    .get<ServiceResult<number[]>>(`/users/${userId}/playlists/list/kinds`, {
       params: { addPlaylistWithLikes },
       signal,
     })
@@ -48,7 +48,7 @@ export const getPlaylistsKinds = (
 
 export const getDownloadInfo = (signal?: AbortSignal, trackId?: string) =>
   apiClient
-    .get<ServiseResult<TrackDownloadInfo[]>>(
+    .get<ServiceResult<TrackDownloadInfo[]>>(
       `/tracks/${trackId}/download-info`,
       { signal },
     )
@@ -56,7 +56,7 @@ export const getDownloadInfo = (signal?: AbortSignal, trackId?: string) =>
 
 export const getFileInfo = (signal?: AbortSignal, params?: any) =>
   apiClient
-    .get<ServiseResult<TrackFileInfo>>('/get-file-info', {
+    .get<ServiceResult<TrackFileInfo>>('/get-file-info', {
       params,
       signal,
     })
@@ -64,7 +64,7 @@ export const getFileInfo = (signal?: AbortSignal, params?: any) =>
 
 export const getRotorDashboard = (signal?: AbortSignal) =>
   apiClient
-    .get<ServiseResult<RotorDashboard>>('/rotor/stations/dashboard', { signal })
+    .get<ServiceResult<RotorDashboard>>('/rotor/stations/dashboard', { signal })
     .then(r => r.data);
 
 export const getStationByIdService = (
@@ -72,7 +72,7 @@ export const getStationByIdService = (
   stationId?: string,
 ) =>
   apiClient
-    .get<ServiseResult<StationTracksResult>>(
+    .get<ServiceResult<StationTracksResult>>(
       `/rotor/station/${stationId}/tracks`,
       { signal },
     )
@@ -111,9 +111,9 @@ export const removeLikeTrackService = (
     .post(`users/${userId}/likes/tracks/${trackId}/remove`, null, { signal })
     .then(r => r.data);
 
-export const getLikeTraksService = (signal?: AbortSignal, userId?: string) =>
+export const getLikeTracksService = (signal?: AbortSignal, userId?: string) =>
   apiClient
-    .get<ServiseResult<LikeTracksService>>(`/users/${userId}/likes/tracks`, {
+    .get<ServiceResult<LikeTracksService>>(`/users/${userId}/likes/tracks`, {
       signal,
     })
     .then(r => r.data);
@@ -149,31 +149,31 @@ export const getSessionTracksService = (
   feedbacks?: PendingFeedback[],
 ) =>
   apiClient
-    .post<ServiseResult<StationTracksResult>>(
+    .post<ServiceResult<StationTracksResult>>(
       `rotor/session/${radioSessionId}/tracks`,
       { queue, feedbacks },
       { signal },
     )
     .then(r => r.data);
 
-// Получение трэков артиста по ID
+// Получение треков артиста по ID
 export const getPopularTracksService = (
   signal?: AbortSignal,
   artistId?: string,
 ) =>
   apiClient
-    .get<ServiseResult<PopularTracksService>>(`/artists/${artistId}/tracks`, {
+    .get<ServiceResult<PopularTracksService>>(`/artists/${artistId}/tracks`, {
       signal,
     })
     .then(r => r.data);
 
-// Получение трэков артиста по ID
-export const getAlbumByAristIdService = (
+// Получение треков артиста по ID
+export const getAlbumByArtistIdService = (
   signal?: AbortSignal,
   artistId?: string,
 ) =>
   apiClient
-    .get<ServiseResult<AlbumsByAristService>>(
+    .get<ServiceResult<AlbumsByArtistService>>(
       `/artists/${artistId}/blocks/artist-albums`,
       { signal },
     )

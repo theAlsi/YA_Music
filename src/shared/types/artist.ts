@@ -25,7 +25,7 @@ export interface AlbumArtist {
   };
 }
 
-export interface AlbumsByAristService {
+export interface AlbumsByArtistService {
   items: {
     data: {
       album: AlbumArtist;
