@@ -19,6 +19,7 @@ export function IconButton({
   color,
   size,
   onPress,
+  style,
 }: IconButtonProps) {
   const [hovered, setHovered] = useState(false);
 
@@ -29,6 +30,7 @@ export function IconButton({
       onPress={onPress}
       style={({ pressed }) => [
         styles.icon,
+        style,
         { opacity: !hovered || pressed || disabled ? 0.6 : 1 },
       ]}
       disabled={disabled}

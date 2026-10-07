@@ -17,3 +17,4 @@ export const ALBUM_SIZE = '400x400';
 export const HEIGHT_TRACK_ITEM = 56;
 
 export const WIDTH_ALBUM_CARD = 150;
+export const HEIGHT_ALBUM_CARD = 200;

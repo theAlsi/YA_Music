@@ -1,15 +1,13 @@
 import React from 'react';
 
-import { Image, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
-import Icon from 'react-native-vector-icons/Ionicons';
+import { SearchPanel } from '@widgets/search-panel';
 
 import {
   BACKGROUND_BASE,
   BACKGROUND_SURFACE,
-  BACKGROUND_SURFACE_2,
   COLOR_TEXT_BASE,
-  COLOR_TEXT_SECONDARY,
 } from '@shared/theme';
 
 const WindowTitleComponent = () => {
@@ -24,23 +22,7 @@ const WindowTitleComponent = () => {
         <Text style={styles.textTitle}>YA Music</Text>
       </View>
 
-      <View style={styles.searchBox}>
-        <TextInput
-          style={styles.input}
-          placeholder="Поиск музыки, исполнителей, альбомов..."
-          numberOfLines={1}
-          //   value={query}
-          //   onChangeText={setQuery}
-          clearButtonMode="while-editing" // Кнопка очистки (iOS/macOS стиль)
-        />
-
-        <Icon
-          style={styles.icon}
-          name="search-outline"
-          size={16}
-          color={COLOR_TEXT_SECONDARY}
-        />
-      </View>
+      <SearchPanel />
     </View>
   );
 };
@@ -68,25 +50,5 @@ const styles = StyleSheet.create({
   textTitle: {
     color: COLOR_TEXT_BASE,
     fontWeight: 'bold',
-  },
-  searchBox: {
-    height: '100%',
-    alignItems: 'center',
-    flexDirection: 'row',
-    paddingHorizontal: 16,
-  },
-  icon: {
-    position: 'absolute',
-    left: 26,
-  },
-  input: {
-    height: 32,
-    backgroundColor: BACKGROUND_SURFACE_2,
-    borderRadius: 16,
-    paddingLeft: 36,
-    fontSize: 14,
-    paddingTop: 6,
-    width: 380,
-    borderWidth: 0,
   },
 });

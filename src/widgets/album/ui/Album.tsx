@@ -67,7 +67,6 @@ export const Album = React.memo(AlbumComponent);
 
 const styles = StyleSheet.create({
   wrapper: {
-    flex: 1,
     backgroundColor: BACKGROUND_SURFACE,
     borderRadius: 16,
     padding: 16,
