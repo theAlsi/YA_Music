@@ -8,12 +8,39 @@
 - (void)applicationDidFinishLaunching:(NSNotification *)notification
 {
   self.moduleName = @"YAMusic";
-  // You can add your custom initial props in the dictionary below.
-  // They will be passed down to the ViewController used by React Native.
   self.initialProps = @{};
   self.dependencyProvider = [RCTAppDependencyProvider new];
-  
-  return [super applicationDidFinishLaunching:notification];
+
+  // Сначала даём React Native создать окно и всё остальное
+  [super applicationDidFinishLaunching:notification];
+
+  // Теперь окно должно существовать
+  NSWindow *window = [[NSApplication sharedApplication] mainWindow];
+    
+  if (window) {
+    // 1. Скрываем текст заголовка
+    window.titleVisibility = NSWindowTitleHidden;
+      
+    // 2. Делаем заголовок прозрачным, чтобы он сливался с контентом
+    window.titlebarAppearsTransparent = YES;
+      
+    // 3. Разрешаем контенту занимать всю область, включая заголовок
+    window.styleMask |= NSWindowStyleMaskFullSizeContentView;
+      
+    // 4. Если нужен сплошной цвет заголовка, а не прозрачность:
+    // window.titlebarAppearsTransparent = NO;
+    // window.backgroundColor = [NSColor redColor];
+  } else {
+    // На всякий случай, если окно ещё не стало главным — попробуем чуть позже
+    dispatch_async(dispatch_get_main_queue(), ^{
+      NSWindow *window = [[NSApplication sharedApplication] mainWindow];
+      if (window) {
+        window.titleVisibility = NSWindowTitleHidden;
+        window.titlebarAppearsTransparent = YES;
+        window.styleMask |= NSWindowStyleMaskFullSizeContentView;
+      }
+    });
+  }
 }
 
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge

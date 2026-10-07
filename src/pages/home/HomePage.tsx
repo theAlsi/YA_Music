@@ -11,11 +11,12 @@ import { PlayList } from '@widgets/playlist';
 import { PopularTracks } from '@widgets/popular-tracks';
 import { Rotors } from '@widgets/rotor';
 import { TrackList } from '@widgets/track-list';
+import { WindowTitle } from '@widgets/window-title';
 
 import { BACKGROUND_BASE } from '@shared/theme';
 
 export function HomePage() {
-  const { playlists, currentPlaylistIndex, onLoadPlaylist, onRefrashPlaylist } =
+  const { playlists, currentPlaylistIndex, onLoadPlaylist, onRefreshPlaylist } =
     useLoadPlaylist();
 
   const { isNotTrack, track, urlTrack, isLiked, onLikeClick, onChangeTrack } =
@@ -24,48 +25,56 @@ export function HomePage() {
   const handleLikeClicked = async (isLike: boolean) => {
     await onLikeClick(isLike);
 
-    onRefrashPlaylist();
+    onRefreshPlaylist();
   };
 
   return (
-    <View style={styles.container}>
-      <TrackList />
+    <View style={styles.window}>
+      <WindowTitle />
 
-      <View style={styles.wrapperAdditional}>
-        <Rotors />
+      <View style={styles.container}>
+        <TrackList />
 
-        <PlayList
-          playlists={playlists}
-          currentPlaylistIndex={currentPlaylistIndex}
-          onLoadPlaylist={onLoadPlaylist}
-        />
+        <View style={styles.wrapperAdditional}>
+          <Rotors />
 
-        <View style={styles.wrapperCenter}>
-          <View style={styles.wrapperLeft}>
-            <PopularTracks />
+          <PlayList
+            playlists={playlists}
+            currentPlaylistIndex={currentPlaylistIndex}
+            onLoadPlaylist={onLoadPlaylist}
+          />
 
-            <Album />
+          <View style={styles.wrapperCenter}>
+            <View style={styles.wrapperLeft}>
+              <PopularTracks />
+
+              <Album />
+            </View>
+
+            <Artists />
           </View>
 
-          <Artists />
+          <Equalizer />
+
+          <PlayPanel
+            track={track}
+            urlTrack={urlTrack}
+            isLiked={isLiked}
+            isNotTrack={isNotTrack}
+            onLikeClick={handleLikeClicked}
+            onChangeTrack={onChangeTrack}
+          />
         </View>
-
-        <Equalizer />
-
-        <PlayPanel
-          track={track}
-          urlTrack={urlTrack}
-          isLiked={isLiked}
-          isNotTrack={isNotTrack}
-          onLikeClick={handleLikeClicked}
-          onChangeTrack={onChangeTrack}
-        />
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  window: {
+    flex: 1,
+    flexDirection: 'column',
+  },
   container: {
     flex: 1,
     flexDirection: 'row',
