@@ -87,12 +87,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     paddingTop: 6,
     width: 380,
-    // borderWidth: 1,
-    // borderColor: '#d2d2d7',
-    // Тень для большей схожести с системным полем
-    // shadowColor: '#000',
-    // shadowOffset: { width: 0, height: 1 },
-    // shadowOpacity: 0.05,
-    // shadowRadius: 2,
+    borderWidth: 0,
   },
 });

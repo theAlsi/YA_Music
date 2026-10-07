@@ -17,7 +17,7 @@ import { normalizedVolume, sliderValueFromVolume } from '@shared/lib';
 import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
 import { BACKGROUND_SURFACE, COLOR_TEXT_SECONDARY } from '@shared/theme';
-import { LoudnessMeter, Slider } from '@shared/ui';
+import { Slider } from '@shared/ui';
 
 import { BANDS, EQUALIZER_LEVEL } from '../config';
 import { EqualizerPreset } from './EqualizerPreset';
@@ -110,8 +110,6 @@ const EqualizerComponent = ({ onLayout }: EqualizerProps) => {
             />
           ))}
         </View>
-
-        <LoudnessMeter />
       </View>
 
       <View />
