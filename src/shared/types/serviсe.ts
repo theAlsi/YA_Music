@@ -12,6 +12,10 @@ export type ServiceResult<T> = {
   result: T;
 };
 
+export type ServiceItems<T> = {
+  items: T;
+};
+
 export interface Owner {
   login: string;
   name: string;

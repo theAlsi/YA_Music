@@ -15,23 +15,23 @@ export interface AlbumArtist {
   title: string;
   cover: {
     uri: string;
-    color: string;
-    derivedColors: {
+    color?: string;
+    derivedColors?: {
       accent: string;
       average: string;
       miniPlayer: string;
       waveText: string;
     };
   };
+  releaseDate?: string;
+  labels?: string;
 }
 
 export interface AlbumsByArtistService {
-  items: {
-    data: {
-      album: AlbumArtist;
-      artists: Artist[];
-      releaseDate: string;
-    };
-    type: string;
-  }[];
+  data: {
+    album: AlbumArtist;
+    artists: Artist[];
+    releaseDate: string;
+  };
+  type: string;
 }

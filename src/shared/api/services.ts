@@ -7,6 +7,7 @@ import type {
   Playlist,
   PopularTracksService,
   RotorDashboard,
+  ServiceItems,
   ServiceResult,
   StationTracksResult,
   TrackDownloadInfo,
@@ -167,13 +168,13 @@ export const getPopularTracksService = (
     })
     .then(r => r.data);
 
-// Получение треков артиста по ID
+// Получение альбомов артиста по ID
 export const getAlbumByArtistIdService = (
   signal?: AbortSignal,
   artistId?: string,
 ) =>
   apiClient
-    .get<ServiceResult<AlbumsByArtistService>>(
+    .get<ServiceItems<AlbumsByArtistService[]>>(
       `/artists/${artistId}/blocks/artist-albums`,
       { signal },
     )
