@@ -1,3 +1,5 @@
+import { StrictMode } from 'react';
+
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { usePlay } from '@features/player';
@@ -14,11 +16,14 @@ function PlayManager() {
 
 export function App() {
   return (
-    <SafeAreaProvider>
-      <PlayerProvider>
-        <PlayManager />
-        <HomePage />
-      </PlayerProvider>
-    </SafeAreaProvider>
+    <StrictMode>
+      <SafeAreaProvider>
+        <PlayerProvider>
+          <PlayManager />
+
+          <HomePage />
+        </PlayerProvider>
+      </SafeAreaProvider>
+    </StrictMode>
   );
 }
