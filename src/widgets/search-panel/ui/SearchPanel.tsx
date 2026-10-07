@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -11,10 +11,21 @@ import {
   COLOR_ACTIVE,
   COLOR_TEXT_SECONDARY,
 } from '@shared/theme';
+import { SearchItemTypes } from '@shared/types';
 import { IconButton } from '@shared/ui';
 
 const SearchPanelComponent = () => {
-  const { searchText, setSearchText, onClearSearch } = useSearch();
+  const { resultQuery, query, setQuery, onClearQuery } = useSearch();
+
+  useEffect(() => {
+    console.log(resultQuery);
+
+    const filterTracks = resultQuery.filter(
+      item => item.type === SearchItemTypes.Track,
+    );
+
+    console.log(filterTracks);
+  }, [resultQuery]);
 
   return (
     <View style={styles.searchBox}>
@@ -24,17 +35,17 @@ const SearchPanelComponent = () => {
         style={styles.input}
         placeholder="Поиск музыки, исполнителей, альбомов..."
         numberOfLines={1}
-        value={searchText}
-        onChangeText={setSearchText}
+        value={query}
+        onChangeText={setQuery}
         clearButtonMode="while-editing" // Кнопка очистки (iOS/macOS стиль)
       />
 
-      {searchText.length > 0 ? (
+      {query.length > 0 ? (
         <IconButton
           name="close-circle-outline"
           color={COLOR_ACTIVE}
           size={20}
-          onPress={onClearSearch}
+          onPress={onClearQuery}
         />
       ) : (
         <View style={styles.clear} />

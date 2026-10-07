@@ -1,4 +1,4 @@
-import { Cover } from './serviсe';
+import { Cover } from './service';
 
 export type Artist = {
   composer: boolean;

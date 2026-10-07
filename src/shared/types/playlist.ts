@@ -1,4 +1,4 @@
-import { Owner, Cover } from './serviсe';
+import { Owner, Cover } from './service';
 import { TrackItem } from './track';
 
 export interface Playlist {

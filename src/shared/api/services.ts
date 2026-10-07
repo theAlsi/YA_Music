@@ -7,6 +7,7 @@ import type {
   Playlist,
   PopularTracksService,
   RotorDashboard,
+  SearchMixed,
   ServiceItems,
   ServiceResult,
   StationTracksResult,
@@ -178,4 +179,23 @@ export const getAlbumByArtistIdService = (
       `/artists/${artistId}/blocks/artist-albums`,
       { signal },
     )
+    .then(r => r.data);
+
+export const getSearchMixedService = (
+  signal?: AbortSignal,
+  text?: string,
+  size = 50,
+) =>
+  apiClient
+    .get<ServiceResult<SearchMixed>>(`/search/instant/mixed`, {
+      params: {
+        text,
+        type: 'album,artist,playlist,track',
+        page: 0,
+        pageSize: size,
+        withLikesCount: true,
+        withBestResults: true,
+      },
+      signal,
+    })
     .then(r => r.data);
