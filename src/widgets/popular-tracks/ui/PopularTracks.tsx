@@ -24,12 +24,11 @@ const PopularTracksComponent = () => {
     if (track && popularTracks.length) {
       const foundIndex = popularTracks.findIndex(item => item.id === track.id);
 
-      if (foundIndex >= 0)
-        popularListRef.current?.scrollToIndex({
-          index: foundIndex,
-          animated: true,
-          viewPosition: 0,
-        });
+      popularListRef.current?.scrollToIndex({
+        index: foundIndex >= 0 ? foundIndex : 0,
+        animated: true,
+        viewPosition: 0,
+      });
     }
   }, [track, popularTracks]);
 
