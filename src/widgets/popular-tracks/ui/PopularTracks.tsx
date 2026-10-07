@@ -7,6 +7,7 @@ import { useLoadPopularTracks } from '@features/load-popular-tracks';
 import { TrackListItem } from '@widgets/track-list-item';
 
 import {
+  BACKGROUND_BASE,
   BACKGROUND_SURFACE,
   COLOR_TEXT_SECONDARY,
   RADIUS_PANEL,
@@ -44,6 +45,7 @@ const styles = StyleSheet.create({
     backgroundColor: BACKGROUND_SURFACE,
     flex: 1,
     padding: RADIUS_PANEL,
+    experimental_backgroundImage: `linear-gradient(135deg, ${BACKGROUND_SURFACE}, ${BACKGROUND_BASE})`,
   },
   wrapperItem: {
     flex: 1,

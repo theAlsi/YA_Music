@@ -56,7 +56,6 @@ export function ProgressBar({
     const width = e.nativeEvent.layout.width;
 
     trackWidthRef.current = width;
-    // setTrackWidth(width);
   };
 
   const panResponder = useRef(

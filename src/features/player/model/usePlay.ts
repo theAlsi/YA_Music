@@ -7,7 +7,7 @@ import { useMusicStore } from '@entities/music';
 import { getFileInfo } from '@shared/api';
 import {
   getLosslessRequestParams,
-  setDefaultEqualiser,
+  setDefaultEqualizer,
   useApi,
 } from '@shared/lib';
 import { VLCPlayer } from '@shared/native';
@@ -43,7 +43,7 @@ export const usePlay = () => {
         return;
       }
 
-      await setDefaultEqualiser();
+      await setDefaultEqualizer();
     };
 
     initializePlayer();

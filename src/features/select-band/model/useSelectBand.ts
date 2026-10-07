@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 
 import { useMusicStore } from '@entities/music';
 
-import { setDefaultEqualiser } from '@shared/lib';
+import { setDefaultEqualizer } from '@shared/lib';
 import { VLCPlayer } from '@shared/native';
 
 interface UseSelectBand {
@@ -34,7 +34,7 @@ export const useSelectBand = (): UseSelectBand => {
       setCurrentPreset(curPreset);
 
       if (!curPreset) {
-        await setDefaultEqualiser();
+        await setDefaultEqualizer();
 
         return;
       }
