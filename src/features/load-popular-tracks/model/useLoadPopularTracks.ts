@@ -8,6 +8,7 @@ import { Track } from '@shared/types';
 
 interface UseLoadPopularTracks {
   popularTracks: Track[];
+  track: Track | null;
 }
 
 export const useLoadPopularTracks = (): UseLoadPopularTracks => {
@@ -51,5 +52,6 @@ export const useLoadPopularTracks = (): UseLoadPopularTracks => {
 
   return {
     popularTracks,
+    track,
   };
 };

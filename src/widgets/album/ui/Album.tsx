@@ -10,6 +10,7 @@ import {
   BACKGROUND_BASE,
   BACKGROUND_SURFACE,
   COLOR_TEXT_SECONDARY,
+  WIDTH_ALBUM_CARD,
 } from '@shared/theme';
 import { AlbumArtist } from '@shared/types';
 
@@ -52,6 +53,11 @@ const AlbumComponent = () => {
         )}
         contentContainerStyle={styles.wrapperList}
         showsHorizontalScrollIndicator={false}
+        getItemLayout={(_data, index) => ({
+          length: WIDTH_ALBUM_CARD,
+          offset: WIDTH_ALBUM_CARD * index,
+          index,
+        })}
       />
     </View>
   );

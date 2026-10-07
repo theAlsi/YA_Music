@@ -10,6 +10,7 @@ import {
   COLOR_TEXT_BASE,
   COLOR_TEXT_SECONDARY,
   RADIUS_PANEL,
+  WIDTH_ALBUM_CARD,
 } from '@shared/theme';
 import { AlbumArtist, Track } from '@shared/types';
 
@@ -81,7 +82,7 @@ const styles = StyleSheet.create({
   wrapper: {
     borderRadius: RADIUS_PANEL,
     flexDirection: 'column',
-    width: 150,
+    width: WIDTH_ALBUM_CARD,
     backgroundColor: BACKGROUND_SURFACE_2,
     flex: 1,
     marginVertical: 10,

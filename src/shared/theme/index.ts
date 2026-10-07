@@ -15,3 +15,5 @@ export const LINEAR_GRADIENT = 'linear-gradient(135deg, #4f8cff, #101827)';
 export const ALBUM_SIZE = '400x400';
 
 export const HEIGHT_TRACK_ITEM = 56;
+
+export const WIDTH_ALBUM_CARD = 150;

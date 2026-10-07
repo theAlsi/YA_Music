@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
@@ -10,17 +10,35 @@ import {
   BACKGROUND_BASE,
   BACKGROUND_SURFACE,
   COLOR_TEXT_SECONDARY,
+  HEIGHT_TRACK_ITEM,
   RADIUS_PANEL,
 } from '@shared/theme';
+import { Track } from '@shared/types';
 
 const PopularTracksComponent = () => {
-  const { popularTracks } = useLoadPopularTracks();
+  const popularListRef = useRef<FlatList<Track>>(null);
+
+  const { track, popularTracks } = useLoadPopularTracks();
+
+  useEffect(() => {
+    if (track && popularTracks.length) {
+      const foundIndex = popularTracks.findIndex(item => item.id === track.id);
+
+      if (foundIndex >= 0)
+        popularListRef.current?.scrollToIndex({
+          index: foundIndex,
+          animated: true,
+          viewPosition: 0,
+        });
+    }
+  }, [track, popularTracks]);
 
   return (
     <View style={styles.wrapper}>
       <Text style={styles.title}>Популярные треки</Text>
 
       <FlatList
+        ref={popularListRef}
         data={popularTracks}
         keyExtractor={item => item.id}
         renderItem={({ item, index }) => (
@@ -32,6 +50,11 @@ const PopularTracksComponent = () => {
             />
           </View>
         )}
+        getItemLayout={(_data, index) => ({
+          length: HEIGHT_TRACK_ITEM,
+          offset: HEIGHT_TRACK_ITEM * index,
+          index,
+        })}
       />
     </View>
   );
