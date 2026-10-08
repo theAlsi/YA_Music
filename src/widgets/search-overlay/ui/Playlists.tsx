@@ -13,7 +13,12 @@ import { Item } from './Item';
 
 interface PlaylistsProps {
   searchItems: SearchItem[];
-  onClick: (tracks: Track[]) => void;
+  onClick: (
+    item: {
+      id: string;
+      tracks: Track[];
+    } | null,
+  ) => void;
 }
 
 const PlaylistsComponent = ({ searchItems, onClick }: PlaylistsProps) => {

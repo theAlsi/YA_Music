@@ -5,12 +5,17 @@ import { useApi } from '@shared/lib';
 import { Track } from '@shared/types';
 
 interface UseLoadTracksByPlaylistUuid {
-  tracks: Track[];
+  tracks: {
+    id: string;
+    tracks: Track[];
+  } | null;
   getLoadTracksByPlaylistUuid: (playlistUuid: string) => Promise<void>;
 }
 
 export const useLoadTracksByPlaylistUuid = (): UseLoadTracksByPlaylistUuid => {
-  const [tracks, setTracks] = useState<Track[]>([]);
+  const [tracks, setTracks] = useState<{ id: string; tracks: Track[] } | null>(
+    null,
+  );
 
   const { run: getTracks } = useApi(getTracksByPlaylistUuidService);
 
@@ -25,7 +30,10 @@ export const useLoadTracksByPlaylistUuid = (): UseLoadTracksByPlaylistUuid => {
           .map(item => item?.track || null)
           .filter(item => item !== null);
 
-        setTracks(getTracksFromAlbum);
+        setTracks({
+          id: playlistUuid,
+          tracks: getTracksFromAlbum,
+        });
       } catch (err) {
         console.error(err);
       }

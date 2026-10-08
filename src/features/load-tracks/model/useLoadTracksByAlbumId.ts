@@ -5,12 +5,17 @@ import { useApi } from '@shared/lib';
 import { Track } from '@shared/types';
 
 interface UseLoadTracksByAlbumId {
-  tracks: Track[];
+  tracks: {
+    id: string;
+    tracks: Track[];
+  } | null;
   getLoadTracksByAlbumId: (albumId: number) => Promise<void>;
 }
 
 export const useLoadTracksByAlbumId = (): UseLoadTracksByAlbumId => {
-  const [tracks, setTracks] = useState<Track[]>([]);
+  const [tracks, setTracks] = useState<{ id: string; tracks: Track[] } | null>(
+    null,
+  );
 
   const { run: getTracks } = useApi(getTracksByAlbumIdService);
 
@@ -22,7 +27,10 @@ export const useLoadTracksByAlbumId = (): UseLoadTracksByAlbumId => {
 
       const getTracksFromAlbum = (getResult?.result?.volumes || []).flat();
 
-      setTracks(getTracksFromAlbum);
+      setTracks({
+        id: String(albumId),
+        tracks: getTracksFromAlbum,
+      });
     } catch (err) {
       console.error(err);
     }

@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { BACKGROUND_SURFACE, COLOR_BUTTON, RADIUS_PANEL } from '@shared/theme';
-import { SearchItem, Track } from '@shared/types';
+import { SearchItem, SearchItemTypes, Track } from '@shared/types';
 
 import { Albums } from './Albums';
 import { Header } from './Header';
@@ -15,12 +15,48 @@ interface SearchOverlayProps {
   onClose: () => void;
 }
 
+interface ArrayTracks {
+  id: string;
+  tracks: Track[];
+}
+
 const SearchOverlayComponent = ({
   searchItems,
   onClose,
 }: SearchOverlayProps) => {
-  const handleClick = (item: Track[]) => {
-    console.log(item);
+  const [arrayTracks, setArrayTracks] = useState<ArrayTracks[]>([]);
+  const [indexArrayTracks, setIndexArrayTracks] = useState(0);
+
+  useEffect(() => {
+    const searchTracks = searchItems
+      .filter(item => item.type === SearchItemTypes.Track)
+      .map(item => item.track);
+
+    setArrayTracks([
+      {
+        id: 'query',
+        tracks: searchTracks,
+      },
+    ]);
+    setIndexArrayTracks(0);
+  }, [searchItems]);
+
+  console.log(arrayTracks);
+
+  const handleClick = (item: { id: string; tracks: Track[] } | null) => {
+    const foundIndex = arrayTracks.findIndex(track => track.id === item?.id);
+
+    if (foundIndex !== -1) {
+      setIndexArrayTracks(foundIndex);
+
+      return;
+    }
+
+    if (!item) return;
+
+    const newArray = [...arrayTracks, item];
+    setArrayTracks(newArray);
+    setIndexArrayTracks(newArray.length - 1);
   };
 
   return (
@@ -31,7 +67,7 @@ const SearchOverlayComponent = ({
         <Header onClose={onClose} />
 
         <View style={styles.content}>
-          <Tracks searchItems={searchItems} />
+          <Tracks tracks={arrayTracks[indexArrayTracks]?.tracks || []} />
 
           <View style={styles.columnRight}>
             <Albums searchItems={searchItems} onClick={handleClick} />
