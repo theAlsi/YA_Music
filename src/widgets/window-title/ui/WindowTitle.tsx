@@ -9,8 +9,13 @@ import {
   BACKGROUND_SURFACE,
   COLOR_TEXT_BASE,
 } from '@shared/theme';
+import { SearchItem } from '@shared/types';
 
-const WindowTitleComponent = () => {
+interface WindowTitleProps {
+  onQueryResult: (result: SearchItem[]) => void;
+}
+
+const WindowTitleComponent = ({ onQueryResult }: WindowTitleProps) => {
   return (
     <View style={styles.container}>
       <View style={styles.wrapperTitle}>
@@ -22,7 +27,7 @@ const WindowTitleComponent = () => {
         <Text style={styles.textTitle}>YA Music</Text>
       </View>
 
-      <SearchPanel />
+      <SearchPanel onQueryResult={onQueryResult} />
     </View>
   );
 };

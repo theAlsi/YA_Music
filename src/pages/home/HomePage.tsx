@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { StyleSheet, View } from 'react-native';
 
 import { useLoadPlaylist } from '@features/load-playlists';
@@ -10,10 +12,12 @@ import { PlayPanel } from '@widgets/play-panel';
 import { PlayList } from '@widgets/playlist';
 import { PopularTracks } from '@widgets/popular-tracks';
 import { Rotors } from '@widgets/rotor';
+import { SearchOverlay } from '@widgets/search-overlay';
 import { TrackList } from '@widgets/track-list';
 import { WindowTitle } from '@widgets/window-title';
 
 import { BACKGROUND_BASE } from '@shared/theme';
+import { SearchItem } from '@shared/types';
 
 export function HomePage() {
   const { playlists, currentPlaylistIndex, onLoadPlaylist, onRefreshPlaylist } =
@@ -21,6 +25,8 @@ export function HomePage() {
 
   const { isNotTrack, track, urlTrack, isLiked, onLikeClick, onChangeTrack } =
     usePlayerPanel();
+
+  const [query, setQuery] = useState<SearchItem[]>([]);
 
   const handleLikeClicked = async (isLike: boolean) => {
     await onLikeClick(isLike);
@@ -30,7 +36,7 @@ export function HomePage() {
 
   return (
     <View style={styles.window}>
-      <WindowTitle />
+      <WindowTitle onQueryResult={setQuery} />
 
       <View style={styles.container}>
         <TrackList />
@@ -65,6 +71,10 @@ export function HomePage() {
             onChangeTrack={onChangeTrack}
           />
         </View>
+
+        {query && query.length > 0 && (
+          <SearchOverlay searchItems={query} onClose={() => setQuery([])} />
+        )}
       </View>
     </View>
   );

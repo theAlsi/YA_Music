@@ -1,0 +1,94 @@
+import React from 'react';
+
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { BACKGROUND_SURFACE, COLOR_BUTTON, RADIUS_PANEL } from '@shared/theme';
+import { SearchItem } from '@shared/types';
+
+import { Albums } from './Albums';
+import { Header } from './Header';
+import { Playlists } from './Playlists';
+import { Tracks } from './Tracks';
+
+interface SearchOverlayProps {
+  searchItems: SearchItem[];
+  onClose: () => void;
+}
+
+const SearchOverlayComponent = ({
+  searchItems,
+  onClose,
+}: SearchOverlayProps) => {
+  return (
+    <View style={styles.overlay}>
+      <Pressable style={styles.backdrop} onPress={onClose} />
+
+      <View style={styles.popover}>
+        <Header onClose={onClose} />
+
+        <View style={styles.content}>
+          <Tracks searchItems={searchItems} />
+
+          <View style={styles.columnRight}>
+            <Albums searchItems={searchItems} />
+
+            <Playlists searchItems={searchItems} />
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export const SearchOverlay = React.memo(SearchOverlayComponent);
+
+const styles = StyleSheet.create({
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    zIndex: 1000,
+    alignItems: 'center',
+  },
+
+  backdrop: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+
+    backgroundColor: 'rgba(0, 0, 0, 0.18)',
+  },
+
+  popover: {
+    position: 'absolute',
+
+    top: 70,
+
+    width: '80%',
+    height: '70%',
+
+    backgroundColor: BACKGROUND_SURFACE,
+    borderRadius: RADIUS_PANEL,
+
+    boxShadow:
+      '0px 20px 60px rgba(0, 0, 0, 0.50), 0px 0px 30px rgba(79, 140, 255, 0.06)',
+  },
+
+  content: {
+    flex: 1,
+    flexDirection: 'row',
+    padding: 16,
+    paddingTop: 0,
+  },
+
+  columnRight: {
+    flex: 1,
+    borderLeftWidth: 1,
+    borderLeftColor: COLOR_BUTTON,
+    paddingHorizontal: 16,
+  },
+});

@@ -11,20 +11,18 @@ import {
   COLOR_ACTIVE,
   COLOR_TEXT_SECONDARY,
 } from '@shared/theme';
-import { SearchItemTypes } from '@shared/types';
+import { SearchItem } from '@shared/types';
 import { IconButton } from '@shared/ui';
 
-const SearchPanelComponent = () => {
+interface SearchPanelProps {
+  onQueryResult: (result: SearchItem[]) => void;
+}
+
+const SearchPanelComponent = ({ onQueryResult }: SearchPanelProps) => {
   const { resultQuery, query, setQuery, onClearQuery } = useSearch();
 
   useEffect(() => {
-    console.log(resultQuery);
-
-    const filterTracks = resultQuery.filter(
-      item => item.type === SearchItemTypes.Track,
-    );
-
-    console.log(filterTracks);
+    onQueryResult(resultQuery);
   }, [resultQuery]);
 
   return (
