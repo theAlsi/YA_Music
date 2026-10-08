@@ -59,21 +59,16 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-
     backgroundColor: 'rgba(0, 0, 0, 0.18)',
   },
 
   popover: {
     position: 'absolute',
-
     top: 70,
-
     width: '80%',
     height: '70%',
-
     backgroundColor: BACKGROUND_SURFACE,
     borderRadius: RADIUS_PANEL,
-
     boxShadow:
       '0px 20px 60px rgba(0, 0, 0, 0.50), 0px 0px 30px rgba(79, 140, 255, 0.06)',
   },
