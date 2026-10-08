@@ -1,5 +1,6 @@
 import type {
   Account,
+  Album,
   AlbumsByArtistService,
   FeedbackPayload,
   LikeTracksService,
@@ -195,6 +196,37 @@ export const getSearchMixedService = (
         pageSize: size,
         withLikesCount: true,
         withBestResults: true,
+      },
+      signal,
+    })
+    .then(r => r.data);
+
+// Получение треков по id альбома
+export const getTracksByAlbumIdService = (
+  signal?: AbortSignal,
+  albumId?: number,
+) =>
+  apiClient
+    .get<ServiceResult<Album>>(`albums/${albumId}/with-tracks`, {
+      params: {
+        resumeStream: false,
+        richTracks: true,
+        withListeningFinished: true,
+      },
+      signal,
+    })
+    .then(r => r.data);
+
+// Получение треков по playlistUuid плейлиста
+export const getTracksByPlaylistUuidService = (
+  signal?: AbortSignal,
+  playlistUuid?: string,
+) =>
+  apiClient
+    .get<ServiceResult<Playlist>>(`playlist/${playlistUuid}`, {
+      params: {
+        resumeStream: false,
+        richTracks: true,
       },
       signal,
     })

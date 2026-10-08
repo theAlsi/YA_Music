@@ -3,7 +3,7 @@ import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { BACKGROUND_SURFACE, COLOR_BUTTON, RADIUS_PANEL } from '@shared/theme';
-import { SearchItem } from '@shared/types';
+import { SearchItem, Track } from '@shared/types';
 
 import { Albums } from './Albums';
 import { Header } from './Header';
@@ -19,6 +19,10 @@ const SearchOverlayComponent = ({
   searchItems,
   onClose,
 }: SearchOverlayProps) => {
+  const handleClick = (item: Track[]) => {
+    console.log(item);
+  };
+
   return (
     <View style={styles.overlay}>
       <Pressable style={styles.backdrop} onPress={onClose} />
@@ -30,9 +34,9 @@ const SearchOverlayComponent = ({
           <Tracks searchItems={searchItems} />
 
           <View style={styles.columnRight}>
-            <Albums searchItems={searchItems} />
+            <Albums searchItems={searchItems} onClick={handleClick} />
 
-            <Playlists searchItems={searchItems} />
+            <Playlists searchItems={searchItems} onClick={handleClick} />
           </View>
         </View>
       </View>

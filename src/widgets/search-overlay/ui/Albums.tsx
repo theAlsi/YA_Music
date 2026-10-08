@@ -1,23 +1,32 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import Icon from 'react-native-vector-icons/Ionicons';
 
+import { useLoadTracksByAlbumId } from '@features/load-tracks';
+
 import { COLOR_TEXT_BASE } from '@shared/theme';
-import { SearchItem, SearchItemTypes } from '@shared/types';
+import { SearchItem, SearchItemTypes, Track } from '@shared/types';
 
 import { Item } from './Item';
 
 interface AlbumsProps {
   searchItems: SearchItem[];
+  onClick: (tracks: Track[]) => void;
 }
 
-const AlbumsComponent = ({ searchItems }: AlbumsProps) => {
+const AlbumsComponent = ({ searchItems, onClick }: AlbumsProps) => {
+  const { tracks, getLoadTracksByAlbumId } = useLoadTracksByAlbumId();
+
   const albums = useMemo(
     () => searchItems.filter(item => item.type === SearchItemTypes.Album),
     [searchItems],
   );
+
+  useEffect(() => {
+    onClick(tracks);
+  }, [tracks]);
 
   return (
     <View style={styles.wrapper}>
@@ -36,6 +45,7 @@ const AlbumsComponent = ({ searchItems }: AlbumsProps) => {
             cover={item.album.coverUri}
             title={item.album.title}
             text={String(item.album.year)}
+            onClick={() => getLoadTracksByAlbumId(item.album.id)}
           />
         )}
       />

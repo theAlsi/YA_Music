@@ -1,19 +1,28 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import Icon from 'react-native-vector-icons/Ionicons';
 
+import { useLoadTracksByPlaylistUuid } from '@features/load-tracks';
+
 import { COLOR_TEXT_BASE } from '@shared/theme';
-import { SearchItem, SearchItemTypes } from '@shared/types';
+import { SearchItem, SearchItemTypes, Track } from '@shared/types';
 
 import { Item } from './Item';
 
 interface PlaylistsProps {
   searchItems: SearchItem[];
+  onClick: (tracks: Track[]) => void;
 }
 
-const PlaylistsComponent = ({ searchItems }: PlaylistsProps) => {
+const PlaylistsComponent = ({ searchItems, onClick }: PlaylistsProps) => {
+  const { tracks, getLoadTracksByPlaylistUuid } = useLoadTracksByPlaylistUuid();
+
+  useEffect(() => {
+    onClick(tracks);
+  }, [tracks]);
+
   const playlists = useMemo(
     () => searchItems.filter(item => item.type === SearchItemTypes.Playlist),
     [searchItems],
@@ -30,12 +39,15 @@ const PlaylistsComponent = ({ searchItems }: PlaylistsProps) => {
       <FlatList
         contentContainerStyle={styles.list}
         data={playlists}
-        keyExtractor={item => `${item.playlist.uid}:${item.playlist.kind}`}
+        keyExtractor={item => item.playlist.playlistUuid}
         renderItem={({ item }) => (
           <Item
             cover={item.playlist.cover?.uri || ''}
             title={item.playlist.title}
             text={String(item.playlist.description)}
+            onClick={() =>
+              getLoadTracksByPlaylistUuid(item.playlist.playlistUuid)
+            }
           />
         )}
       />

@@ -1,9 +1,17 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 
-import { Image, StyleSheet, Text, View } from 'react-native';
+import {
+  Animated,
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import {
   ALBUM_SIZE,
+  COLOR_ACCENT,
   COLOR_TEXT_BASE,
   COLOR_TEXT_SECONDARY,
   HEIGHT_TRACK_ITEM,
@@ -14,30 +22,46 @@ interface ItemProps {
   cover: string;
   title: string;
   text?: string;
+  onClick: () => void;
 }
 
-const ItemComponent = ({ cover, title, text }: ItemProps) => {
+const ItemComponent = ({ cover, title, text, onClick }: ItemProps) => {
+  const [isHovered, setIsHovered] = useState(false);
+
   const image = useMemo(
     () => `https://${cover.replace('%%', ALBUM_SIZE)}`,
     [cover],
   );
 
+  const wrapperStyle = {
+    ...styles.wrapper,
+    backgroundColor: isHovered ? COLOR_ACCENT : 'inherit',
+  };
+
   return (
-    <View style={styles.wrapper}>
-      <View style={styles.wrapperImage}>
-        <Image style={styles.image} source={{ uri: image }} />
-      </View>
+    <Pressable onPress={onClick}>
+      <Animated.View
+        style={wrapperStyle}
+        {...({
+          onMouseEnter: () => setIsHovered(true),
+          onMouseLeave: () => setIsHovered(false),
+        } as any)}
+      >
+        <View style={styles.wrapperImage}>
+          <Image style={styles.image} source={{ uri: image }} />
+        </View>
 
-      <View>
-        <Text style={styles.textTitle}>{title}</Text>
+        <View>
+          <Text style={styles.textTitle}>{title}</Text>
 
-        {text && (
-          <Text style={styles.text} numberOfLines={2}>
-            {text}
-          </Text>
-        )}
-      </View>
-    </View>
+          {text && (
+            <Text style={styles.text} numberOfLines={2}>
+              {text}
+            </Text>
+          )}
+        </View>
+      </Animated.View>
+    </Pressable>
   );
 };
 
