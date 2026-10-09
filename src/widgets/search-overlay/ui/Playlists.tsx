@@ -59,6 +59,7 @@ const PlaylistsComponent = ({
       <TracksFlatList
         tracks={playlists}
         indexToScroll={indexToScroll}
+        keyIndex="playlistUuid"
         renderItem={({ item }) => (
           <Item
             isActive={item.playlistUuid === activeIndex}
