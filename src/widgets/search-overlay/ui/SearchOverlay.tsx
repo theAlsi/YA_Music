@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -41,7 +41,20 @@ const SearchOverlayComponent = ({
     setIndexArrayTracks(0);
   }, [searchItems]);
 
-  console.log(arrayTracks);
+  const isDisabledBack = useMemo(
+    () => indexArrayTracks <= 0,
+    [indexArrayTracks, arrayTracks],
+  );
+
+  const isDisabledForward = useMemo(
+    () => indexArrayTracks >= arrayTracks.length - 1,
+    [indexArrayTracks, arrayTracks],
+  );
+
+  const activeCollection = useMemo(
+    () => arrayTracks[indexArrayTracks],
+    [indexArrayTracks, arrayTracks],
+  );
 
   const handleClick = (item: { id: string; tracks: Track[] } | null) => {
     const foundIndex = arrayTracks.findIndex(track => track.id === item?.id);
@@ -59,20 +72,50 @@ const SearchOverlayComponent = ({
     setIndexArrayTracks(newArray.length - 1);
   };
 
+  const handleClickChevron = (isForward: boolean) => {
+    if (arrayTracks.length <= 1) return;
+
+    const refTrackIndex = isForward
+      ? indexArrayTracks + 1
+      : indexArrayTracks - 1;
+
+    const newTrack =
+      refTrackIndex < 0
+        ? arrayTracks.length - 1
+        : refTrackIndex >= arrayTracks.length
+        ? 0
+        : refTrackIndex;
+
+    setIndexArrayTracks(newTrack);
+  };
+
   return (
     <View style={styles.overlay}>
       <Pressable style={styles.backdrop} onPress={onClose} />
 
       <View style={styles.popover}>
-        <Header onClose={onClose} />
+        <Header
+          isDisabledBack={isDisabledBack}
+          isDisabledForward={isDisabledForward}
+          onClickChevron={handleClickChevron}
+          onClose={onClose}
+        />
 
         <View style={styles.content}>
-          <Tracks tracks={arrayTracks[indexArrayTracks]?.tracks || []} />
+          <Tracks tracks={activeCollection?.tracks || []} />
 
           <View style={styles.columnRight}>
-            <Albums searchItems={searchItems} onClick={handleClick} />
+            <Albums
+              activeIndex={activeCollection?.id}
+              searchItems={searchItems}
+              onClick={handleClick}
+            />
 
-            <Playlists searchItems={searchItems} onClick={handleClick} />
+            <Playlists
+              activeIndex={activeCollection?.id}
+              searchItems={searchItems}
+              onClick={handleClick}
+            />
           </View>
         </View>
       </View>

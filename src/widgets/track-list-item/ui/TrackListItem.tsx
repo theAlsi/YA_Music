@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: HEIGHT_TRACK_ITEM,
     paddingVertical: 8,
-    paddingLeft: 20,
+    paddingLeft: 28,
     paddingRight: 16,
     borderRadius: 16,
     width: '100%',
@@ -100,5 +100,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 2,
     color: COLOR_TEXT_SECONDARY,
+    fontSize: 10,
   },
 });

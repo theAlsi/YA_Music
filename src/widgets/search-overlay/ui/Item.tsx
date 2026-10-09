@@ -22,10 +22,17 @@ interface ItemProps {
   cover: string;
   title: string;
   text?: string;
+  isActive?: boolean;
   onClick: () => void;
 }
 
-const ItemComponent = ({ cover, title, text, onClick }: ItemProps) => {
+const ItemComponent = ({
+  cover,
+  title,
+  text,
+  isActive = false,
+  onClick,
+}: ItemProps) => {
   const [isHovered, setIsHovered] = useState(false);
 
   const image = useMemo(
@@ -35,7 +42,7 @@ const ItemComponent = ({ cover, title, text, onClick }: ItemProps) => {
 
   const wrapperStyle = {
     ...styles.wrapper,
-    backgroundColor: isHovered ? COLOR_ACCENT : 'inherit',
+    backgroundColor: isHovered || isActive ? COLOR_ACCENT : 'inherit',
   };
 
   return (

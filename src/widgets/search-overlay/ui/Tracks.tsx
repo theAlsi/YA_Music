@@ -24,9 +24,13 @@ const TracksComponent = ({ tracks }: TracksProps) => {
 
       <FlatList
         data={tracks}
-        keyExtractor={item => `${item.id}:${item.albums?.[0]?.id}`}
+        keyExtractor={item => item.id}
         renderItem={({ item, index }) => (
-          <TrackListItem index={index + 1} track={item} />
+          <TrackListItem
+            index={index + 1}
+            track={item}
+            isSaveCurrentTrack={false}
+          />
         )}
       />
     </View>

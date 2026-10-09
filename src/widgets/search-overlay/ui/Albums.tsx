@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo } from 'react';
 
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { useLoadTracksByAlbumId } from '@features/load-tracks';
+
+import { TracksFlatList } from '@widgets/tracks-flat-list';
 
 import { COLOR_TEXT_BASE } from '@shared/theme';
 import { SearchItem, SearchItemTypes, Track } from '@shared/types';
@@ -13,6 +15,7 @@ import { Item } from './Item';
 
 interface AlbumsProps {
   searchItems: SearchItem[];
+  activeIndex: string;
   onClick: (
     item: {
       id: string;
@@ -21,12 +24,24 @@ interface AlbumsProps {
   ) => void;
 }
 
-const AlbumsComponent = ({ searchItems, onClick }: AlbumsProps) => {
+const AlbumsComponent = ({
+  searchItems,
+  activeIndex,
+  onClick,
+}: AlbumsProps) => {
   const { tracks, getLoadTracksByAlbumId } = useLoadTracksByAlbumId();
 
   const albums = useMemo(
-    () => searchItems.filter(item => item.type === SearchItemTypes.Album),
+    () =>
+      searchItems
+        .filter(item => item.type === SearchItemTypes.Album)
+        .map(item => item.album),
     [searchItems],
+  );
+
+  const indexToScroll = useMemo(
+    () => albums.findIndex(item => String(item.id) === activeIndex),
+    [albums, activeIndex],
   );
 
   useEffect(() => {
@@ -41,16 +56,16 @@ const AlbumsComponent = ({ searchItems, onClick }: AlbumsProps) => {
         <Text style={styles.textTitle}>Альбомы</Text>
       </View>
 
-      <FlatList
-        contentContainerStyle={styles.list}
-        data={albums}
-        keyExtractor={item => String(item.album.id)}
+      <TracksFlatList
+        tracks={albums}
+        indexToScroll={indexToScroll}
         renderItem={({ item }) => (
           <Item
-            cover={item.album.coverUri}
-            title={item.album.title}
-            text={String(item.album.year)}
-            onClick={() => getLoadTracksByAlbumId(item.album.id)}
+            isActive={String(item.id) === activeIndex}
+            cover={item.coverUri}
+            title={item.title}
+            text={String(item.year)}
+            onClick={() => getLoadTracksByAlbumId(item.id)}
           />
         )}
       />
@@ -73,8 +88,5 @@ const styles = StyleSheet.create({
   textTitle: {
     color: COLOR_TEXT_BASE,
     fontSize: 20,
-  },
-  list: {
-    gap: 8,
   },
 });

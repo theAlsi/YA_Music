@@ -1,0 +1,71 @@
+import React, { useEffect, useRef } from 'react';
+
+import { FlatList, ListRenderItem, StyleSheet, View } from 'react-native';
+
+import { TrackListItem } from '@widgets/track-list-item';
+
+import { HEIGHT_TRACK_ITEM } from '@shared/theme';
+
+interface TracksFlatListProps<ItemT = any> {
+  tracks: ItemT[];
+  indexToScroll?: number;
+  isIndex?: boolean;
+  isSaveCurrentTrack?: boolean;
+  renderItem?: ListRenderItem<ItemT> | null | undefined;
+}
+
+const TracksFlatListComponent = <ItemT,>({
+  tracks,
+  indexToScroll,
+  isIndex = false,
+  isSaveCurrentTrack = false,
+  renderItem,
+}: TracksFlatListProps<ItemT>) => {
+  const refTrackList = useRef<FlatList<ItemT>>(null);
+
+  useEffect(() => {
+    if (indexToScroll && tracks.length > 0) {
+      refTrackList.current?.scrollToIndex({
+        index: indexToScroll >= 0 ? indexToScroll : 0,
+        animated: true,
+        viewPosition: 0,
+      });
+    }
+  }, [tracks, indexToScroll]);
+
+  return (
+    <FlatList
+      ref={refTrackList}
+      data={tracks}
+      keyExtractor={(item: any) => item.id}
+      renderItem={
+        renderItem
+          ? renderItem
+          : ({ item, index }) => (
+              <View style={styles.wrapperItem}>
+                <TrackListItem
+                  track={item as any}
+                  index={isIndex ? index + 1 : undefined}
+                  isSaveCurrentTrack={isSaveCurrentTrack}
+                />
+              </View>
+            )
+      }
+      getItemLayout={(_data, index) => ({
+        length: HEIGHT_TRACK_ITEM,
+        offset: HEIGHT_TRACK_ITEM * index,
+        index,
+      })}
+    />
+  );
+};
+
+export const TracksFlatList = React.memo(
+  TracksFlatListComponent,
+) as typeof TracksFlatListComponent;
+
+const styles = StyleSheet.create({
+  wrapperItem: {
+    flex: 1,
+  },
+});

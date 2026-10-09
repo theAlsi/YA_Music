@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo } from 'react';
 
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { useLoadTracksByPlaylistUuid } from '@features/load-tracks';
+
+import { TracksFlatList } from '@widgets/tracks-flat-list';
 
 import { COLOR_TEXT_BASE } from '@shared/theme';
 import { SearchItem, SearchItemTypes, Track } from '@shared/types';
@@ -13,6 +15,7 @@ import { Item } from './Item';
 
 interface PlaylistsProps {
   searchItems: SearchItem[];
+  activeIndex: string;
   onClick: (
     item: {
       id: string;
@@ -21,7 +24,11 @@ interface PlaylistsProps {
   ) => void;
 }
 
-const PlaylistsComponent = ({ searchItems, onClick }: PlaylistsProps) => {
+const PlaylistsComponent = ({
+  searchItems,
+  activeIndex,
+  onClick,
+}: PlaylistsProps) => {
   const { tracks, getLoadTracksByPlaylistUuid } = useLoadTracksByPlaylistUuid();
 
   useEffect(() => {
@@ -29,8 +36,16 @@ const PlaylistsComponent = ({ searchItems, onClick }: PlaylistsProps) => {
   }, [tracks]);
 
   const playlists = useMemo(
-    () => searchItems.filter(item => item.type === SearchItemTypes.Playlist),
+    () =>
+      searchItems
+        .filter(item => item.type === SearchItemTypes.Playlist)
+        .map(item => item.playlist),
     [searchItems],
+  );
+
+  const indexToScroll = useMemo(
+    () => playlists.findIndex(item => item.playlistUuid === activeIndex),
+    [playlists, activeIndex],
   );
 
   return (
@@ -41,18 +56,16 @@ const PlaylistsComponent = ({ searchItems, onClick }: PlaylistsProps) => {
         <Text style={styles.textTitle}>Плейлисты</Text>
       </View>
 
-      <FlatList
-        contentContainerStyle={styles.list}
-        data={playlists}
-        keyExtractor={item => item.playlist.playlistUuid}
+      <TracksFlatList
+        tracks={playlists}
+        indexToScroll={indexToScroll}
         renderItem={({ item }) => (
           <Item
-            cover={item.playlist.cover?.uri || ''}
-            title={item.playlist.title}
-            text={String(item.playlist.description)}
-            onClick={() =>
-              getLoadTracksByPlaylistUuid(item.playlist.playlistUuid)
-            }
+            isActive={item.playlistUuid === activeIndex}
+            cover={item.cover?.uri || ''}
+            title={item.title}
+            text={String(item.description)}
+            onClick={() => getLoadTracksByPlaylistUuid(item.playlistUuid)}
           />
         )}
       />
@@ -76,8 +89,5 @@ const styles = StyleSheet.create({
   textTitle: {
     color: COLOR_TEXT_BASE,
     fontSize: 20,
-  },
-  list: {
-    gap: 8,
   },
 });
