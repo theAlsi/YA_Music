@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -22,11 +22,11 @@ interface TrackListItemProps {
   isSaveCurrentTrack?: boolean;
 }
 
-export function TrackListItem({
+const TrackListItemComponent = ({
   track,
   index,
   isSaveCurrentTrack = true,
-}: TrackListItemProps) {
+}: TrackListItemProps) => {
   const { status } = usePlayer();
 
   const [isHovered, setIsHovered] = useState(false);
@@ -79,7 +79,9 @@ export function TrackListItem({
       </Animated.View>
     </Pressable>
   );
-}
+};
+
+export const TrackListItem = React.memo(TrackListItemComponent);
 
 const styles = StyleSheet.create({
   playlistItem: {

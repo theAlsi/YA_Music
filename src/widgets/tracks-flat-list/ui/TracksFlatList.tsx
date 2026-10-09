@@ -11,6 +11,7 @@ interface TracksFlatListProps<ItemT = any> {
   indexToScroll?: number;
   isIndex?: boolean;
   isSaveCurrentTrack?: boolean;
+  keyIndex?: string;
   renderItem?: ListRenderItem<ItemT> | null | undefined;
 }
 
@@ -20,6 +21,7 @@ const TracksFlatListComponent = <ItemT,>({
   isIndex = false,
   isSaveCurrentTrack = false,
   renderItem,
+  keyIndex = 'id',
 }: TracksFlatListProps<ItemT>) => {
   const refTrackList = useRef<FlatList<ItemT>>(null);
 
@@ -37,7 +39,7 @@ const TracksFlatListComponent = <ItemT,>({
     <FlatList
       ref={refTrackList}
       data={tracks}
-      keyExtractor={(item: any) => item.id}
+      keyExtractor={(item: any) => item[keyIndex]}
       renderItem={
         renderItem
           ? renderItem

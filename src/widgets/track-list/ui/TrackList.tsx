@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 import { FlatList, StyleSheet, View } from 'react-native';
 
@@ -9,7 +9,7 @@ import { TrackListItem } from '@widgets/track-list-item';
 import { BACKGROUND_SURFACE, HEIGHT_TRACK_ITEM } from '@shared/theme';
 import { Track } from '@shared/types';
 
-export function TrackList() {
+const TrackListComponent = () => {
   const { track, tracks } = useLoadTracks();
 
   const trackListRef = useRef<FlatList<Track>>(null);
@@ -39,7 +39,9 @@ export function TrackList() {
       />
     </View>
   );
-}
+};
+
+export const TrackList = React.memo(TrackListComponent);
 
 const styles = StyleSheet.create({
   trackList: {
