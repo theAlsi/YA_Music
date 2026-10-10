@@ -231,3 +231,19 @@ export const getTracksByPlaylistUuidService = (
       signal,
     })
     .then(r => r.data);
+
+// Создание плейлиста
+export const createPlaylistService = (
+  signal?: AbortSignal,
+  userId?: string,
+  title = 'Новый плейлист',
+) =>
+  apiClient
+    .post(`users/${userId}/playlists/create`, null, {
+      params: {
+        title,
+        visibility: 'public',
+      },
+      signal,
+    })
+    .then(r => r.data);
