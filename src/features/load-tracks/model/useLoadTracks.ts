@@ -179,7 +179,7 @@ export const useLoadTracks = (): UseLoadTracks => {
     if (sourceDefault?.source === 'station') return;
 
     const foundPlaylist = playlists.find(
-      list => String(list.uid) === sourceDefault?.id,
+      list => String(list.playlistUuid) === sourceDefault?.id,
     );
 
     if (!foundPlaylist) return;

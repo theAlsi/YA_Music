@@ -1,5 +1,5 @@
 export interface PlayListItemsProps {
-  id: number;
+  id: string;
   title: string;
   ogImage?: string;
   countTracks?: number;

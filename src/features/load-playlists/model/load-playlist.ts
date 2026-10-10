@@ -14,7 +14,7 @@ interface UseLoadPlaylist {
   isLoading: boolean;
   error: Error | null;
   currentPlaylistIndex: string | null;
-  onLoadPlaylist: (playListId: number) => void;
+  onLoadPlaylist: (playListId: string) => void;
   onRefreshPlaylist: () => Promise<void>;
 }
 
@@ -145,8 +145,8 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
   }, [loadPlaylists]);
 
   const onLoadPlaylist = useCallback(
-    (playListId: number) => {
-      if (playListId === 0) return;
+    (playListId: string) => {
+      if (playListId === '0') return;
 
       setSourceDefault({
         source: 'playlist',

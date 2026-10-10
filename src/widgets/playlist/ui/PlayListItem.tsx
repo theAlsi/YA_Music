@@ -16,7 +16,7 @@ import { PlayListItemsProps } from '../types';
 interface PlayListItemProps {
   playlist: PlayListItemsProps;
   currentPlaylistIndex: string | null;
-  onClickPlaylist?: (playlistId: number) => void;
+  onClickPlaylist?: (playlistId: string) => void;
 }
 
 export function PlayListItem({
@@ -45,7 +45,7 @@ export function PlayListItem({
 
   return (
     <Pressable onPress={handleClickPlaylist}>
-      {playlist.id !== 0 ? (
+      {playlist.id !== '0' ? (
         <View style={activeStyle}>
           <View style={styles.wrapperImage}>
             <Image source={{ uri: image }} style={styles.image} />

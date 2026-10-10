@@ -12,7 +12,7 @@ interface PlayListProps {
   playlists: Playlist[];
   currentPlaylistIndex: string | null;
 
-  onLoadPlaylist: (playListId: number) => void;
+  onLoadPlaylist: (playListId: string) => void;
 }
 
 export function PlayList({
@@ -22,13 +22,13 @@ export function PlayList({
 }: PlayListProps) {
   const playlistsItem = useMemo(() => {
     const items = playlists.map<PlayListItemsProps>(list => ({
-      id: list.uid,
+      id: list.playlistUuid,
       title: list.title,
       countTracks: list?.tracks?.length ?? 0,
       ogImage: list?.ogImage,
     }));
 
-    return [...items, { id: 0, title: 'Создать плейлист' }];
+    return [...items, { id: '0', title: 'Создать плейлист' }];
   }, [playlists]);
 
   return (
@@ -36,6 +36,7 @@ export function PlayList({
       <FlatList
         horizontal
         data={playlistsItem}
+        keyExtractor={item => String(item.id)}
         renderItem={({ item }) => (
           <PlayListItem
             playlist={item}
