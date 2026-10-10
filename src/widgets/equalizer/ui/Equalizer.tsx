@@ -75,7 +75,7 @@ const EqualizerComponent = ({ onLayout }: EqualizerProps) => {
       <View style={styles.wrapperPresets}>
         <FlatList
           data={presets}
-          numColumns={2}
+          numColumns={1}
           renderItem={({ item }) => (
             <View style={styles.wrapperPresetItem}>
               <EqualizerPreset preset={item} />
@@ -101,14 +101,17 @@ const EqualizerComponent = ({ onLayout }: EqualizerProps) => {
             ))}
           </View>
 
-          {BANDS.map((band, index) => (
-            <Slider
-              key={band}
-              band={band}
-              initialValue={bands?.[index] || 0}
-              onSlidingComplete={value => handleSetLevel(index, value)}
-            />
-          ))}
+          <View style={styles.wrapperBand}>
+            {BANDS.map((band, index) => (
+              <Slider
+                key={band}
+                isWidthAuto
+                band={band}
+                initialValue={bands?.[index] || 0}
+                onSlidingComplete={value => handleSetLevel(index, value)}
+              />
+            ))}
+          </View>
         </View>
       </View>
 
@@ -130,7 +133,7 @@ const styles = StyleSheet.create({
   wrapperPresets: {
     paddingHorizontal: 8,
     paddingVertical: 8,
-    flex: 1,
+    width: 300,
   },
   wrapperPresetItem: {
     flex: 1,
@@ -139,6 +142,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     overflow: 'hidden',
     paddingRight: 16,
+    flex: 1,
   },
   equalizer: {
     flex: 1,
@@ -154,5 +158,10 @@ const styles = StyleSheet.create({
   },
   textLevel: {
     color: COLOR_TEXT_SECONDARY,
+  },
+  wrapperBand: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-around',
   },
 });

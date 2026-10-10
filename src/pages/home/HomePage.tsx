@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useLoadPlaylist } from '@features/load-playlists';
 import { usePlayerPanel } from '@features/player-panel';
@@ -20,6 +20,8 @@ import { BACKGROUND_BASE } from '@shared/theme';
 import { SearchItem } from '@shared/types';
 
 export function HomePage() {
+  const { height } = useWindowDimensions();
+
   const { playlists, currentPlaylistIndex, onLoadPlaylist, onRefreshPlaylist } =
     useLoadPlaylist();
 
@@ -27,6 +29,8 @@ export function HomePage() {
     usePlayerPanel();
 
   const [query, setQuery] = useState<SearchItem[]>([]);
+
+  const isMiddleSize = useMemo(() => height < 900, [height]);
 
   const handleLikeClicked = async (isLike: boolean) => {
     await onLikeClick(isLike);
@@ -54,7 +58,7 @@ export function HomePage() {
             <View style={styles.wrapperLeft}>
               <PopularTracks />
 
-              <Album />
+              {!isMiddleSize && <Album />}
             </View>
 
             <Artists />
