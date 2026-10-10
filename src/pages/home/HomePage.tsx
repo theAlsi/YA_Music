@@ -18,6 +18,7 @@ import { WindowTitle } from '@widgets/window-title';
 
 import { BACKGROUND_BASE } from '@shared/theme';
 import { SearchItem } from '@shared/types';
+import { OverlayProvider } from '@shared/ui';
 
 export function HomePage() {
   const { height } = useWindowDimensions();
@@ -42,44 +43,46 @@ export function HomePage() {
     <View style={styles.window}>
       <WindowTitle onQueryResult={setQuery} />
 
-      <View style={styles.container}>
-        <TrackList />
+      <OverlayProvider>
+        <View style={styles.container}>
+          <TrackList />
 
-        <View style={styles.wrapperAdditional}>
-          <Rotors />
+          <View style={styles.wrapperAdditional}>
+            <Rotors />
 
-          <PlayList
-            playlists={playlists}
-            currentPlaylistIndex={currentPlaylistIndex}
-            onLoadPlaylist={onLoadPlaylist}
-          />
+            <PlayList
+              playlists={playlists}
+              currentPlaylistIndex={currentPlaylistIndex}
+              onLoadPlaylist={onLoadPlaylist}
+            />
 
-          <View style={styles.wrapperCenter}>
-            <View style={styles.wrapperLeft}>
-              <PopularTracks />
+            <View style={styles.wrapperCenter}>
+              <View style={styles.wrapperLeft}>
+                <PopularTracks />
 
-              {!isMiddleSize && <Album />}
+                {!isMiddleSize && <Album />}
+              </View>
+
+              <Artists />
             </View>
 
-            <Artists />
+            <Equalizer />
+
+            <PlayPanel
+              track={track}
+              urlTrack={urlTrack}
+              isLiked={isLiked}
+              isNotTrack={isNotTrack}
+              onLikeClick={handleLikeClicked}
+              onChangeTrack={onChangeTrack}
+            />
           </View>
 
-          <Equalizer />
-
-          <PlayPanel
-            track={track}
-            urlTrack={urlTrack}
-            isLiked={isLiked}
-            isNotTrack={isNotTrack}
-            onLikeClick={handleLikeClicked}
-            onChangeTrack={onChangeTrack}
-          />
+          {query && query.length > 0 && (
+            <SearchOverlay searchItems={query} onClose={() => setQuery([])} />
+          )}
         </View>
-
-        {query && query.length > 0 && (
-          <SearchOverlay searchItems={query} onClose={() => setQuery([])} />
-        )}
-      </View>
+      </OverlayProvider>
     </View>
   );
 }

@@ -1,4 +1,5 @@
 export * from './hooks/useApi';
+export * from './hooks/useAnchorOverlay';
 export * from './service/lossless-request-params';
 export * from './service/format-duration';
 export * from './service/set-default-equalizer';
