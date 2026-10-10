@@ -45,7 +45,7 @@ export const TrackList = React.memo(TrackListComponent);
 
 const styles = StyleSheet.create({
   trackList: {
-    width: 300,
+    width: 400,
     backgroundColor: BACKGROUND_SURFACE,
     borderRadius: 16,
   },

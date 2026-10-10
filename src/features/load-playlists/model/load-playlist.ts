@@ -113,7 +113,7 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
 
       const playlistsResult = await getPlaylists(
         uid,
-        kindsResult.result.join(', '),
+        kindsResult.result.join(','),
       );
 
       if (!mountedRef.current) return;
