@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import { BACKGROUND_SURFACE, COLOR_BUTTON, RADIUS_PANEL } from '@shared/theme';
 import { SearchItem, SearchItemTypes, Track } from '@shared/types';
@@ -26,6 +26,26 @@ const SearchOverlayComponent = ({
 }: SearchOverlayProps) => {
   const [arrayTracks, setArrayTracks] = useState<ArrayTracks[]>([]);
   const [indexArrayTracks, setIndexArrayTracks] = useState(0);
+
+  const opacity = useRef(new Animated.Value(0)).current;
+  const scale = useRef(new Animated.Value(0.97)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: 140,
+        useNativeDriver: false,
+      }),
+
+      Animated.spring(scale, {
+        toValue: 1,
+        friction: 12,
+        tension: 120,
+        useNativeDriver: false,
+      }),
+    ]).start();
+  }, []);
 
   useEffect(() => {
     const searchTracks = searchItems
@@ -93,7 +113,15 @@ const SearchOverlayComponent = ({
     <View style={styles.overlay}>
       <Pressable style={styles.backdrop} onPress={onClose} />
 
-      <View style={styles.popover}>
+      <Animated.View
+        style={[
+          styles.popover,
+          {
+            opacity,
+            transform: [{ scale }],
+          },
+        ]}
+      >
         <Header
           isDisabledBack={isDisabledBack}
           isDisabledForward={isDisabledForward}
@@ -118,7 +146,7 @@ const SearchOverlayComponent = ({
             />
           </View>
         </View>
-      </View>
+      </Animated.View>
     </View>
   );
 };

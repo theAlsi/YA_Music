@@ -9,9 +9,11 @@ import { useSelectTrack } from '@features/select-track';
 import { formatDuration } from '@shared/lib';
 import { usePlayer } from '@shared/player-context';
 import {
-  COLOR_ACCENT,
   COLOR_TEXT_SECONDARY,
   HEIGHT_TRACK_ITEM,
+  TRACK_HOVER,
+  TRACK_PLAYING,
+  TRACK_PLAYING_HOVER,
 } from '@shared/theme';
 import { Track } from '@shared/types';
 import { IconEqualizer, TrackSmall } from '@shared/ui';
@@ -38,12 +40,6 @@ const TrackListItemComponent = ({
     [track?.id, currentTrack?.id],
   );
 
-  const containerStyle = {
-    ...styles.playlistItem,
-    backgroundColor: isHovered || isActive ? COLOR_ACCENT : 'inherit',
-    cursor: 'pointer',
-  };
-
   const handleClickTrack = () => {
     if (!track?.id) return;
 
@@ -53,7 +49,12 @@ const TrackListItemComponent = ({
   return (
     <Pressable onPress={handleClickTrack}>
       <Animated.View
-        style={containerStyle}
+        style={[
+          styles.playlistItem,
+          isHovered && { backgroundColor: TRACK_HOVER },
+          isActive && { backgroundColor: TRACK_PLAYING },
+          isActive && isHovered && { backgroundColor: TRACK_PLAYING_HOVER },
+        ]}
         {...({
           onMouseEnter: () => setIsHovered(true),
           onMouseLeave: () => setIsHovered(false),
@@ -94,6 +95,8 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
     overflow: 'hidden',
+    backgroundColor: 'transparent',
+    cursor: 'pointer',
   },
   duration: {
     color: COLOR_TEXT_SECONDARY,

@@ -11,6 +11,9 @@ export const COLOR_TEXT_SECONDARY = '#9aa8c0';
 export const RADIUS_PANEL = 16;
 export const COLOR_BUTTON = '#243550';
 export const LINEAR_GRADIENT = 'linear-gradient(135deg, #4f8cff, #101827)';
+export const TRACK_HOVER = '#18253A';
+export const TRACK_PLAYING = '#14223A';
+export const TRACK_PLAYING_HOVER = '#1B2D49';
 
 export const ALBUM_SIZE = '400x400';
 
