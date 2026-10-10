@@ -247,3 +247,48 @@ export const createPlaylistService = (
       signal,
     })
     .then(r => r.data);
+
+// Изменение изображения плейлиста
+export const updatePlaylistCoverService = async (
+  signal?: AbortSignal,
+  userId?: string,
+  kid?: number,
+  image?: string,
+) => {
+  const formData = new FormData();
+
+  if (image) {
+    formData.append('image', {
+      uri: image,
+      name: 'cover.jpg',
+      type: 'image/jpeg',
+    } as any);
+  }
+
+  const { data } = await apiClient.post(
+    `users/${userId}/playlists/${kid}/cover/upload`,
+    formData,
+    {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      signal,
+    },
+  );
+
+  return data;
+};
+
+// Изменение заголовка  плейлиста
+export const updatePlaylistNameService = (
+  signal?: AbortSignal,
+  userId?: string,
+  kid?: number,
+  value?: string,
+) =>
+  apiClient
+    .post(`users/${userId}/playlists/${kid}/name`, null, {
+      params: {
+        value,
+      },
+      signal,
+    })
+    .then(r => r.data);

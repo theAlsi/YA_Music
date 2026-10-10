@@ -79,7 +79,7 @@ export function PlayListItem({
             ref={ref}
             style={styles.contextMenu}
             name="ellipsis-horizontal"
-            color={COLOR_ACTIVE}
+            color={COLOR_TEXT_SECONDARY}
             size={20}
             onPress={handleContextMenu}
           />
