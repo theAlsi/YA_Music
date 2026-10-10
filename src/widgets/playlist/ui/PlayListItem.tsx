@@ -1,7 +1,15 @@
 import { useMemo } from 'react';
 
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  GestureResponderEvent,
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
+import { useAnchorOverlay } from '@shared/lib';
 import {
   COLOR_ACTIVE,
   COLOR_BUTTON,
@@ -9,9 +17,11 @@ import {
   COLOR_TEXT_SECONDARY,
   RADIUS_PANEL,
 } from '@shared/theme';
+import { IconButton } from '@shared/ui';
 import { DEFAULT_SIZE_AVATAR } from '@shared/ui/track-small/config';
 
 import { PlayListItemsProps } from '../types';
+import { PlayListMenu } from './PlayListMenu';
 
 interface PlayListItemProps {
   playlist: PlayListItemsProps;
@@ -24,6 +34,8 @@ export function PlayListItem({
   currentPlaylistIndex,
   onClickPlaylist,
 }: PlayListItemProps) {
+  const { ref, open } = useAnchorOverlay();
+
   const image = useMemo(
     () => `https://${playlist?.ogImage?.replace('%%', DEFAULT_SIZE_AVATAR)}`,
     [playlist?.ogImage],
@@ -43,6 +55,12 @@ export function PlayListItem({
     onClickPlaylist?.(playlist.id);
   };
 
+  const handleContextMenu = (event: GestureResponderEvent) => {
+    event.stopPropagation();
+
+    open(() => <PlayListMenu />, { placement: 'bottom-start', isAnchor: true });
+  };
+
   return (
     <Pressable onPress={handleClickPlaylist}>
       {playlist.id !== '0' ? (
@@ -56,6 +74,15 @@ export function PlayListItem({
 
             <Text style={styles.textCount}>{playlist.countTracks} треков</Text>
           </View>
+
+          <IconButton
+            ref={ref}
+            style={styles.contextMenu}
+            name="ellipsis-horizontal"
+            color={COLOR_ACTIVE}
+            size={20}
+            onPress={handleContextMenu}
+          />
         </View>
       ) : (
         <View style={styles.wrapperNew}>
@@ -118,5 +145,10 @@ const styles = StyleSheet.create({
   textPlus: {
     fontSize: 32,
     color: COLOR_TEXT_SECONDARY,
+  },
+  contextMenu: {
+    position: 'absolute',
+    top: 0,
+    right: 8,
   },
 });

@@ -8,6 +8,7 @@ import { Placement, useOverlay } from '@shared/ui';
 type ShowOptions = {
   placement?: Placement;
   closeOnOutsidePress?: boolean;
+  isAnchor?: boolean;
   onClose?: () => void;
 };
 
@@ -21,8 +22,10 @@ export function useAnchorOverlay() {
       options: ShowOptions = {},
     ) => {
       ref.current?.measureInWindow((x, y, width, height) => {
+        overlay.hideAll();
+
         overlay.show({
-          anchor: { x, y, width, height },
+          anchor: options?.isAnchor ? { x, y, width, height } : undefined,
           render,
           ...options,
         });
@@ -31,5 +34,7 @@ export function useAnchorOverlay() {
     [overlay],
   );
 
-  return { ref, open };
+  const onClose = useCallback(() => overlay.hideAll(), [overlay]);
+
+  return { ref, open, onClose };
 }
