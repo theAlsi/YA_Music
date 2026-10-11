@@ -1,5 +1,8 @@
 import axios, { AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 
+// Ссылка для получения токена в яндекс музыке. На странице https://music.yandex.ru/ включаем тротлинг и в строку браузера вставляем строку ниже
+// https://oauth.yandex.ru/authorize?response_type=token&client_id=23cabbbdc6cd418abb4b39c32c41195d
+
 export const BASE_URL = 'https://api.music.yandex.net';
 export const HEADER: Record<string, string> = {
   'Content-Type': 'application/json',
@@ -15,7 +18,7 @@ export const apiClient: AxiosInstance = axios.create({
 });
 
 apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-  config.headers.Authorization = `***REMOVED***`;
+  config.headers.Authorization = `***REMOVED***`; // ***REMOVED***
 
   // console.log('[REQUEST]', {
   //   method: config.method?.toUpperCase(),

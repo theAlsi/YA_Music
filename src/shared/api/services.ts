@@ -70,13 +70,20 @@ export const getRotorDashboard = (signal?: AbortSignal) =>
     .get<ServiceResult<RotorDashboard>>('/rotor/stations/dashboard', { signal })
     .then(r => r.data);
 
+// Получение треков по id музыкального канала
 export const getStationByIdService = (
   signal?: AbortSignal,
   stationId?: string,
 ) =>
   apiClient
-    .get<ServiceResult<StationTracksResult>>(
-      `/rotor/station/${stationId}/tracks`,
+    .post<ServiceResult<StationTracksResult>>(
+      '/rotor/session/new',
+      {
+        seeds: [stationId],
+        includeTracksInResponse: true,
+        includeWaveModel: true,
+        interactive: true,
+      },
       { signal },
     )
     .then(r => r.data);
