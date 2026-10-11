@@ -26,9 +26,10 @@ export function PlayList({
       title: list.title,
       countTracks: list?.tracks?.length ?? 0,
       ogImage: list?.ogImage,
+      kind: list.kind,
     }));
 
-    return [...items, { id: '0', title: 'Создать плейлист' }];
+    return [...items, { id: '0', title: 'Создать плейлист', kind: 0 }];
   }, [playlists]);
 
   return (

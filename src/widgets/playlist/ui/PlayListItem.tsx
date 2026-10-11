@@ -75,14 +75,16 @@ export function PlayListItem({
             <Text style={styles.textCount}>{playlist.countTracks} треков</Text>
           </View>
 
-          <IconButton
-            ref={ref}
-            style={styles.contextMenu}
-            name="ellipsis-horizontal"
-            color={COLOR_TEXT_SECONDARY}
-            size={20}
-            onPress={handleContextMenu}
-          />
+          {playlist.kind > 100 && (
+            <IconButton
+              ref={ref}
+              style={styles.contextMenu}
+              name="ellipsis-horizontal"
+              color={COLOR_TEXT_SECONDARY}
+              size={20}
+              onPress={handleContextMenu}
+            />
+          )}
         </View>
       ) : (
         <View style={styles.wrapperNew}>
