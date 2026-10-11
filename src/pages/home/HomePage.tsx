@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react';
 
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { useLoadPlaylist } from '@features/load-playlists';
 import { usePlayerPanel } from '@features/player-panel';
+import { useLoadPlaylist } from '@features/playlists';
 
 import { Album } from '@widgets/album';
 import { Artists } from '@widgets/artist';
@@ -23,8 +23,13 @@ import { OverlayProvider } from '@shared/ui';
 export function HomePage() {
   const { height } = useWindowDimensions();
 
-  const { playlists, currentPlaylistIndex, onLoadPlaylist, onRefreshPlaylist } =
-    useLoadPlaylist();
+  const {
+    playlists,
+    currentPlaylistIndex,
+    onLoadPlaylist,
+    onLoadPlaylists,
+    onRefreshPlaylist,
+  } = useLoadPlaylist();
 
   const { isNotTrack, track, urlTrack, isLiked, onLikeClick, onChangeTrack } =
     usePlayerPanel();
@@ -54,6 +59,7 @@ export function HomePage() {
               playlists={playlists}
               currentPlaylistIndex={currentPlaylistIndex}
               onLoadPlaylist={onLoadPlaylist}
+              onLoadPlaylists={onLoadPlaylists}
             />
 
             <View style={styles.wrapperCenter}>

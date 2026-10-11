@@ -1,5 +1,6 @@
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { useLoadAccount } from '@features/account';
 import { usePlay } from '@features/player';
 
 import { HomePage } from '@pages/home';
@@ -13,6 +14,8 @@ function PlayManager() {
 }
 
 export function App() {
+  useLoadAccount();
+
   return (
     <SafeAreaProvider>
       <PlayerProvider>

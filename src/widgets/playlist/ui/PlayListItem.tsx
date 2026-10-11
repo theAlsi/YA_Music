@@ -6,11 +6,15 @@ import {
   Pressable,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 
+import { PlayListItemsProps, useEditPlaylist } from '@features/playlists';
+
 import { useAnchorOverlay } from '@shared/lib';
 import {
+  BACKGROUND_SURFACE_2,
   COLOR_ACTIVE,
   COLOR_BUTTON,
   COLOR_TEXT_BASE,
@@ -20,21 +24,31 @@ import {
 import { IconButton } from '@shared/ui';
 import { DEFAULT_SIZE_AVATAR } from '@shared/ui/track-small/config';
 
-import { PlayListItemsProps } from '../types';
 import { PlayListMenu } from './PlayListMenu';
 
 interface PlayListItemProps {
   playlist: PlayListItemsProps;
   currentPlaylistIndex: string | null;
   onClickPlaylist?: (playlistId: string) => void;
+  onLoadPlaylists: () => Promise<void>;
 }
 
 export function PlayListItem({
   playlist,
   currentPlaylistIndex,
   onClickPlaylist,
+  onLoadPlaylists,
 }: PlayListItemProps) {
-  const { ref, open } = useAnchorOverlay();
+  const { ref, open, onClose } = useAnchorOverlay();
+
+  const {
+    textTitle,
+    isEditTitle,
+    setIsEditTitle,
+    setTextTitle,
+    onEndEditingText,
+    onDelete,
+  } = useEditPlaylist(playlist, onLoadPlaylists);
 
   const image = useMemo(
     () => `https://${playlist?.ogImage?.replace('%%', DEFAULT_SIZE_AVATAR)}`,
@@ -55,10 +69,30 @@ export function PlayListItem({
     onClickPlaylist?.(playlist.id);
   };
 
+  const handleClickMenu = (menuId: string) => {
+    switch (menuId) {
+      case 'edit-title': {
+        setIsEditTitle(true);
+
+        break;
+      }
+      case 'delete': {
+        onDelete();
+
+        break;
+      }
+    }
+
+    onClose();
+  };
+
   const handleContextMenu = (event: GestureResponderEvent) => {
     event.stopPropagation();
 
-    open(() => <PlayListMenu />, { placement: 'bottom-start', isAnchor: true });
+    open(() => <PlayListMenu onClickMenu={handleClickMenu} />, {
+      placement: 'bottom-start',
+      isAnchor: true,
+    });
   };
 
   return (
@@ -70,7 +104,17 @@ export function PlayListItem({
           </View>
 
           <View style={styles.wrapperText}>
-            <Text style={styles.textTitle}>{playlist.title}</Text>
+            {isEditTitle ? (
+              <TextInput
+                style={styles.inputTitle}
+                value={textTitle}
+                numberOfLines={1}
+                onChangeText={setTextTitle}
+                onEndEditing={onEndEditingText}
+              />
+            ) : (
+              <Text style={styles.textTitle}>{textTitle}</Text>
+            )}
 
             <Text style={styles.textCount}>{playlist.countTracks} треков</Text>
           </View>
@@ -152,5 +196,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     right: 8,
+  },
+  inputTitle: {
+    backgroundColor: BACKGROUND_SURFACE_2,
   },
 });

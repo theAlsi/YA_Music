@@ -4,8 +4,11 @@ import { useShallow } from 'zustand/shallow';
 
 import { useMusicStore } from '@entities/music';
 
-import { getPlaylistsKinds, getUserPlaylistsByIds } from '@shared/api';
-import { getAccountSettings } from '@shared/api';
+import {
+  createPlaylistService,
+  getPlaylistsKinds,
+  getUserPlaylistsByIds,
+} from '@shared/api';
 import { useApi } from '@shared/lib';
 import { Playlist } from '@shared/types';
 
@@ -16,22 +19,21 @@ interface UseLoadPlaylist {
   currentPlaylistIndex: string | null;
   onLoadPlaylist: (playListId: string) => void;
   onRefreshPlaylist: () => Promise<void>;
+  onLoadPlaylists: () => Promise<void>;
 }
 
 export const useLoadPlaylist = (): UseLoadPlaylist => {
   const {
-    setUserId,
-    setKinds,
     sourceDefault,
     setSourceDefault,
     setPlaylists,
     playlists,
     userId,
     kinds,
+    setKinds,
   } = useMusicStore(
     useShallow(s => ({
       userId: s.userId,
-      setUserId: s.setUserId,
       kinds: s.kinds,
       setKinds: s.setKinds,
       sourceDefault: s.sourceDefault,
@@ -45,9 +47,9 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
   const [error, setError] = useState<Error | null>(null);
   const mountedRef = useRef(true);
 
-  const { run: getAccount } = useApi(getAccountSettings);
-  const { run: getPlaylists } = useApi(getUserPlaylistsByIds);
   const { run: getKinds } = useApi(getPlaylistsKinds);
+  const { run: getPlaylists } = useApi(getUserPlaylistsByIds);
+  const { run: createPlaylist } = useApi(createPlaylistService);
 
   const currentPlaylistIndex = useMemo(
     () => (sourceDefault?.source === 'playlist' ? sourceDefault.id : null),
@@ -61,7 +63,7 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
     setError(null);
 
     try {
-      const playlistsResult = await getPlaylists(userId, kinds.join(', '));
+      const playlistsResult = await getPlaylists(userId, kinds.join(','));
 
       if (!mountedRef.current) return;
 
@@ -82,37 +84,21 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
     }
   }, [userId, kinds, getPlaylists]);
 
-  const loadPlaylists = useCallback(async () => {
+  const onLoadPlaylists = useCallback(async () => {
     setIsLoading(true);
     setError(null);
 
     try {
-      const account = await getAccount();
+      if (!userId) return;
 
-      if (!mountedRef.current || !account) return;
+      const kindsResult = await getKinds(userId);
 
-      const uid = account.result.uid;
-
-      if (!uid) {
-        setError(new Error('Не удалось получить UID пользователя'));
-        return;
-      }
-
-      setUserId(uid);
-
-      const kindsResult = await getKinds(uid);
-
-      if (!mountedRef.current) return;
-
-      if (!kindsResult) {
-        setError(new Error('Не удалось получить список плейлистов'));
-        return;
-      }
+      if (!kindsResult) return;
 
       setKinds(kindsResult.result);
 
       const playlistsResult = await getPlaylists(
-        uid,
+        userId,
         kindsResult.result.join(','),
       );
 
@@ -133,20 +119,32 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
         setIsLoading(false);
       }
     }
-  }, [setUserId, setKinds]);
+  }, [userId]);
 
   useEffect(() => {
     mountedRef.current = true;
-    loadPlaylists();
+    onLoadPlaylists();
 
     return () => {
       mountedRef.current = false;
     };
-  }, [loadPlaylists]);
+  }, [onLoadPlaylists]);
 
   const onLoadPlaylist = useCallback(
-    (playListId: string) => {
-      if (playListId === '0') return;
+    async (playListId: string) => {
+      if (playListId === '0') {
+        try {
+          if (!userId) return;
+
+          await createPlaylist(String(userId));
+
+          onLoadPlaylists();
+        } catch (err) {
+          console.error(err);
+        }
+
+        return;
+      }
 
       setSourceDefault({
         source: 'playlist',
@@ -162,6 +160,7 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
     error,
     currentPlaylistIndex,
     onLoadPlaylist,
+    onLoadPlaylists,
     onRefreshPlaylist,
   };
 };

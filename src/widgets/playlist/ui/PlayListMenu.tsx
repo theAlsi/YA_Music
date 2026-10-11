@@ -4,9 +4,13 @@ import { StyleSheet, View } from 'react-native';
 
 import { ItemMenu } from '@shared/ui';
 
-const PlayListMenuComponent = () => {
+interface PlayListMenuProps {
+  onClickMenu: (menuId: string) => void;
+}
+
+const PlayListMenuComponent = ({ onClickMenu }: PlayListMenuProps) => {
   const handleClickItem = (id: string) => {
-    console.log(id);
+    onClickMenu(id);
   };
 
   return (

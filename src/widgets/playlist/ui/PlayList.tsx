@@ -2,23 +2,26 @@ import { useMemo } from 'react';
 
 import { FlatList, StyleSheet, View } from 'react-native';
 
+import { PlayListItemsProps } from '@features/playlists';
+
 import { BACKGROUND_SURFACE } from '@shared/theme';
 import { Playlist } from '@shared/types';
 
 import { PlayListItem } from './PlayListItem';
-import { PlayListItemsProps } from '../types';
 
 interface PlayListProps {
   playlists: Playlist[];
   currentPlaylistIndex: string | null;
 
   onLoadPlaylist: (playListId: string) => void;
+  onLoadPlaylists: () => Promise<void>;
 }
 
 export function PlayList({
   playlists,
   currentPlaylistIndex,
   onLoadPlaylist,
+  onLoadPlaylists,
 }: PlayListProps) {
   const playlistsItem = useMemo(() => {
     const items = playlists.map<PlayListItemsProps>(list => ({
@@ -43,6 +46,7 @@ export function PlayList({
             playlist={item}
             currentPlaylistIndex={currentPlaylistIndex}
             onClickPlaylist={onLoadPlaylist}
+            onLoadPlaylists={onLoadPlaylists}
           />
         )}
       />
