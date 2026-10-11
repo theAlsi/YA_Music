@@ -91,7 +91,6 @@ export function PlayListItem({
 
     open(() => <PlayListMenu onClickMenu={handleClickMenu} />, {
       placement: 'bottom-start',
-      isAnchor: true,
     });
   };
 

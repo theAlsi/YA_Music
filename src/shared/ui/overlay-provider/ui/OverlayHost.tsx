@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import {
-  Animated,
-  Pressable,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import { BACKGROUND_SURFACE, RADIUS_PANEL } from '@shared/theme';
 
@@ -46,11 +40,9 @@ export function OverlayHost({
     ]).start();
   }, []);
 
-  const { width: screenW, height: screenH } = useWindowDimensions();
   const [size, setSize] = useState({ width: 0, height: 0 });
 
   const GAP = 8;
-  const EDGE = 8;
 
   let top = 0;
   let left = 0;
@@ -67,18 +59,13 @@ export function OverlayHost({
     } else {
       left = anchor.x + anchor.width - size.width;
     }
-  } else {
-    // по центру экрана
-    top = (screenH - size.height) / 2;
-    left = (screenW - size.width) / 2;
   }
 
-  // не даём вылезать за границы экрана
-  left = Math.max(EDGE, Math.min(left, screenW - size.width - EDGE));
-  top = Math.max(EDGE, Math.min(top, screenH - size.height - EDGE));
-
   return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
+    <View
+      style={[StyleSheet.absoluteFill, styles.overlay]}
+      pointerEvents="box-none"
+    >
       {closeOnOutsidePress && (
         <Pressable
           style={[StyleSheet.absoluteFill, styles.backdrop]}
@@ -90,9 +77,11 @@ export function OverlayHost({
         onLayout={e => setSize(e.nativeEvent.layout)}
         style={[
           styles.content,
-          {
+          anchor && {
             top,
             left,
+          },
+          {
             opacity,
             transform: [{ scale }],
           },
@@ -105,6 +94,11 @@ export function OverlayHost({
 }
 
 const styles = StyleSheet.create({
+  overlay: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
   backdrop: {
     backgroundColor: 'rgba(0, 0, 0, 0.18)',
   },

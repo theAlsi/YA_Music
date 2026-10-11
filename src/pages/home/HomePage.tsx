@@ -1,12 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { useLoadAccount } from '@features/account';
 import { usePlayerPanel } from '@features/player-panel';
 import { useLoadPlaylist } from '@features/playlists';
 
 import { Album } from '@widgets/album';
 import { Artists } from '@widgets/artist';
+import { AuthScreen } from '@widgets/auth-screen/ui/AuthScreen';
 import { Equalizer } from '@widgets/equalizer';
 import { PlayPanel } from '@widgets/play-panel';
 import { PlayList } from '@widgets/playlist';
@@ -16,9 +18,9 @@ import { SearchOverlay } from '@widgets/search-overlay';
 import { TrackList } from '@widgets/track-list';
 import { WindowTitle } from '@widgets/window-title';
 
+import { useAnchorOverlay } from '@shared/lib';
 import { BACKGROUND_BASE } from '@shared/theme';
 import { SearchItem } from '@shared/types';
-import { OverlayProvider } from '@shared/ui';
 
 export function HomePage() {
   const { height } = useWindowDimensions();
@@ -31,10 +33,20 @@ export function HomePage() {
     onRefreshPlaylist,
   } = useLoadPlaylist();
 
+  const { isAuthored } = useLoadAccount();
+
+  const { open } = useAnchorOverlay();
+
   const { isNotTrack, track, urlTrack, isLiked, onLikeClick, onChangeTrack } =
     usePlayerPanel();
 
   const [query, setQuery] = useState<SearchItem[]>([]);
+
+  useEffect(() => {
+    if (isAuthored) return;
+
+    open(() => <AuthScreen />, {});
+  }, [isAuthored]);
 
   const isMiddleSize = useMemo(() => height < 900, [height]);
 
@@ -48,47 +60,45 @@ export function HomePage() {
     <View style={styles.window}>
       <WindowTitle onQueryResult={setQuery} />
 
-      <OverlayProvider>
-        <View style={styles.container}>
-          <TrackList />
+      <View style={styles.container}>
+        <TrackList />
 
-          <View style={styles.wrapperAdditional}>
-            <Rotors />
+        <View style={styles.wrapperAdditional}>
+          <Rotors />
 
-            <PlayList
-              playlists={playlists}
-              currentPlaylistIndex={currentPlaylistIndex}
-              onLoadPlaylist={onLoadPlaylist}
-              onLoadPlaylists={onLoadPlaylists}
-            />
+          <PlayList
+            playlists={playlists}
+            currentPlaylistIndex={currentPlaylistIndex}
+            onLoadPlaylist={onLoadPlaylist}
+            onLoadPlaylists={onLoadPlaylists}
+          />
 
-            <View style={styles.wrapperCenter}>
-              <View style={styles.wrapperLeft}>
-                <PopularTracks />
+          <View style={styles.wrapperCenter}>
+            <View style={styles.wrapperLeft}>
+              <PopularTracks />
 
-                {!isMiddleSize && <Album />}
-              </View>
-
-              <Artists />
+              {!isMiddleSize && <Album />}
             </View>
 
-            <Equalizer />
-
-            <PlayPanel
-              track={track}
-              urlTrack={urlTrack}
-              isLiked={isLiked}
-              isNotTrack={isNotTrack}
-              onLikeClick={handleLikeClicked}
-              onChangeTrack={onChangeTrack}
-            />
+            <Artists />
           </View>
 
-          {query && query.length > 0 && (
-            <SearchOverlay searchItems={query} onClose={() => setQuery([])} />
-          )}
+          <Equalizer />
+
+          <PlayPanel
+            track={track}
+            urlTrack={urlTrack}
+            isLiked={isLiked}
+            isNotTrack={isNotTrack}
+            onLikeClick={handleLikeClicked}
+            onChangeTrack={onChangeTrack}
+          />
         </View>
-      </OverlayProvider>
+
+        {query && query.length > 0 && (
+          <SearchOverlay searchItems={query} onClose={() => setQuery([])} />
+        )}
+      </View>
     </View>
   );
 }

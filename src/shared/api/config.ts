@@ -1,5 +1,7 @@
 import axios, { AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 
+import { loadToken } from '@shared/storage';
+
 // Ссылка для получения токена в яндекс музыке. На странице https://music.yandex.ru/ включаем тротлинг и в строку браузера вставляем строку ниже
 // https://oauth.yandex.ru/authorize?response_type=token&client_id=23cabbbdc6cd418abb4b39c32c41195d
 
@@ -17,20 +19,28 @@ export const apiClient: AxiosInstance = axios.create({
   timeout: 15000,
 });
 
-apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-  config.headers.Authorization = `***REMOVED***`; // ***REMOVED***
+apiClient.interceptors.request.use(
+  async (config: InternalAxiosRequestConfig) => {
+    const token = await loadToken();
 
-  // console.log('[REQUEST]', {
-  //   method: config.method?.toUpperCase(),
-  //   url: config.url,
-  //   baseURL: config.baseURL,
-  //   params: config.params,
-  //   data: config.data,
-  //   headers: config.headers,
-  // });
+    if (token) {
+      config.headers = config.headers ?? {};
+      config.headers.Authorization = `OAuth ${token}`;
+    }
 
-  return config;
-});
+    // console.log('[REQUEST]', {
+    //   method: config.method?.toUpperCase(),
+    //   url: config.url,
+    //   baseURL: config.baseURL,
+    //   params: config.params,
+    //   data: config.data,
+    //   headers: config.headers,
+    // });
+
+    return config;
+  },
+  error => Promise.reject(error),
+);
 
 // apiClient.interceptors.response.use(
 //   response => {

@@ -1,11 +1,11 @@
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { useLoadAccount } from '@features/account';
 import { usePlay } from '@features/player';
 
 import { HomePage } from '@pages/home';
 
 import { PlayerProvider } from '@shared/player-context';
+import { OverlayProvider } from '@shared/ui';
 
 function PlayManager() {
   usePlay();
@@ -14,14 +14,14 @@ function PlayManager() {
 }
 
 export function App() {
-  useLoadAccount();
-
   return (
     <SafeAreaProvider>
       <PlayerProvider>
-        <PlayManager />
+        <OverlayProvider>
+          <PlayManager />
 
-        <HomePage />
+          <HomePage />
+        </OverlayProvider>
       </PlayerProvider>
     </SafeAreaProvider>
   );

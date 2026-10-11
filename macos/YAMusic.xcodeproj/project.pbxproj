@@ -83,6 +83,7 @@
 		FA664C14306EDA1D000FC7FA /* VLCVideoViewManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VLCVideoViewManager.m; sourceTree = "<group>"; };
 		FA93A189306923830044374A /* TrackDownloaderModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TrackDownloaderModule.m; sourceTree = "<group>"; };
 		FA93A18B306924E90044374A /* TrackDownloaderModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackDownloaderModule.swift; sourceTree = "<group>"; };
+		FAAD9CFB307BE6E1009657E5 /* YAMusic-macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "YAMusic-macOS.entitlements"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,6 +117,7 @@
 		5142014A2437B4B30078DB4F /* YAMusic-macOS */ = {
 			isa = PBXGroup;
 			children = (
+				FAAD9CFB307BE6E1009657E5 /* YAMusic-macOS.entitlements */,
 				5142014B2437B4B30078DB4F /* AppDelegate.h */,
 				5142014C2437B4B30078DB4F /* AppDelegate.mm */,
 				514201512437B4B40078DB4F /* Assets.xcassets */,
@@ -256,6 +258,7 @@
 					};
 					514201482437B4B30078DB4F = {
 						CreatedOnToolsVersion = 11.4;
+						DevelopmentTeam = K73P47BY5Q;
 						LastSwiftMigration = 2700;
 						ProvisioningStyle = Automatic;
 					};
@@ -509,8 +512,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "YAMusic-macOS/YAMusic-macOS.entitlements";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = NO;
+				DEVELOPMENT_TEAM = K73P47BY5Q;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
@@ -531,7 +537,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.reactjs.native.YAMusic;
 				PRODUCT_NAME = YAMusic;
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = "YAMusic-macOS/YAMusic-macOS-Bridging-Header.h";
@@ -546,7 +552,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "YAMusic-macOS/YAMusic-macOS.entitlements";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = K73P47BY5Q;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
@@ -567,7 +576,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.reactjs.native.YAMusic;
 				PRODUCT_NAME = YAMusic;
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = "YAMusic-macOS/YAMusic-macOS-Bridging-Header.h";
