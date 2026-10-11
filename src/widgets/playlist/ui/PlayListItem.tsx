@@ -199,5 +199,10 @@ const styles = StyleSheet.create({
   },
   inputTitle: {
     backgroundColor: BACKGROUND_SURFACE_2,
+    fontSize: 12,
+    padding: 4,
+    width: 120,
+    alignItems: 'center',
+    borderRadius: 4,
   },
 });
