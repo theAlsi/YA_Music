@@ -1,4 +1,3 @@
-// useAnchorOverlay.ts
 import { useCallback, useRef } from 'react';
 
 import { View } from 'react-native';
@@ -11,13 +10,17 @@ type ShowOptions = {
   onClose?: () => void;
 };
 
+interface ArgsRender {
+  close: () => void;
+}
+
 export function useAnchorOverlay() {
   const overlay = useOverlay();
   const ref = useRef<View>(null);
 
   const open = useCallback(
     (
-      render: (args: { close: () => void }) => React.ReactNode,
+      render: (args: ArgsRender) => React.ReactNode,
       options: ShowOptions = {},
     ) => {
       if (!ref.current) {

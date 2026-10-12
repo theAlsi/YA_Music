@@ -8,7 +8,7 @@ import { useLoadPlaylist } from '@features/playlists';
 
 import { Album } from '@widgets/album';
 import { Artists } from '@widgets/artist';
-import { AuthScreen } from '@widgets/auth-screen/ui/AuthScreen';
+import { AuthScreen } from '@widgets/auth-screen';
 import { Equalizer } from '@widgets/equalizer';
 import { PlayPanel } from '@widgets/play-panel';
 import { PlayList } from '@widgets/playlist';

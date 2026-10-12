@@ -2,10 +2,9 @@ import { useCallback, useEffect, useMemo } from 'react';
 
 import { useShallow } from 'zustand/shallow';
 
+import { useFeedbackBridge } from '@entities/feedback-bridge';
 import { useFeedbackStore } from '@entities/feedback-store';
 import { SequenceStatus, useMusicStore } from '@entities/music';
-
-import { useFeedbackBridge } from '@features/feedback-bridge';
 
 import { removeLikeTrackService, setLikeTrackService } from '@shared/api';
 import { useApi } from '@shared/lib';
