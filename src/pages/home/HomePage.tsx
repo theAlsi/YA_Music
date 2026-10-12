@@ -25,6 +25,10 @@ import { SearchItem } from '@shared/types';
 export function HomePage() {
   const { height } = useWindowDimensions();
 
+  const { isAuthored, startAuth } = useLoadAccount();
+
+  const { open } = useAnchorOverlay();
+
   const {
     playlists,
     currentPlaylistIndex,
@@ -32,10 +36,6 @@ export function HomePage() {
     onLoadPlaylists,
     onRefreshPlaylist,
   } = useLoadPlaylist();
-
-  const { isAuthored, startAuth } = useLoadAccount();
-
-  const { open } = useAnchorOverlay();
 
   const { isNotTrack, track, urlTrack, isLiked, onLikeClick, onChangeTrack } =
     usePlayerPanel();
