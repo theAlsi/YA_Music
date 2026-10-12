@@ -33,7 +33,7 @@ export function HomePage() {
     onRefreshPlaylist,
   } = useLoadPlaylist();
 
-  const { isAuthored } = useLoadAccount();
+  const { isAuthored, startAuth } = useLoadAccount();
 
   const { open } = useAnchorOverlay();
 
@@ -45,7 +45,10 @@ export function HomePage() {
   useEffect(() => {
     if (isAuthored) return;
 
-    open(() => <AuthScreen />, {});
+    open(({ close }) => <AuthScreen onClose={close} />, {
+      closeOnOutsidePress: false,
+      onClose: () => startAuth(),
+    });
   }, [isAuthored]);
 
   const isMiddleSize = useMemo(() => height < 900, [height]);

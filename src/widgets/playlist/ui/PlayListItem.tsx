@@ -39,7 +39,7 @@ export function PlayListItem({
   onClickPlaylist,
   onLoadPlaylists,
 }: PlayListItemProps) {
-  const { ref, open, onClose } = useAnchorOverlay();
+  const { ref, open } = useAnchorOverlay();
 
   const {
     textTitle,
@@ -69,7 +69,7 @@ export function PlayListItem({
     onClickPlaylist?.(playlist.id);
   };
 
-  const handleClickMenu = (menuId: string) => {
+  const handleClickMenu = (menuId: string, close: () => void) => {
     switch (menuId) {
       case 'edit-title': {
         setIsEditTitle(true);
@@ -83,15 +83,20 @@ export function PlayListItem({
       }
     }
 
-    onClose();
+    close();
   };
 
   const handleContextMenu = (event: GestureResponderEvent) => {
     event.stopPropagation();
 
-    open(() => <PlayListMenu onClickMenu={handleClickMenu} />, {
-      placement: 'bottom-start',
-    });
+    open(
+      ({ close }) => (
+        <PlayListMenu onClickMenu={menuId => handleClickMenu(menuId, close)} />
+      ),
+      {
+        placement: 'bottom-start',
+      },
+    );
   };
 
   return (

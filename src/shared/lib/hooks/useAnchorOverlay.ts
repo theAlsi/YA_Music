@@ -43,7 +43,5 @@ export function useAnchorOverlay() {
     [overlay],
   );
 
-  const onClose = useCallback(() => overlay.hideAll(), [overlay]);
-
-  return { ref, open, onClose };
+  return { ref, open };
 }
