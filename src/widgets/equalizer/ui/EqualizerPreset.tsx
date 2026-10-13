@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useSelectBand } from '@features/select-band';
 
-import { COLOR_BUTTON, LINEAR_GRADIENT } from '@shared/theme';
+import { COLOR_BUTTON, HEIGHT_PRESET, LINEAR_GRADIENT } from '@shared/theme';
 
 import { PresetsTranslate } from '../config';
 
@@ -25,25 +25,23 @@ export function EqualizerPreset({ preset }: EqualizerPresetProps) {
     color: isActive ? 'white' : '#9aa4c0',
   };
 
-  const wrapperStyle = {
-    ...styles.wrapper,
-    ...(isActive
-      ? {
-          experimental_backgroundImage: LINEAR_GRADIENT,
-        }
-      : {
-          backgroundColor: COLOR_BUTTON,
-        }),
-  };
-
   const handleClickPreset = () => {
     selectPreset(preset);
   };
 
   return (
     <Pressable onPress={handleClickPreset}>
-      <View style={wrapperStyle}>
-        <Text style={activeStyle}>{PresetsTranslate?.[preset] || preset}</Text>
+      <View style={styles.wrapper}>
+        <View
+          style={[
+            styles.preset,
+            isActive && { experimental_backgroundImage: LINEAR_GRADIENT },
+          ]}
+        >
+          <Text style={activeStyle}>
+            {PresetsTranslate?.[preset] || preset}
+          </Text>
+        </View>
       </View>
     </Pressable>
   );
@@ -51,8 +49,12 @@ export function EqualizerPreset({ preset }: EqualizerPresetProps) {
 
 const styles = StyleSheet.create({
   wrapper: {
-    marginVertical: 4,
-    marginHorizontal: 8,
+    height: HEIGHT_PRESET,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+  },
+  preset: {
+    backgroundColor: COLOR_BUTTON,
     padding: 8,
     justifyContent: 'center',
     alignItems: 'center',

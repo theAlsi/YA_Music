@@ -1,12 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import {
-  View,
-  FlatList,
-  StyleSheet,
-  Text,
-  LayoutChangeEvent,
-} from 'react-native';
+import { View, StyleSheet, Text, LayoutChangeEvent } from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
@@ -16,8 +10,12 @@ import { useSelectVolume } from '@features/select-volume';
 import { normalizedVolume, sliderValueFromVolume } from '@shared/lib';
 import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
-import { BACKGROUND_SURFACE, COLOR_TEXT_SECONDARY } from '@shared/theme';
-import { Slider } from '@shared/ui';
+import {
+  BACKGROUND_SURFACE,
+  COLOR_TEXT_SECONDARY,
+  HEIGHT_PRESET,
+} from '@shared/theme';
+import { FlatListLoop, Slider } from '@shared/ui';
 
 import { BANDS, EQUALIZER_LEVEL } from '../config';
 import { EqualizerPreset } from './EqualizerPreset';
@@ -73,9 +71,9 @@ const EqualizerComponent = ({ onLayout }: EqualizerProps) => {
   return (
     <View style={styles.wrapper} onLayout={onLayout}>
       <View style={styles.wrapperPresets}>
-        <FlatList
-          data={presets}
-          numColumns={1}
+        <FlatListLoop
+          initialData={presets}
+          itemSize={HEIGHT_PRESET}
           renderItem={({ item }) => (
             <View style={styles.wrapperPresetItem}>
               <EqualizerPreset preset={item} />

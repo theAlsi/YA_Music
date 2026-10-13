@@ -21,3 +21,5 @@ export const HEIGHT_TRACK_ITEM = 56;
 
 export const WIDTH_ALBUM_CARD = 150;
 export const HEIGHT_ALBUM_CARD = 200;
+
+export const HEIGHT_PRESET = 40;
