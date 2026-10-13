@@ -1,3 +1,4 @@
+import { SearchItemType } from './search';
 import { Track } from './track';
 
 export interface StationId {
@@ -6,7 +7,7 @@ export interface StationId {
 }
 
 export interface Icon {
-  backgroundColor: string;
+  backgroundColor?: string;
   imageUrl: string;
 }
 
@@ -120,3 +121,39 @@ export type StationTracksResult = {
   pumpkin: boolean;
   radioSessionId: string;
 };
+
+export type WheelType = 'WAVE';
+
+export interface WheelDataAgent {
+  animationUri: string;
+  cover: {
+    uri: string;
+    color: string;
+  };
+  entity: {
+    type: SearchItemType;
+  };
+}
+
+export interface WheelDataWave {
+  description: string;
+  name: string;
+  seeds: string[];
+}
+
+export interface WheelData {
+  agent: WheelDataAgent;
+  wave: WheelDataWave;
+}
+export interface WheelItem {
+  data: WheelData;
+  description: string;
+  id: string;
+  style: string;
+  type: WheelType;
+}
+
+export interface WheelService {
+  wheelId: string;
+  items: WheelItem[];
+}

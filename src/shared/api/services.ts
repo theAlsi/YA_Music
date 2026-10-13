@@ -7,7 +7,6 @@ import type {
   PendingFeedback,
   Playlist,
   PopularTracksService,
-  RotorDashboard,
   SearchMixed,
   ServiceItems,
   ServiceResult,
@@ -63,29 +62,6 @@ export const getFileInfo = (signal?: AbortSignal, params?: any) =>
       params,
       signal,
     })
-    .then(r => r.data);
-
-export const getRotorDashboard = (signal?: AbortSignal) =>
-  apiClient
-    .get<ServiceResult<RotorDashboard>>('/rotor/stations/dashboard', { signal })
-    .then(r => r.data);
-
-// Получение треков по id музыкального канала
-export const getStationByIdService = (
-  signal?: AbortSignal,
-  stationId?: string,
-) =>
-  apiClient
-    .post<ServiceResult<StationTracksResult>>(
-      '/rotor/session/new',
-      {
-        seeds: [stationId],
-        includeTracksInResponse: true,
-        includeWaveModel: true,
-        interactive: true,
-      },
-      { signal },
-    )
     .then(r => r.data);
 
 export const setLikeTrackService = (

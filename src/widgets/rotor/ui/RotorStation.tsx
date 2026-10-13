@@ -7,66 +7,78 @@ import {
   COLOR_TEXT_BASE,
   LINEAR_GRADIENT,
   RADIUS_PANEL,
+  ROTOR_SIZE,
+  WIDTH_ROTOR_STATION,
 } from '@shared/theme';
-import { Station } from '@shared/types';
-import { DEFAULT_SIZE_AVATAR } from '@shared/ui/track-small/config';
 
 interface RotorStationProps {
-  station: Station;
+  index: string;
+  imageUrl?: string;
+  name: string;
   currentStationIndex: string | null;
   onClickStation?: (stationId: string) => void;
 }
 
 export function RotorStation({
-  station,
+  index,
+  imageUrl,
+  name,
   currentStationIndex,
   onClickStation,
 }: RotorStationProps) {
-  const avatar = useMemo(
-    () =>
-      `https://${station?.icon?.imageUrl?.replace('%%', DEFAULT_SIZE_AVATAR)}`,
-    [station?.icon?.imageUrl],
-  );
+  const avatar = useMemo(() => {
+    const url = imageUrl?.startsWith('https://')
+      ? imageUrl
+      : `https://${imageUrl}`;
+
+    return url?.replace('%%', ROTOR_SIZE);
+  }, [imageUrl]);
 
   const isActive = useMemo(
-    () => `${station.id.type}:${station.id.tag}` === currentStationIndex,
-    [currentStationIndex, station],
+    () => index === currentStationIndex,
+    [currentStationIndex, index],
   );
 
-  const activeStyle = {
-    ...styles.wrapperItem,
-    ...(isActive && {
-      experimental_backgroundImage: LINEAR_GRADIENT,
-    }),
-  };
-
   const handleClickStation = () => {
-    onClickStation?.(`${station.id.type}:${station.id.tag}`);
+    onClickStation?.(index);
   };
 
   return (
     <Pressable onPress={handleClickStation}>
-      <View style={activeStyle}>
-        <Image source={{ uri: avatar }} style={styles.image} />
+      <View style={styles.container}>
+        <View
+          style={[
+            styles.wrapperItem,
+            isActive && { experimental_backgroundImage: LINEAR_GRADIENT },
+          ]}
+        >
+          <Image source={{ uri: avatar }} style={styles.image} />
 
-        <Text style={styles.name}>{station.name}</Text>
+          <Text style={styles.name} numberOfLines={2}>
+            {name}
+          </Text>
+        </View>
       </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    height: 40,
+    paddingHorizontal: 4,
+  },
   wrapperItem: {
-    // experimental_backgroundImage: 'linear-gradient(135deg, #4f88ff, #a855f7)',
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: COLOR_BUTTON,
     borderRadius: RADIUS_PANEL,
-    height: 32,
-    paddingHorizontal: 24,
+    paddingHorizontal: 8,
     gap: 8,
     cursor: 'pointer',
-    marginHorizontal: 4,
+    width: WIDTH_ROTOR_STATION,
+    height: '100%',
+    overflow: 'hidden',
   },
   image: {
     height: 20,
@@ -74,5 +86,6 @@ const styles = StyleSheet.create({
   },
   name: {
     color: COLOR_TEXT_BASE,
+    fontSize: 12,
   },
 });

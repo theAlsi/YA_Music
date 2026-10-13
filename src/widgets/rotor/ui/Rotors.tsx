@@ -1,10 +1,15 @@
 import React from 'react';
 
-import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { useLoadRotors } from '@features/load-rotors';
 
-import { BACKGROUND_SURFACE, RADIUS_PANEL } from '@shared/theme';
+import {
+  BACKGROUND_SURFACE,
+  RADIUS_PANEL,
+  WIDTH_ROTOR_STATION,
+} from '@shared/theme';
+import { FlatListLoop } from '@shared/ui';
 
 import { RotorStation } from './RotorStation';
 
@@ -14,12 +19,15 @@ const RotorsComponent = () => {
   return (
     <View style={styles.wrapper}>
       {stations.length ? (
-        <FlatList
-          horizontal
-          data={stations}
+        <FlatListLoop
+          horizontal={true}
+          initialData={stations}
+          itemSize={WIDTH_ROTOR_STATION}
           renderItem={({ item }) => (
             <RotorStation
-              station={item.station}
+              index={item.idForFrom!}
+              imageUrl={item.icon.imageUrl}
+              name={item.name}
               currentStationIndex={currentStationIndex}
               onClickStation={onLoadStation}
             />

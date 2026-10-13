@@ -16,6 +16,7 @@ export const TRACK_PLAYING = '#14223A';
 export const TRACK_PLAYING_HOVER = '#1B2D49';
 
 export const ALBUM_SIZE = '400x400';
+export const ROTOR_SIZE = '200x200';
 
 export const HEIGHT_TRACK_ITEM = 56;
 
@@ -23,3 +24,5 @@ export const WIDTH_ALBUM_CARD = 150;
 export const HEIGHT_ALBUM_CARD = 200;
 
 export const HEIGHT_PRESET = 40;
+
+export const WIDTH_ROTOR_STATION = 200;

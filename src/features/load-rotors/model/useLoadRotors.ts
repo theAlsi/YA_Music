@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useMusicStore } from '@entities/music';
 
-import { getRotorDashboard } from '@shared/api';
+import { getWheelService } from '@shared/api';
 import { useApi } from '@shared/lib';
-import { type StationsItem } from '@shared/types';
+import { type Station } from '@shared/types';
 
 interface UseLoadRotors {
-  stations: StationsItem[];
+  stations: Station[];
   isLoading: boolean;
   error: Error | null;
   currentStationIndex: string | null;
@@ -20,11 +20,11 @@ export const useLoadRotors = (): UseLoadRotors => {
   const sourceDefault = useMusicStore(s => s.sourceDefault);
   const setSourceDefault = useMusicStore(s => s.setSourceDefault);
 
-  const [stations, setStations] = useState<StationsItem[]>([]);
+  const [stations, setStations] = useState<Station[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const { run: getRotors } = useApi(getRotorDashboard);
+  const { run: getWheel } = useApi(getWheelService);
 
   const currentStationIndex = useMemo(
     () => (sourceDefault?.source === 'station' ? sourceDefault.id : null),
@@ -36,13 +36,17 @@ export const useLoadRotors = (): UseLoadRotors => {
     setError(null);
 
     try {
-      const resultDashboard = await getRotors();
+      const resultWheelService = await getWheel();
 
-      if (!resultDashboard) return;
+      if (!resultWheelService) return;
 
-      const stationsResult = resultDashboard.result.stations;
+      const stationsWheel = resultWheelService.items.map(item => ({
+        idForFrom: item.id,
+        name: item.data.wave.name,
+        icon: { imageUrl: item.data.agent.cover.uri },
+      })) as Station[];
 
-      setStations(stationsResult);
+      setStations(stationsWheel);
     } catch (err) {
       if (mountedRef.current) {
         setError(err instanceof Error ? err : new Error('Неизвестная ошибка'));
