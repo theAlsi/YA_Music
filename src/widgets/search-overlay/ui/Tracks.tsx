@@ -24,6 +24,7 @@ const TracksComponent = ({ tracks }: TracksProps) => {
 
       <FlatList
         data={tracks}
+        showsVerticalScrollIndicator={false}
         keyExtractor={item => item.id}
         renderItem={({ item, index }) => (
           <TrackListItem

@@ -28,6 +28,7 @@ const TrackListComponent = () => {
     <View style={styles.trackList}>
       <FlatList
         ref={trackListRef}
+        showsVerticalScrollIndicator={false}
         data={tracks}
         keyExtractor={item => `${item.id}:${item.albums?.[0]?.id}`}
         renderItem={({ item }) => <TrackListItem track={item} />}

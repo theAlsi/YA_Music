@@ -38,6 +38,7 @@ const TracksFlatListComponent = <ItemT,>({
   return (
     <FlatList
       ref={refTrackList}
+      showsVerticalScrollIndicator={false}
       data={tracks}
       keyExtractor={(item: any) => item[keyIndex]}
       renderItem={
