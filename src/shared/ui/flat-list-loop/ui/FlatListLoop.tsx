@@ -17,12 +17,12 @@ import {
 interface FlatListLoopProps<ItemT = any> {
   initialData: ItemT[];
   itemSize: number;
-  isVertical?: boolean;
+  horizontal?: boolean;
   renderItem: ListRenderItem<ItemT> | null;
 }
 
 /**
- * Компонента с зацикливание scroll
+ * Компонента с зацикливанием scroll
  * По достижении конца скроллинга происходит мутация данных, данные с конца переписываются в начало и наоборот
  */
 
@@ -30,7 +30,7 @@ const FlatListLoopComponent = <ItemT,>({
   initialData,
   itemSize,
   renderItem,
-  isVertical = true,
+  horizontal = false,
 }: FlatListLoopProps<ItemT>) => {
   const flatListRef = useRef<FlatList<ItemT>>(null);
   const dataRef = useRef(initialData);
@@ -49,15 +49,15 @@ const FlatListLoopComponent = <ItemT,>({
 
   const showsScrollIndicator = useMemo(
     () =>
-      isVertical
-        ? { showsVerticalScrollIndicator: false }
-        : { showsHorizontalScrollIndicator: false },
-    [isVertical],
+      horizontal
+        ? { showsHorizontalScrollIndicator: false }
+        : { showsVerticalScrollIndicator: false },
+    [horizontal],
   );
 
   const handleScroll = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-      const coord = isVertical ? 'y' : 'x';
+      const coord = horizontal ? 'x' : 'y';
 
       offsetRef.current = event.nativeEvent.contentOffset[coord];
     },
@@ -121,6 +121,7 @@ const FlatListLoopComponent = <ItemT,>({
       initialNumToRender={1}
       onScroll={handleScroll}
       renderItem={renderItem}
+      horizontal={horizontal}
       {...showsScrollIndicator}
     />
   );
