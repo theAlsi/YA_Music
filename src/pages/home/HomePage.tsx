@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useLoadAccount } from '@features/account';
 import { usePlayerPanel } from '@features/player-panel';
@@ -20,10 +20,10 @@ import { WindowTitle } from '@widgets/window-title';
 
 import { useAnchorOverlay } from '@shared/lib';
 import { BACKGROUND_BASE } from '@shared/theme';
-import { SearchItem } from '@shared/types';
+import { Layout, SearchItem } from '@shared/types';
 
 export function HomePage() {
-  const { height } = useWindowDimensions();
+  const [layout, setLayout] = useState<Layout>({ width: 0, height: 0 });
 
   const { isAuthored, startAuth } = useLoadAccount();
 
@@ -51,7 +51,7 @@ export function HomePage() {
     });
   }, [isAuthored]);
 
-  const isMiddleSize = useMemo(() => height < 900, [height]);
+  const isMiddleSize = useMemo(() => layout.height < 900, [layout]);
 
   const handleLikeClicked = async (isLike: boolean) => {
     await onLikeClick(isLike);
@@ -60,7 +60,10 @@ export function HomePage() {
   };
 
   return (
-    <View style={styles.window}>
+    <View
+      style={styles.window}
+      onLayout={event => setLayout(event.nativeEvent.layout)}
+    >
       <WindowTitle onQueryResult={setQuery} />
 
       <View style={styles.container}>
@@ -86,7 +89,7 @@ export function HomePage() {
             <Artists />
           </View>
 
-          <Equalizer />
+          <Equalizer layout={layout} />
 
           <PlayPanel
             track={track}

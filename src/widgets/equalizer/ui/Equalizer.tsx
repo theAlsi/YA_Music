@@ -1,31 +1,33 @@
 import React, { useEffect, useState } from 'react';
 
-import { View, StyleSheet, Text, LayoutChangeEvent } from 'react-native';
+import { View, StyleSheet, Text } from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
 import { useSelectBand } from '@features/select-band';
 import { useSelectVolume } from '@features/select-volume';
 
-import { normalizedVolume, sliderValueFromVolume } from '@shared/lib';
+import { normalizedVolume, useAnchorOverlay } from '@shared/lib';
 import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
 import {
   BACKGROUND_SURFACE,
   COLOR_TEXT_SECONDARY,
-  HEIGHT_PRESET,
+  RADIUS_PANEL,
 } from '@shared/theme';
-import { FlatListLoop, Slider } from '@shared/ui';
+import { Layout } from '@shared/types';
+import { IconButton } from '@shared/ui';
 
-import { BANDS, EQUALIZER_LEVEL } from '../config';
-import { EqualizerPreset } from './EqualizerPreset';
+import { EqualizerRender } from './EqualizerRender';
 
 interface EqualizerProps {
-  onLayout?: (event: LayoutChangeEvent) => void;
+  layout: Layout;
 }
 
-const EqualizerComponent = ({ onLayout }: EqualizerProps) => {
+const EqualizerComponent = ({ layout }: EqualizerProps) => {
   const presets = useMusicStore(s => s.presets);
+
+  const { ref, open } = useAnchorOverlay();
 
   const [bands, setBands] = useState<Record<number, number> | null>(null);
 
@@ -68,91 +70,59 @@ const EqualizerComponent = ({ onLayout }: EqualizerProps) => {
     setVolume(normalizedVolume(value));
   };
 
-  return (
-    <View style={styles.wrapper} onLayout={onLayout}>
-      <View style={styles.wrapperPresets}>
-        <FlatListLoop
-          initialData={presets}
-          itemSize={HEIGHT_PRESET}
-          renderItem={({ item }) => <EqualizerPreset preset={item} />}
+  const handleShowEqualizer = () => {
+    open(
+      () => (
+        <EqualizerRender
+          presets={presets}
+          volume={volume}
+          bands={bands}
+          width={750}
+          onSetAudioLevel={handleSetAudioLevel}
+          onSetLevel={handleSetLevel}
         />
-      </View>
+      ),
+      { placement: 'top-end' },
+    );
+  };
 
-      <View style={styles.wrapperEqualizer}>
-        <View style={styles.equalizer}>
-          <Slider
-            isWidthAuto
-            band="уровень"
-            initialValue={sliderValueFromVolume(volume)}
-            onSlidingComplete={handleSetAudioLevel}
-          />
+  return layout.width < 1050 || layout.height < 850 ? (
+    <View ref={ref} style={styles.collapse}>
+      <Text style={styles.collapseText}>Эквалайзер</Text>
 
-          <View style={styles.wrapperLevel}>
-            {EQUALIZER_LEVEL.map(item => (
-              <Text key={item} style={styles.textLevel}>
-                {item}
-              </Text>
-            ))}
-          </View>
-
-          <View style={styles.wrapperBand}>
-            {BANDS.map((band, index) => (
-              <Slider
-                key={band}
-                isWidthAuto
-                band={band}
-                initialValue={bands?.[index] || 0}
-                onSlidingComplete={value => handleSetLevel(index, value)}
-              />
-            ))}
-          </View>
-        </View>
-      </View>
-
-      <View />
+      <IconButton
+        name="chevron-up-outline"
+        color={COLOR_TEXT_SECONDARY}
+        size={20}
+        onPress={handleShowEqualizer}
+      />
     </View>
+  ) : (
+    <EqualizerRender
+      presets={presets}
+      volume={volume}
+      bands={bands}
+      onSetAudioLevel={handleSetAudioLevel}
+      onSetLevel={handleSetLevel}
+    />
   );
 };
 
 export const Equalizer = React.memo(EqualizerComponent);
 
 const styles = StyleSheet.create({
-  wrapper: {
+  collapse: {
     backgroundColor: BACKGROUND_SURFACE,
-    borderRadius: 16,
+    height: 24,
+    borderRadius: RADIUS_PANEL,
     flexDirection: 'row',
-    height: 250,
-    overflow: 'hidden',
-  },
-  wrapperPresets: {
-    paddingHorizontal: 8,
-    paddingVertical: 8,
-    width: 300,
-  },
-  wrapperEqualizer: {
-    paddingVertical: 8,
-    overflow: 'hidden',
-    paddingRight: 16,
-    flex: 1,
-  },
-  equalizer: {
-    flex: 1,
-    flexDirection: 'row',
-    overflow: 'hidden',
-  },
-  wrapperLevel: {
     alignItems: 'center',
-    flexDirection: 'column',
     justifyContent: 'space-between',
-    paddingTop: 4,
-    paddingBottom: 24,
+    paddingHorizontal: 16,
   },
-  textLevel: {
+  collapseText: {
     color: COLOR_TEXT_SECONDARY,
-  },
-  wrapperBand: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-around',
+    fontWeight: 'bold',
+    fontSize: 16,
   },
 });
