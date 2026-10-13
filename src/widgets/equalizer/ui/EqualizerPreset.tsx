@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import React, { useMemo } from 'react';
 
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -12,7 +12,7 @@ interface EqualizerPresetProps {
   preset: string;
 }
 
-export function EqualizerPreset({ preset }: EqualizerPresetProps) {
+const EqualizerPresetComponent = ({ preset }: EqualizerPresetProps) => {
   const { currentPreset, selectPreset } = useSelectBand();
 
   const isActive = useMemo(
@@ -30,28 +30,35 @@ export function EqualizerPreset({ preset }: EqualizerPresetProps) {
   };
 
   return (
-    <Pressable onPress={handleClickPreset}>
-      <View style={styles.wrapper}>
-        <View
-          style={[
-            styles.preset,
-            isActive && { experimental_backgroundImage: LINEAR_GRADIENT },
-          ]}
-        >
-          <Text style={activeStyle}>
-            {PresetsTranslate?.[preset] || preset}
-          </Text>
+    <View style={styles.wrapperPresetItem}>
+      <Pressable onPress={handleClickPreset}>
+        <View style={styles.wrapper}>
+          <View
+            style={[
+              styles.preset,
+              isActive && { experimental_backgroundImage: LINEAR_GRADIENT },
+            ]}
+          >
+            <Text style={activeStyle}>
+              {PresetsTranslate?.[preset] || preset}
+            </Text>
+          </View>
         </View>
-      </View>
-    </Pressable>
+      </Pressable>
+    </View>
   );
-}
+};
+
+export const EqualizerPreset = React.memo(EqualizerPresetComponent);
 
 const styles = StyleSheet.create({
   wrapper: {
     height: HEIGHT_PRESET,
     paddingVertical: 4,
     paddingHorizontal: 8,
+  },
+  wrapperPresetItem: {
+    flex: 1,
   },
   preset: {
     backgroundColor: COLOR_BUTTON,

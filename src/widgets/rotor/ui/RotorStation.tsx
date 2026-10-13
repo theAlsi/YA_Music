@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import React, { useMemo } from 'react';
 
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -19,13 +19,13 @@ interface RotorStationProps {
   onClickStation?: (stationId: string) => void;
 }
 
-export function RotorStation({
+const RotorStationComponent = ({
   index,
   imageUrl,
   name,
   currentStationIndex,
   onClickStation,
-}: RotorStationProps) {
+}: RotorStationProps) => {
   const avatar = useMemo(() => {
     const url = imageUrl?.startsWith('https://')
       ? imageUrl
@@ -61,7 +61,9 @@ export function RotorStation({
       </View>
     </Pressable>
   );
-}
+};
+
+export const RotorStation = React.memo(RotorStationComponent);
 
 const styles = StyleSheet.create({
   container: {

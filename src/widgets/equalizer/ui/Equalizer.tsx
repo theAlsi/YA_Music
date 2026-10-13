@@ -74,11 +74,7 @@ const EqualizerComponent = ({ onLayout }: EqualizerProps) => {
         <FlatListLoop
           initialData={presets}
           itemSize={HEIGHT_PRESET}
-          renderItem={({ item }) => (
-            <View style={styles.wrapperPresetItem}>
-              <EqualizerPreset preset={item} />
-            </View>
-          )}
+          renderItem={({ item }) => <EqualizerPreset preset={item} />}
         />
       </View>
 
@@ -132,9 +128,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 8,
     width: 300,
-  },
-  wrapperPresetItem: {
-    flex: 1,
   },
   wrapperEqualizer: {
     paddingVertical: 8,

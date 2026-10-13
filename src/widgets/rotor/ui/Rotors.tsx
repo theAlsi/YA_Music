@@ -14,7 +14,8 @@ import { FlatListLoop } from '@shared/ui';
 import { RotorStation } from './RotorStation';
 
 const RotorsComponent = () => {
-  const { stations, currentStationIndex, onLoadStation } = useLoadRotors();
+  const { stations, currentStationIndex, indexStart, onLoadStation } =
+    useLoadRotors();
 
   return (
     <View style={styles.wrapper}>
@@ -23,6 +24,7 @@ const RotorsComponent = () => {
           horizontal={true}
           initialData={stations}
           itemSize={WIDTH_ROTOR_STATION}
+          scrollToIndexFromStart={indexStart}
           renderItem={({ item }) => (
             <RotorStation
               index={item.idForFrom!}
