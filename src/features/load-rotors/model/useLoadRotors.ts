@@ -11,6 +11,8 @@ interface UseLoadRotors {
   isLoading: boolean;
   error: Error | null;
   currentStationIndex: string | null;
+  indexStart: number;
+
   onLoadStation: (stationId: string) => void;
 }
 
@@ -30,6 +32,14 @@ export const useLoadRotors = (): UseLoadRotors => {
     () => (sourceDefault?.source === 'station' ? sourceDefault.id : null),
     [sourceDefault],
   );
+
+  const indexStart = useMemo(() => {
+    const foundIndex = stations.findIndex(
+      station => station.idForFrom === currentStationIndex,
+    );
+
+    return foundIndex === -1 ? 0 : foundIndex;
+  }, [currentStationIndex, stations]);
 
   const loadRotors = useCallback(async () => {
     setIsLoading(true);
@@ -79,6 +89,8 @@ export const useLoadRotors = (): UseLoadRotors => {
     isLoading,
     error,
     currentStationIndex,
+    indexStart,
+
     onLoadStation,
   };
 };

@@ -18,6 +18,7 @@ interface FlatListLoopProps<ItemT = any> {
   initialData: ItemT[];
   itemSize: number;
   horizontal?: boolean;
+  scrollToIndexFromStart?: number;
   renderItem: ListRenderItem<ItemT> | null;
 }
 
@@ -31,6 +32,7 @@ const FlatListLoopComponent = <ItemT,>({
   itemSize,
   renderItem,
   horizontal = false,
+  scrollToIndexFromStart = 0,
 }: FlatListLoopProps<ItemT>) => {
   const flatListRef = useRef<FlatList<ItemT>>(null);
   const dataRef = useRef(initialData);
@@ -72,7 +74,7 @@ const FlatListLoopComponent = <ItemT,>({
       const lastIndex = viewableItems[viewableItems.length - 1].index!;
       const dataLength = dataRef.current.length;
 
-      if (lastIndex >= dataLength - 2) {
+      if (lastIndex >= dataLength - 1) {
         isMutatingRef.current = true;
         // мутация массива...
         setData(prev => {
@@ -89,7 +91,7 @@ const FlatListLoopComponent = <ItemT,>({
           isMutatingRef.current = false;
         });
       }
-      if (firstIndex <= 1) {
+      if (firstIndex <= 0) {
         isMutatingRef.current = true;
         // обратная мутация...
         setData(prev => {
@@ -122,6 +124,12 @@ const FlatListLoopComponent = <ItemT,>({
       onScroll={handleScroll}
       renderItem={renderItem}
       horizontal={horizontal}
+      getItemLayout={(_data, index) => ({
+        length: itemSize,
+        offset: itemSize * index,
+        index,
+      })}
+      initialScrollIndex={scrollToIndexFromStart}
       {...showsScrollIndicator}
     />
   );
