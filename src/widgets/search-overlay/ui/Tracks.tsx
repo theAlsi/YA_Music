@@ -43,6 +43,7 @@ export const Tracks = React.memo(TracksComponent);
 const styles = StyleSheet.create({
   wrapper: {
     flex: 1,
+    paddingRight: 16,
   },
   wrapperTitle: {
     flexDirection: 'row',
