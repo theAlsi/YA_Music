@@ -53,8 +53,8 @@ export function HomePage() {
 
   const isMiddleSize = useMemo(() => layout.height < 900, [layout]);
 
-  const handleLikeClicked = async (isLike: boolean) => {
-    await onLikeClick(isLike);
+  const handleLikeClicked = async (isLike: boolean, position: number) => {
+    await onLikeClick(isLike, position);
 
     onRefreshPlaylist();
   };

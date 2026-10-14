@@ -22,7 +22,7 @@ export function PlayPanelControl({
   onLikeClick,
   onChangeTrack,
 }: PlayPanelControlProps) {
-  const { status } = usePlayer();
+  const { isPlaying } = usePlayer();
 
   const setSequenceStatus = useMusicStore(s => s.setSequenceStatus);
   const sourceDefault = useMusicStore(s => s.sourceDefault);
@@ -47,7 +47,7 @@ export function PlayPanelControl({
   }, []);
 
   const handleStartStop = () => {
-    if (status?.isPlaying) {
+    if (isPlaying) {
       VLCPlayer.pause();
 
       return;
@@ -91,9 +91,7 @@ export function PlayPanelControl({
       />
 
       <IconButton
-        name={
-          status?.isPlaying ? 'pause-circle-outline' : 'play-circle-outline'
-        }
+        name={isPlaying ? 'pause-circle-outline' : 'play-circle-outline'}
         color={COLOR_ACTIVE}
         size={48}
         onPress={handleStartStop}

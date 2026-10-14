@@ -6,7 +6,9 @@ import Animated from 'react-native-reanimated';
 
 import { useSelectTrack } from '@features/select-track';
 
-import { formatDuration } from '@shared/lib';
+import { TrackListItemMenu } from '@widgets/track-list-item-menu';
+
+import { formatDuration, useAnchorOverlay } from '@shared/lib';
 import { usePlayer } from '@shared/player-context';
 import {
   COLOR_TEXT_SECONDARY,
@@ -16,7 +18,7 @@ import {
   TRACK_PLAYING_HOVER,
 } from '@shared/theme';
 import { Track } from '@shared/types';
-import { IconEqualizer, TrackSmall } from '@shared/ui';
+import { IconButton, IconEqualizer, TrackSmall } from '@shared/ui';
 
 interface TrackListItemProps {
   track?: Track;
@@ -29,8 +31,11 @@ const TrackListItemComponent = ({
   index,
   isSaveCurrentTrack = true,
 }: TrackListItemProps) => {
-  const { status } = usePlayer();
+  const { isPlaying } = usePlayer();
 
+  const { ref, open } = useAnchorOverlay();
+
+  const [hasMenu, setHasMenu] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
   const { currentTrack, selectTrack } = useSelectTrack();
@@ -44,6 +49,19 @@ const TrackListItemComponent = ({
     if (!track?.id) return;
 
     selectTrack(track, isSaveCurrentTrack);
+  };
+
+  const handleOpenMenu = () => {
+    if (!track) return;
+
+    setHasMenu(true);
+
+    open(({ close }) => <TrackListItemMenu track={track} onClose={close} />, {
+      placement: 'top-end',
+      onClose: () => {
+        setHasMenu(false);
+      },
+    });
   };
 
   return (
@@ -62,15 +80,24 @@ const TrackListItemComponent = ({
       >
         <TrackSmall track={track || null} />
 
-        <View>
-          <Text style={styles.duration}>
-            {formatDuration(track?.durationMs)}
-          </Text>
+        <View ref={ref} style={styles.wrapperDuration}>
+          {isHovered || hasMenu ? (
+            <IconButton
+              name="ellipsis-horizontal"
+              size={30}
+              color={COLOR_TEXT_SECONDARY}
+              onPress={handleOpenMenu}
+            />
+          ) : (
+            <Text style={styles.duration}>
+              {formatDuration(track?.durationMs)}
+            </Text>
+          )}
         </View>
 
         {isActive && (
           <IconEqualizer
-            playing={status?.isPlaying || false}
+            playing={isPlaying}
             size={15}
             style={styles.iconEqual}
           />
@@ -106,5 +133,10 @@ const styles = StyleSheet.create({
     left: 2,
     color: COLOR_TEXT_SECONDARY,
     fontSize: 10,
+  },
+  wrapperDuration: {
+    width: 50,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

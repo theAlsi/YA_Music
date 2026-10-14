@@ -8,49 +8,40 @@ import React, {
 
 import { VLCPlayerEmitter } from '@shared/native';
 
-import { StatusPlayer } from './types';
-
 interface PlayerProviderProps {
   children: ReactNode;
 }
 
 interface PlayerContextType {
-  position: number;
-  status: StatusPlayer | null;
+  isPlaying: boolean;
+  duration: number;
 }
 
 const PlayerContext = createContext<PlayerContextType | null>(null);
 
 export const PlayerProvider: React.FC<PlayerProviderProps> = ({ children }) => {
-  const [position, setPosition] = useState(0);
-  const [status, setStatus] = useState<StatusPlayer | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [duration, setDuration] = useState(0);
 
   useEffect(() => {
-    const subTimer = VLCPlayerEmitter.addListener(
-      'onPlayerTimeChanged',
-      event => {
-        setPosition(event.position * 100);
-      },
-    );
-
     const subState = VLCPlayerEmitter.addListener(
       'onPlayerStateChanged',
       event => {
-        setStatus({
-          isPlaying: event.isPlaying,
-          duration: event.duration,
+        setIsPlaying(prev => {
+          if (prev === event.isPlaying) return prev;
+          return event.isPlaying;
         });
+        setDuration(event.duration);
       },
     );
 
     return () => {
-      subTimer.remove();
       subState.remove();
     };
   }, []);
 
   return (
-    <PlayerContext.Provider value={{ position, status }}>
+    <PlayerContext.Provider value={{ isPlaying, duration }}>
       {children}
     </PlayerContext.Provider>
   );

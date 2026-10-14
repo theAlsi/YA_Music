@@ -8,7 +8,6 @@ import { SequenceStatus, useMusicStore } from '@entities/music';
 
 import { removeLikeTrackService, setLikeTrackService } from '@shared/api';
 import { useApi } from '@shared/lib';
-import { usePlayer } from '@shared/player-context';
 import { Track } from '@shared/types';
 
 interface UsePlayerPanel {
@@ -18,12 +17,11 @@ interface UsePlayerPanel {
   sequenceStatus: SequenceStatus | null;
   isLiked: boolean;
 
-  onLikeClick: (isLike: boolean) => Promise<void>;
-  onChangeTrack: (next: boolean) => void;
+  onLikeClick: (isLike: boolean, position: number) => Promise<void>;
+  onChangeTrack: (next: boolean, position: number) => void;
 }
 
 export const usePlayerPanel = (): UsePlayerPanel => {
-  const { position } = usePlayer();
   const { sendFeedback } = useFeedbackBridge();
 
   const { run: setLike } = useApi(setLikeTrackService);
@@ -75,7 +73,7 @@ export const usePlayerPanel = (): UsePlayerPanel => {
   }, [track]);
 
   const onLikeClick = useCallback(
-    async (isLike: boolean) => {
+    async (isLike: boolean, position: number) => {
       if (!userId || !track) return;
 
       markStarted((track.durationMs / 1000) * (position / 100));
@@ -102,7 +100,7 @@ export const usePlayerPanel = (): UsePlayerPanel => {
     [track, userId, isLiked, trackLikeId],
   );
 
-  const onChangeTrack = async (next: boolean) => {
+  const onChangeTrack = async (next: boolean, position: number) => {
     if (sourceDefault?.source === 'station' && track && next) {
       markStarted((track.durationMs / 1000) * (position / 100));
 

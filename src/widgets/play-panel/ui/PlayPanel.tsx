@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { normalizedTitleTrack } from '@shared/lib';
-import { VLCPlayer, TrackDownload } from '@shared/native';
+import { VLCPlayer, TrackDownload, VLCPlayerEmitter } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
 import { BACKGROUND_SURFACE, COLOR_ACTIVE } from '@shared/theme';
 import { Track } from '@shared/types';
@@ -16,8 +16,8 @@ interface PlayPanelProps {
   track: Track | null;
   urlTrack: string | null;
   isLiked: boolean;
-  onLikeClick: (isLike: boolean) => void;
-  onChangeTrack: (next: boolean) => void;
+  onLikeClick: (isLike: boolean, position: number) => void;
+  onChangeTrack: (next: boolean, position: number) => void;
 }
 
 export function PlayPanel({
@@ -28,17 +28,24 @@ export function PlayPanel({
   onLikeClick,
   onChangeTrack,
 }: PlayPanelProps) {
-  const { status, position } = usePlayer();
+  const { duration } = usePlayer();
 
-  const [duration, setDuration] = useState(0);
+  const [position, setPosition] = useState(0);
   const [ratio, setRatio] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
-    if (status?.duration) {
-      setDuration(status.duration);
-    }
-  }, [status?.isPlaying]);
+    const subTimer = VLCPlayerEmitter.addListener(
+      'onPlayerTimeChanged',
+      event => {
+        setPosition(event.position * 100);
+      },
+    );
+
+    return () => {
+      subTimer.remove();
+    };
+  }, []);
 
   useEffect(() => {
     if (isDragging || duration === 0) return;
@@ -74,8 +81,8 @@ export function PlayPanel({
 
         <PlayPanelControl
           isLiked={isLiked}
-          onLikeClick={onLikeClick}
-          onChangeTrack={onChangeTrack}
+          onLikeClick={isLike => onLikeClick(isLike, position)}
+          onChangeTrack={next => onChangeTrack(next, position)}
         />
 
         <View style={styles.panelRight}>
