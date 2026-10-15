@@ -95,6 +95,7 @@ export function PlayListItem({
       ),
       {
         placement: 'bottom-start',
+        closeOnOutsidePress: true,
       },
     );
   };
