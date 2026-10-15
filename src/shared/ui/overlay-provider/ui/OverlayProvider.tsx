@@ -1,4 +1,3 @@
-// OverlayProvider.tsx
 import React, {
   createContext,
   useCallback,
@@ -20,37 +19,37 @@ export function useOverlay() {
 }
 
 export function OverlayProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<OverlayItem[]>([]);
+  const [item, setItem] = useState<OverlayItem | null>(null);
   const counter = useRef(0);
 
-  const hide = useCallback((id: string) => {
-    setItems(prev => prev.filter(it => it.id !== id));
+  const hide = useCallback((id?: string) => {
+    if (!id) {
+      setItem(null);
+      return;
+    }
+    setItem(prev => (prev && prev.id === id ? null : prev));
   }, []);
 
-  const hideAll = useCallback(() => setItems([]), []);
-
-  const show = useCallback<OverlayContextValue['show']>(item => {
+  const show = useCallback<OverlayContextValue['show']>(itemNext => {
     const id = `overlay-${++counter.current}`;
-    setItems(prev => [...prev, { ...item, id }]);
+    setItem({ ...itemNext, id });
+
     return id;
   }, []);
 
-  const value = useMemo(() => ({ show, hide, hideAll }), [show, hide, hideAll]);
+  const value = useMemo(() => ({ show, hide }), [show, hide]);
 
   return (
     <OverlayContext.Provider value={value}>
       {children}
 
-      {items.map(item => (
-        <OverlayHost
-          key={item.id}
-          item={item}
-          onClose={() => {
-            item.onClose?.();
-            hide(item.id);
-          }}
-        />
-      ))}
+      <OverlayHost
+        item={item}
+        onClose={() => {
+          item?.onClose?.();
+          setItem(null);
+        }}
+      />
     </OverlayContext.Provider>
   );
 }

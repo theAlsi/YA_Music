@@ -11,6 +11,7 @@ type ShowOptions = {
 };
 
 interface ArgsRender {
+  id: string;
   close: () => void;
 }
 
@@ -34,8 +35,6 @@ export function useAnchorOverlay() {
       }
 
       ref.current?.measureInWindow((x, y, width, height) => {
-        overlay.hideAll();
-
         overlay.show({
           anchor: { x, y, width, height },
           render,
@@ -46,5 +45,7 @@ export function useAnchorOverlay() {
     [overlay],
   );
 
-  return { ref, open };
+  const hide = useCallback((id: string) => overlay.hide(id), [overlay]);
+
+  return { ref, open, hide };
 }

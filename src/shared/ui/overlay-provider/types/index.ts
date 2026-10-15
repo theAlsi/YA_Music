@@ -13,11 +13,10 @@ export type OverlayItem = {
   placement?: Placement;
   onClose?: () => void;
   closeOnOutsidePress?: boolean;
-  render: (args: { close: () => void }) => React.ReactNode;
+  render: (args: { id: string; close: () => void }) => React.ReactNode;
 };
 
 export type OverlayContextValue = {
   show: (item: Omit<OverlayItem, 'id'>) => string;
-  hide: (id: string) => void;
-  hideAll: () => void;
+  hide: (id?: string) => void;
 };
