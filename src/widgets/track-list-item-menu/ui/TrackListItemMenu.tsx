@@ -1,7 +1,10 @@
 import React from 'react';
 
-import { StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 
+import { useUpgradePlaylist } from '@features/playlists';
+
+import { COLOR_TEXT_BASE, COLOR_TEXT_SECONDARY } from '@shared/theme';
 import { Track } from '@shared/types';
 import { ItemMenu } from '@shared/ui';
 
@@ -14,27 +17,52 @@ const TrackListItemMenuComponent = ({
   track,
   onClose,
 }: TrackListItemMenuProps) => {
-  const handleDownload = () => {
-    console.log(track);
+  const { playlists, downloadTrack, addTrackToPlaylist } = useUpgradePlaylist();
+
+  const handleDownload = async () => {
+    await downloadTrack(track);
 
     onClose();
   };
 
+  const handleAddToPlaylist = async (playlistUuid: string) => {
+    await addTrackToPlaylist(playlistUuid, track);
+
+    onClose();
+  };
+
+  const handleCreatePlaylist = () => {};
+
   return (
     <View style={styles.content}>
-      <ItemMenu
-        id="add-playlist"
-        iconName="musical-note-outline"
-        text="Добавить в плейлист"
-        onPress={() => {}}
-      />
-
       <ItemMenu
         id="download"
         iconName="download-outline"
         text="Скачать трек"
         onPress={handleDownload}
       />
+
+      <Text style={styles.playlist}>Плейлисты</Text>
+
+      <ItemMenu
+        id="add-playlist"
+        iconName="add-outline"
+        text="Создать плейлист"
+        onPress={handleCreatePlaylist}
+      />
+
+      <View>
+        <FlatList
+          data={playlists}
+          renderItem={({ item }) => (
+            <ItemMenu
+              id={item.playlistUuid}
+              text={item.title}
+              onPress={handleAddToPlaylist}
+            />
+          )}
+        />
+      </View>
     </View>
   );
 };
@@ -46,5 +74,13 @@ const styles = StyleSheet.create({
     padding: 8,
     flexDirection: 'column',
     gap: 8,
+  },
+  playlist: {
+    color: COLOR_TEXT_BASE,
+    borderTopWidth: 1,
+    borderTopColor: COLOR_TEXT_SECONDARY,
+    paddingTop: 18,
+    paddingLeft: 8,
+    fontSize: 14,
   },
 });

@@ -33,3 +33,13 @@ export interface Playlist {
   tracks: Array<TrackItem>;
   backgroundImageUrl?: string;
 }
+
+export type Action = 'insert' | 'delete';
+
+export type PlaylistDiffEntry = {
+  op: Action;
+  at?: number;
+  from?: number;
+  to?: number;
+  tracks?: { id: string; albumId: string }[];
+};

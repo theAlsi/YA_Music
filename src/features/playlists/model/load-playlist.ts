@@ -31,6 +31,7 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
     userId,
     kinds,
     setKinds,
+    update,
   } = useMusicStore(
     useShallow(s => ({
       userId: s.userId,
@@ -40,12 +41,15 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
       setSourceDefault: s.setSourceDefault,
       setPlaylists: s.setPlaylist,
       playlists: s.playlists,
+      update: s.hasPlaylistsUpdate,
     })),
   );
 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
+
   const mountedRef = useRef(true);
+  const updateRef = useRef(false);
 
   const { run: getKinds } = useApi(getPlaylistsKinds);
   const { run: getPlaylists } = useApi(getUserPlaylistsByIds);
@@ -129,6 +133,14 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
       mountedRef.current = false;
     };
   }, [onLoadPlaylists]);
+
+  useEffect(() => {
+    if (update === updateRef.current) return;
+
+    onRefreshPlaylist();
+
+    updateRef.current = update;
+  }, [update]);
 
   const onLoadPlaylist = useCallback(
     async (playListId: string) => {

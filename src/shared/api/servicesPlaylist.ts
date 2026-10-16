@@ -1,4 +1,9 @@
-import { Playlist, ServiceResult } from '@shared/types';
+import {
+  Action,
+  Playlist,
+  PlaylistDiffEntry,
+  ServiceResult,
+} from '@shared/types';
 
 import { apiClient } from './config';
 
@@ -89,3 +94,56 @@ export const deletePlaylistService = (
       signal,
     })
     .then(r => r.data);
+
+// Изменение содержимого плейлиста
+export const upgradePlaylistService = async (
+  signal?: AbortSignal,
+  params?: {
+    userId: string;
+    kind: number;
+    trackId: string;
+    albumId: string;
+    revisionPlaylist: number;
+    op: Action;
+    trackIndexInPlaylist: number;
+  },
+) => {
+  if (!params) return;
+
+  const {
+    userId,
+    kind,
+    trackId,
+    albumId,
+    revisionPlaylist,
+    op,
+    trackIndexInPlaylist,
+  } = params;
+
+  const diff: Record<Action, PlaylistDiffEntry> = {
+    insert: {
+      op: 'insert',
+      at: trackIndexInPlaylist,
+      tracks: [{ id: trackId, albumId }],
+    },
+    delete: {
+      op: 'delete',
+      from: trackIndexInPlaylist,
+      to: 1,
+    },
+  };
+
+  const { data } = await apiClient.post(
+    `users/${userId}/playlists/${kind}/change-relative`,
+    {
+      revision: revisionPlaylist,
+      diff: JSON.stringify([diff[op]]),
+    },
+    {
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      signal,
+    },
+  );
+
+  return data;
+};
