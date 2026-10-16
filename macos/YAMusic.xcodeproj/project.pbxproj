@@ -40,6 +40,9 @@
 		FA664C15306EDA1D000FC7FA /* VLCVideoViewManager.m in Sources */ = {isa = PBXBuildFile; fileRef = FA664C14306EDA1D000FC7FA /* VLCVideoViewManager.m */; };
 		FA93A18A306923830044374A /* TrackDownloaderModule.m in Sources */ = {isa = PBXBuildFile; fileRef = FA93A189306923830044374A /* TrackDownloaderModule.m */; };
 		FA93A18C306924E90044374A /* TrackDownloaderModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA93A18B306924E90044374A /* TrackDownloaderModule.swift */; };
+		FAC97BF030820EBD00C4DCAE /* HoverTrackingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC97BEF30820EBD00C4DCAE /* HoverTrackingView.swift */; };
+		FAC97BF230820F0500C4DCAE /* HoverTrackingViewManager.m in Sources */ = {isa = PBXBuildFile; fileRef = FAC97BF130820F0500C4DCAE /* HoverTrackingViewManager.m */; };
+		FAC97BF43082162300C4DCAE /* HoverTrackingViewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC97BF33082162300C4DCAE /* HoverTrackingViewManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -84,6 +87,9 @@
 		FA93A189306923830044374A /* TrackDownloaderModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TrackDownloaderModule.m; sourceTree = "<group>"; };
 		FA93A18B306924E90044374A /* TrackDownloaderModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackDownloaderModule.swift; sourceTree = "<group>"; };
 		FAAD9CFB307BE6E1009657E5 /* YAMusic-macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "YAMusic-macOS.entitlements"; sourceTree = "<group>"; };
+		FAC97BEF30820EBD00C4DCAE /* HoverTrackingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverTrackingView.swift; sourceTree = "<group>"; };
+		FAC97BF130820F0500C4DCAE /* HoverTrackingViewManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HoverTrackingViewManager.m; sourceTree = "<group>"; };
+		FAC97BF33082162300C4DCAE /* HoverTrackingViewManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverTrackingViewManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -132,6 +138,9 @@
 				FA664C10306ED687000FC7FA /* VLCVideoView.swift */,
 				FA664C12306ED6C5000FC7FA /* VLCVideoViewManager.swift */,
 				FA664C14306EDA1D000FC7FA /* VLCVideoViewManager.m */,
+				FAC97BEF30820EBD00C4DCAE /* HoverTrackingView.swift */,
+				FAC97BF130820F0500C4DCAE /* HoverTrackingViewManager.m */,
+				FAC97BF33082162300C4DCAE /* HoverTrackingViewManager.swift */,
 			);
 			path = "YAMusic-macOS";
 			sourceTree = "<group>";
@@ -440,12 +449,15 @@
 			files = (
 				514201582437B4B40078DB4F /* main.m in Sources */,
 				FA93A18A306923830044374A /* TrackDownloaderModule.m in Sources */,
+				FAC97BF43082162300C4DCAE /* HoverTrackingViewManager.swift in Sources */,
 				FA93A18C306924E90044374A /* TrackDownloaderModule.swift in Sources */,
 				5142014D2437B4B30078DB4F /* AppDelegate.mm in Sources */,
 				FA664C11306ED687000FC7FA /* VLCVideoView.swift in Sources */,
+				FAC97BF230820F0500C4DCAE /* HoverTrackingViewManager.m in Sources */,
 				FA5C6B1C3065AD17007B7126 /* VLCPlayerModule.m in Sources */,
 				FA664C15306EDA1D000FC7FA /* VLCVideoViewManager.m in Sources */,
 				FA664C13306ED6C5000FC7FA /* VLCVideoViewManager.swift in Sources */,
+				FAC97BF030820EBD00C4DCAE /* HoverTrackingView.swift in Sources */,
 				FA5C6B1A3065ACE9007B7126 /* VLCPlayerModule.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
