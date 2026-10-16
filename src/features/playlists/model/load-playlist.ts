@@ -137,7 +137,7 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
   useEffect(() => {
     if (update === updateRef.current) return;
 
-    onRefreshPlaylist();
+    onLoadPlaylists();
 
     updateRef.current = update;
   }, [update]);

@@ -2,7 +2,11 @@ import { useCallback } from 'react';
 
 import { useMusicStore } from '@entities/music';
 
-import { getFileInfo, upgradePlaylistService } from '@shared/api';
+import {
+  createPlaylistService,
+  getFileInfo,
+  upgradePlaylistService,
+} from '@shared/api';
 import {
   getLosslessRequestParams,
   normalizedTitleTrack,
@@ -16,11 +20,13 @@ interface UseUpgradePlaylist {
 
   downloadTrack: (track: Track) => Promise<void>;
   addTrackToPlaylist: (playlistUuid: string, track: Track) => Promise<void>;
+  createPlaylistWithTrack: (track: Track) => Promise<void>;
 }
 
 export const useUpgradePlaylist = (): UseUpgradePlaylist => {
   const { run: getFile } = useApi(getFileInfo);
   const { run: upgradePlaylist } = useApi(upgradePlaylistService);
+  const { run: createPlaylist } = useApi(createPlaylistService);
 
   const playlists = useMusicStore(s => s.playlists);
   const userId = useMusicStore(s => s.userId);
@@ -70,6 +76,7 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
           trackIndexInPlaylist: foundPlaylist.tracks.length,
         });
 
+        // Обновляем плейлисты
         togglePlaylistUpdate();
       } catch (err) {
         console.error(err);
@@ -78,10 +85,38 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
     [upgradePlaylist],
   );
 
+  const createPlaylistWithTrack = useCallback(async (track: Track) => {
+    try {
+      if (!userId) return;
+
+      const newPlaylistResult = await createPlaylist(String(userId));
+
+      if (!newPlaylistResult) return;
+
+      const newPlaylist = newPlaylistResult.result;
+
+      await upgradePlaylist({
+        op: 'insert',
+        userId: String(userId),
+        kind: newPlaylist.kind,
+        trackId: track.id,
+        albumId: String(track.albums[0].id),
+        revisionPlaylist: newPlaylist.revision,
+        trackIndexInPlaylist: 0,
+      });
+
+      // Обновляем плейлисты
+      togglePlaylistUpdate();
+    } catch (err) {
+      console.error(err);
+    }
+  }, []);
+
   return {
     playlists,
 
     downloadTrack,
     addTrackToPlaylist,
+    createPlaylistWithTrack,
   };
 };

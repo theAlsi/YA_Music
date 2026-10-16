@@ -17,7 +17,12 @@ const TrackListItemMenuComponent = ({
   track,
   onClose,
 }: TrackListItemMenuProps) => {
-  const { playlists, downloadTrack, addTrackToPlaylist } = useUpgradePlaylist();
+  const {
+    playlists,
+    downloadTrack,
+    addTrackToPlaylist,
+    createPlaylistWithTrack,
+  } = useUpgradePlaylist();
 
   const handleDownload = async () => {
     await downloadTrack(track);
@@ -31,7 +36,11 @@ const TrackListItemMenuComponent = ({
     onClose();
   };
 
-  const handleCreatePlaylist = () => {};
+  const handleCreatePlaylist = async () => {
+    await createPlaylistWithTrack(track);
+
+    onClose();
+  };
 
   return (
     <View style={styles.content}>

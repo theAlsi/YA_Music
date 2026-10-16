@@ -29,7 +29,7 @@ export const createPlaylistService = (
   title = 'Новый плейлист',
 ) =>
   apiClient
-    .post(`users/${userId}/playlists/create`, null, {
+    .post<ServiceResult<Playlist>>(`users/${userId}/playlists/create`, null, {
       params: {
         title,
         visibility: 'public',
