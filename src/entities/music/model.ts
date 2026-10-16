@@ -23,6 +23,7 @@ export const useMusicStore = create<MusicStoreState>()(
       tracks: [],
       likeTracks: [],
       volume: 0,
+      hasPlaylistsUpdate: false,
 
       setUserId: uid => set({ userId: uid }),
       setKinds: kinds => set({ kinds }),
@@ -101,6 +102,8 @@ export const useMusicStore = create<MusicStoreState>()(
         set({ likeTracks: filterLikeTracks });
       },
       setVolume: volume => set({ volume }),
+      togglePlaylistUpdate: () =>
+        set(state => ({ hasPlaylistsUpdate: !state.hasPlaylistsUpdate })),
     }),
     {
       name: 'ya-player-storage',
