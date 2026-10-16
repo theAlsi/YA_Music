@@ -7,7 +7,7 @@ export type HoverChangedEvent = {
 };
 
 export interface HoverTrackingViewProps extends ViewProps {
-  onHoverChanged?: (event: HoverChangedEvent) => void;
+  onHoverChanged: (event: HoverChangedEvent) => void;
 }
 
 export const HoverTrackingView =

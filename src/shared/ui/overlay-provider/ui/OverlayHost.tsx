@@ -128,6 +128,7 @@ export function OverlayHost({
       )}
 
       <Animated.View
+        key={item?.id ?? 'empty'}
         pointerEvents={visible ? 'auto' : 'none'}
         onLayout={e => setSize(e.nativeEvent.layout)}
         style={[

@@ -9,6 +9,7 @@ import { useSelectTrack } from '@features/select-track';
 import { TrackListItemMenu } from '@widgets/track-list-item-menu';
 
 import { formatDuration, useAnchorOverlay } from '@shared/lib';
+import { HoverTrackingView } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
 import {
   COLOR_TEXT_SECONDARY,
@@ -58,6 +59,7 @@ const TrackListItemComponent = ({
 
     open(({ close }) => <TrackListItemMenu track={track} onClose={close} />, {
       placement: 'top-end',
+      closeOnOutsidePress: true,
       onClose: () => {
         setHasMenu(false);
       },
@@ -65,47 +67,47 @@ const TrackListItemComponent = ({
   };
 
   return (
-    <Pressable onPress={handleClickTrack}>
-      <Animated.View
-        style={[
-          styles.playlistItem,
-          isHovered && { backgroundColor: TRACK_HOVER },
-          isActive && { backgroundColor: TRACK_PLAYING },
-          isActive && isHovered && { backgroundColor: TRACK_PLAYING_HOVER },
-        ]}
-        {...({
-          onMouseEnter: () => setIsHovered(true),
-          onMouseLeave: () => setIsHovered(false),
-        } as any)}
-      >
-        <TrackSmall track={track || null} />
+    <HoverTrackingView
+      onHoverChanged={event => setIsHovered(event.nativeEvent.isHovering)}
+    >
+      <Pressable onPress={handleClickTrack}>
+        <Animated.View
+          style={[
+            styles.playlistItem,
+            isHovered && { backgroundColor: TRACK_HOVER },
+            isActive && { backgroundColor: TRACK_PLAYING },
+            isActive && isHovered && { backgroundColor: TRACK_PLAYING_HOVER },
+          ]}
+        >
+          <TrackSmall track={track || null} />
 
-        <View ref={ref} style={styles.wrapperDuration}>
-          {isHovered || hasMenu ? (
-            <IconButton
-              name="ellipsis-horizontal"
-              size={30}
-              color={COLOR_TEXT_SECONDARY}
-              onPress={handleOpenMenu}
+          <View ref={ref} style={styles.wrapperDuration}>
+            {isHovered || hasMenu ? (
+              <IconButton
+                name="ellipsis-horizontal"
+                size={30}
+                color={COLOR_TEXT_SECONDARY}
+                onPress={handleOpenMenu}
+              />
+            ) : (
+              <Text style={styles.duration}>
+                {formatDuration(track?.durationMs)}
+              </Text>
+            )}
+          </View>
+
+          {isActive && (
+            <IconEqualizer
+              playing={isPlaying}
+              size={15}
+              style={styles.iconEqual}
             />
-          ) : (
-            <Text style={styles.duration}>
-              {formatDuration(track?.durationMs)}
-            </Text>
           )}
-        </View>
 
-        {isActive && (
-          <IconEqualizer
-            playing={isPlaying}
-            size={15}
-            style={styles.iconEqual}
-          />
-        )}
-
-        {!isActive && index && <Text style={styles.iconEqual}>{index}.</Text>}
-      </Animated.View>
-    </Pressable>
+          {!isActive && index && <Text style={styles.iconEqual}>{index}.</Text>}
+        </Animated.View>
+      </Pressable>
+    </HoverTrackingView>
   );
 };
 
