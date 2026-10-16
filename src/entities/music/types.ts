@@ -26,6 +26,7 @@ export interface MusicStoreState {
   sequenceStatus: SequenceStatus | null;
   tracks: Track[];
   likeTracks: string[];
+  hasPlaylistsUpdate: boolean;
 
   setSourceDefault: (source: SourceDefault) => void;
   setUserId: (uid: number) => void;
@@ -42,4 +43,5 @@ export interface MusicStoreState {
   setLikeTracks: (tracks: TrackLike[]) => void;
   removeLikeTrack: (trackId: string) => void;
   setVolume: (volume: number) => void;
+  togglePlaylistUpdate: () => void;
 }
