@@ -82,7 +82,7 @@ const EqualizerComponent = ({ layout }: EqualizerProps) => {
           onSetLevel={handleSetLevel}
         />
       ),
-      { placement: 'top-end' },
+      { placement: 'top-end', closeOnOutsidePress: true },
     );
   };
 
