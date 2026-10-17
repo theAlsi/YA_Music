@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 
 import { View } from 'react-native';
 
@@ -18,6 +18,8 @@ interface ArgsRender {
 export function useAnchorOverlay() {
   const overlay = useOverlay();
   const ref = useRef<View>(null);
+
+  const isOverlay = useMemo(() => overlay.isOverlay, [overlay]);
 
   const open = useCallback(
     (
@@ -47,5 +49,5 @@ export function useAnchorOverlay() {
 
   const hide = useCallback((id: string) => overlay.hide(id), [overlay]);
 
-  return { ref, open, hide };
+  return { ref, open, hide, isOverlay };
 }

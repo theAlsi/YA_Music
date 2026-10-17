@@ -17,6 +17,7 @@ export type OverlayItem = {
 };
 
 export type OverlayContextValue = {
+  isOverlay: boolean;
   show: (item: Omit<OverlayItem, 'id'>) => string;
   hide: (id?: string) => void;
 };

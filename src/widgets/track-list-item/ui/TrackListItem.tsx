@@ -34,10 +34,15 @@ const TrackListItemComponent = ({
 }: TrackListItemProps) => {
   const { isPlaying } = usePlayer();
 
-  const { ref, open } = useAnchorOverlay();
+  const { ref, open, isOverlay } = useAnchorOverlay();
 
   const [hasMenu, setHasMenu] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+
+  const isHoveredWithoutOverlay = useMemo(
+    () => isHovered && !isOverlay,
+    [isHovered, isOverlay],
+  );
 
   const { currentTrack, selectTrack } = useSelectTrack();
 
@@ -76,15 +81,16 @@ const TrackListItemComponent = ({
         <Animated.View
           style={[
             styles.playlistItem,
-            isHovered && { backgroundColor: TRACK_HOVER },
+            isHoveredWithoutOverlay && { backgroundColor: TRACK_HOVER },
             isActive && { backgroundColor: TRACK_PLAYING },
-            isActive && isHovered && { backgroundColor: TRACK_PLAYING_HOVER },
+            isHoveredWithoutOverlay &&
+              !isOverlay && { backgroundColor: TRACK_PLAYING_HOVER },
           ]}
         >
           <TrackSmall track={track || null} />
 
           <View ref={ref} style={styles.wrapperDuration}>
-            {isHovered || hasMenu ? (
+            {isHoveredWithoutOverlay || hasMenu ? (
               <IconButton
                 name="ellipsis-horizontal"
                 size={30}

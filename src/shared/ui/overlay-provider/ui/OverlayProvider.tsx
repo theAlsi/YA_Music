@@ -41,6 +41,7 @@ export function OverlayProvider({ children }: { children: React.ReactNode }) {
     () => ({
       show,
       hide,
+      isOverlay: Boolean(item),
     }),
     [show, hide, item],
   );
