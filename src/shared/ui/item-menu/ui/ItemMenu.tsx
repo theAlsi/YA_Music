@@ -32,7 +32,7 @@ const ItemMenuComponent = ({
   const [isHovered, setIsHovered] = useState(false);
 
   const handlePress = () => {
-    onPress(id);
+    if (!isChecked) onPress(id);
   };
 
   const handleMouseChange = (event: HoverChangedEvent) => {
