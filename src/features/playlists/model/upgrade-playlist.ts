@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 
-import { useMusicStore } from '@entities/music';
+import { SourceDefault, useMusicStore } from '@entities/music';
 
 import {
   createPlaylistService,
@@ -17,6 +17,7 @@ import { Playlist, Track } from '@shared/types';
 
 interface UseUpgradePlaylist {
   playlists: Playlist[];
+  source: SourceDefault | null;
 
   downloadTrack: (track: Track) => Promise<void>;
   upgradePlaylistByTrack: (
@@ -123,6 +124,7 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
 
   return {
     playlists,
+    source,
 
     downloadTrack,
     upgradePlaylistByTrack,

@@ -17,11 +17,18 @@ interface ItemMenuProps {
   id: string;
   iconName?: string;
   text: string;
+  isChecked?: boolean;
   style?: StyleProp<ViewStyle>;
   onPress: (id: string) => void;
 }
 
-const ItemMenuComponent = ({ id, iconName, text, onPress }: ItemMenuProps) => {
+const ItemMenuComponent = ({
+  id,
+  iconName,
+  text,
+  isChecked = false,
+  onPress,
+}: ItemMenuProps) => {
   const [isHovered, setIsHovered] = useState(false);
 
   const handlePress = () => {
@@ -43,6 +50,14 @@ const ItemMenuComponent = ({ id, iconName, text, onPress }: ItemMenuProps) => {
         )}
 
         <Text style={styles.text}>{text}</Text>
+
+        {isChecked && (
+          <Icon
+            name="checkmark-outline"
+            size={20}
+            color={COLOR_TEXT_SECONDARY}
+          />
+        )}
       </Pressable>
     </HoverTrackingView>
   );

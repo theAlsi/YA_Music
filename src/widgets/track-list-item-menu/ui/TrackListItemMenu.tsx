@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { useUpgradePlaylist } from '@features/playlists';
 
 import { COLOR_TEXT_BASE, COLOR_TEXT_SECONDARY } from '@shared/theme';
-import { Track } from '@shared/types';
+import { Playlist, Track } from '@shared/types';
 import { ItemMenu } from '@shared/ui';
 
 interface TrackListItemMenuProps {
@@ -19,10 +19,18 @@ const TrackListItemMenuComponent = ({
 }: TrackListItemMenuProps) => {
   const {
     playlists,
+    source,
     downloadTrack,
     upgradePlaylistByTrack,
     createPlaylistWithTrack,
   } = useUpgradePlaylist();
+
+  const playlistIdsByTrack = useMemo(() => {
+    const isTrack = (playlist: Playlist) =>
+      playlist.tracks.some(item => item.track?.id === track.id);
+
+    return playlists.filter(isTrack).map(playlist => playlist.playlistUuid);
+  }, [track, playlists]);
 
   const handleDownload = async () => {
     await downloadTrack(track);
@@ -73,20 +81,25 @@ const TrackListItemMenuComponent = ({
             <ItemMenu
               id={item.playlistUuid}
               text={item.title}
+              isChecked={playlistIdsByTrack.includes(item.playlistUuid)}
               onPress={handleAddToPlaylist}
             />
           )}
         />
       </View>
 
-      <View style={styles.separator} />
+      {source?.source === 'playlist' && (
+        <View>
+          <View style={styles.separator} />
 
-      <ItemMenu
-        id="delete-playlist"
-        iconName="trash-outline"
-        text="Удалить из плейлиста"
-        onPress={deleteFromPlaylist}
-      />
+          <ItemMenu
+            id="delete-playlist"
+            iconName="trash-outline"
+            text="Удалить из плейлиста"
+            onPress={deleteFromPlaylist}
+          />
+        </View>
+      )}
     </View>
   );
 };
