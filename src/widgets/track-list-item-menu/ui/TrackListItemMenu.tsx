@@ -20,7 +20,7 @@ const TrackListItemMenuComponent = ({
   const {
     playlists,
     downloadTrack,
-    addTrackToPlaylist,
+    upgradePlaylistByTrack,
     createPlaylistWithTrack,
   } = useUpgradePlaylist();
 
@@ -31,13 +31,19 @@ const TrackListItemMenuComponent = ({
   };
 
   const handleAddToPlaylist = async (playlistUuid: string) => {
-    await addTrackToPlaylist(playlistUuid, track);
+    await upgradePlaylistByTrack(track, playlistUuid);
 
     onClose();
   };
 
   const handleCreatePlaylist = async () => {
     await createPlaylistWithTrack(track);
+
+    onClose();
+  };
+
+  const deleteFromPlaylist = async () => {
+    await upgradePlaylistByTrack(track);
 
     onClose();
   };
@@ -60,7 +66,7 @@ const TrackListItemMenuComponent = ({
         onPress={handleCreatePlaylist}
       />
 
-      <View>
+      <View style={[playlists.length > 6 && styles.wrapperPlaylist]}>
         <FlatList
           data={playlists}
           renderItem={({ item }) => (
@@ -72,6 +78,15 @@ const TrackListItemMenuComponent = ({
           )}
         />
       </View>
+
+      <View style={styles.separator} />
+
+      <ItemMenu
+        id="delete-playlist"
+        iconName="trash-outline"
+        text="Удалить из плейлиста"
+        onPress={deleteFromPlaylist}
+      />
     </View>
   );
 };
@@ -91,5 +106,13 @@ const styles = StyleSheet.create({
     paddingTop: 18,
     paddingLeft: 8,
     fontSize: 14,
+  },
+  separator: {
+    borderTopWidth: 1,
+    borderTopColor: COLOR_TEXT_SECONDARY,
+    opacity: 0.3,
+  },
+  wrapperPlaylist: {
+    maxHeight: 210,
   },
 });

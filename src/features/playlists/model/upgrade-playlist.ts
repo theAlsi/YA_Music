@@ -19,7 +19,10 @@ interface UseUpgradePlaylist {
   playlists: Playlist[];
 
   downloadTrack: (track: Track) => Promise<void>;
-  addTrackToPlaylist: (playlistUuid: string, track: Track) => Promise<void>;
+  upgradePlaylistByTrack: (
+    track: Track,
+    playlistUuid?: string,
+  ) => Promise<void>;
   createPlaylistWithTrack: (track: Track) => Promise<void>;
 }
 
@@ -31,6 +34,7 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
   const playlists = useMusicStore(s => s.playlists);
   const userId = useMusicStore(s => s.userId);
   const togglePlaylistUpdate = useMusicStore(s => s.togglePlaylistUpdate);
+  const source = useMusicStore(s => s.sourceDefault);
 
   const downloadTrack = useCallback(
     async (track: Track) => {
@@ -57,23 +61,28 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
     [getFile],
   );
 
-  const addTrackToPlaylist = useCallback(
-    async (playlistUuid: string, track: Track) => {
+  // Изменение содержимого плейлиста. Если playlistUuid есть, то добавляем трек, если нет, то берем текущий и удаляем
+  const upgradePlaylistByTrack = useCallback(
+    async (track: Track, playlistUuid?: string) => {
       try {
+        if (!playlistUuid && source?.source !== 'playlist') return;
+
+        const searched = playlistUuid || source?.id;
+
         const foundPlaylist = playlists.find(
-          playlist => playlist.playlistUuid === playlistUuid,
+          playlist => playlist.playlistUuid === searched,
         );
 
         if (!foundPlaylist || !userId) return;
 
         await upgradePlaylist({
-          op: 'insert',
+          op: playlistUuid ? 'insert' : 'delete',
           userId: String(userId),
           kind: foundPlaylist.kind,
           trackId: track.id,
           albumId: String(track.albums[0].id),
           revisionPlaylist: foundPlaylist.revision,
-          trackIndexInPlaylist: foundPlaylist.tracks.length,
+          trackIndexInPlaylist: playlistUuid ? foundPlaylist.tracks.length : 0,
         });
 
         // Обновляем плейлисты
@@ -116,7 +125,7 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
     playlists,
 
     downloadTrack,
-    addTrackToPlaylist,
+    upgradePlaylistByTrack,
     createPlaylistWithTrack,
   };
 };
