@@ -37,7 +37,13 @@ export function OverlayProvider({ children }: { children: React.ReactNode }) {
     return id;
   }, []);
 
-  const value = useMemo(() => ({ show, hide }), [show, hide]);
+  const value = useMemo(
+    () => ({
+      show,
+      hide,
+    }),
+    [show, hide, item],
+  );
 
   return (
     <OverlayContext.Provider value={value}>

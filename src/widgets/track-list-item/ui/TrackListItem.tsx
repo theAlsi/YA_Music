@@ -9,7 +9,7 @@ import { useSelectTrack } from '@features/select-track';
 import { TrackListItemMenu } from '@widgets/track-list-item-menu';
 
 import { formatDuration, useAnchorOverlay } from '@shared/lib';
-import { HoverTrackingView } from '@shared/native';
+import { HoverChangedEvent, HoverTrackingView } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
 import {
   COLOR_TEXT_SECONDARY,
@@ -66,10 +66,12 @@ const TrackListItemComponent = ({
     });
   };
 
+  const handleHoverChange = (event: HoverChangedEvent) => {
+    setIsHovered(event.nativeEvent.isHovering);
+  };
+
   return (
-    <HoverTrackingView
-      onHoverChanged={event => setIsHovered(event.nativeEvent.isHovering)}
-    >
+    <HoverTrackingView onHoverChanged={handleHoverChange}>
       <Pressable onPress={handleClickTrack}>
         <Animated.View
           style={[
