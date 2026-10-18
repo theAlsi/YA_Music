@@ -1,0 +1,12 @@
+diff --git a/node_modules/react-native-macos/Libraries/Text/TextInput/Singleline/RCTUITextField.mm b/node_modules/react-native-macos/Libraries/Text/TextInput/Singleline/RCTUITextField.mm
+index 137d0ee..9523729 100644
+--- a/node_modules/react-native-macos/Libraries/Text/TextInput/Singleline/RCTUITextField.mm
++++ b/node_modules/react-native-macos/Libraries/Text/TextInput/Singleline/RCTUITextField.mm
+@@ -110,6 +110,7 @@
+     [self setBordered:NO];
+     [self setAllowsEditingTextAttributes:YES];
+     [self setBackgroundColor:[NSColor clearColor]];
++    [self setFocusRingType:NSFocusRingTypeNone];
+ #endif // macOS]
+ 
+     _textInputDelegateAdapter = [[RCTBackedTextFieldDelegateAdapter alloc] initWithTextField:self];
