@@ -238,3 +238,10 @@ export interface PendingFeedback {
     trackLengthSeconds?: number;
   };
 }
+
+export interface TrackMetadata {
+  artist?: string;
+  album?: string;
+  composer?: string;
+  year?: number;
+}

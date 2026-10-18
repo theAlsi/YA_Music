@@ -11,7 +11,7 @@ import {
 } from '@shared/api';
 import {
   getLosslessRequestParams,
-  normalizedTitleTrack,
+  normalizedTrackData,
   useApi,
 } from '@shared/lib';
 import { TrackDownload } from '@shared/native';
@@ -71,11 +71,9 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
 
         if (!streamUrl || !track?.title) return;
 
-        const title = normalizedTitleTrack(
-          `${track.title}_${track.artists[0].name}`,
-        );
+        const data = normalizedTrackData(track);
 
-        TrackDownload.downloadTrack(streamUrl, title);
+        TrackDownload.downloadTrack(streamUrl, data.title, data.meta);
       } catch (err) {
         console.error(err);
       }

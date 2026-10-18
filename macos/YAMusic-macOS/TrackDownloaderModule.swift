@@ -1,5 +1,15 @@
 import Foundation
 import AppKit
+import AudioMarker
+
+// Модель метаданных
+
+struct TrackMetadata {
+    let artist: String?
+    let album: String?
+    let composer: String?
+    let year: Int?
+}
 
 // MARK: - Чистая логика скачивания
 
@@ -18,6 +28,7 @@ class TrackDownloader: NSObject {
 
     func download(urlString: String,
                   suggestedName: String = "track.m4a",
+                  metadata: TrackMetadata? = nil,
                   completion: @escaping Completion) {
 
         guard let url = URL(string: urlString) else {
@@ -63,6 +74,18 @@ class TrackDownloader: NSObject {
                 }
                 return
             }
+          
+            // Если метаданные переданы — записываем их во временный файл
+            if let metadata = metadata {
+              do {
+                try self?.writeMetadata(to: tempURL, metadata: metadata)
+              } catch {
+                DispatchQueue.main.async { completion(nil, error) }
+                return
+              }
+            }
+          
+          print()
 
             DispatchQueue.main.async {
                 self?.presentSavePanel(tempURL: tempURL,
@@ -73,6 +96,29 @@ class TrackDownloader: NSObject {
 
         activeTasks.append(task)
         task.resume()
+    }
+  
+    // MARK: - Запись тегов через AudioMarker
+
+    private func writeMetadata(to fileURL: URL, metadata: TrackMetadata) throws {
+      let engine = AudioMarkerEngine()
+      var info = AudioFileInfo()
+
+      if let artist = metadata.artist {
+        info.metadata.artist = artist
+      }
+      if let album = metadata.album {
+        info.metadata.album = album
+      }
+      if let composer = metadata.composer {
+        info.metadata.composer = composer
+      }
+      if let year = metadata.year {
+        info.metadata.year = year
+      }
+
+      // Перезаписываем файл с новыми метаданными (аудио-поток не перекодируется)
+      try engine.write(info, to: fileURL)
     }
 
     private func presentSavePanel(tempURL: URL,
@@ -121,12 +167,24 @@ class TrackDownloaderModule: NSObject {
     @objc
     func downloadTrack(_ urlString: String,
                        suggestedName: NSString,
+                       metadata: NSDictionary?,
                        resolver resolve: @escaping RCTPromiseResolveBlock,
                        rejecter reject: @escaping RCTPromiseRejectBlock) {
       
         let name = (suggestedName.length > 0) ? (suggestedName as String) : "track.m4a"
+      
+        // Парсим метаданные из JS-объекта
+        let trackMetadata: TrackMetadata? = {
+          guard let dict = metadata as? [String: Any] else { return nil }
+          return TrackMetadata(
+              artist: dict["artist"] as? String,
+              album: dict["album"] as? String,
+              composer: dict["composer"] as? String,
+              year: dict["year"] as? Int
+          )
+        }()
 
-        downloader.download(urlString: urlString, suggestedName: name) { path, error in
+        downloader.download(urlString: urlString, suggestedName: name, metadata: trackMetadata) { path, error in
             if let path = path {
                 resolve(path)
             } else {

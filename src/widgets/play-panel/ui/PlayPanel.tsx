@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
-import { normalizedTitleTrack } from '@shared/lib';
+import { normalizedTrackData } from '@shared/lib';
 import { VLCPlayer, TrackDownload, VLCPlayerEmitter } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
 import { BACKGROUND_SURFACE, COLOR_ACTIVE } from '@shared/theme';
@@ -60,9 +60,9 @@ export function PlayPanel({
   const handleDownLoadFile = async () => {
     if (!urlTrack || !track?.title) return;
 
-    const title = normalizedTitleTrack(track.title);
+    const data = normalizedTrackData(track);
 
-    TrackDownload.downloadTrack(urlTrack, title);
+    TrackDownload.downloadTrack(urlTrack, data.title, data.meta);
   };
 
   return (

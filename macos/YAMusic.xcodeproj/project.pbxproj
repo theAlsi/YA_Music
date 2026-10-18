@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -14,6 +14,7 @@
 		8345B0E94D29CD51B6173B4E /* libPods-YAMusic-macOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6AC013B4580C45CBCC72150A /* libPods-YAMusic-macOS.a */; };
 		B41A1BEAB95F713C0152F2E6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EC2C44B83F0AC16AA8090C9F /* PrivacyInfo.xcprivacy */; };
 		CBA38EE2D15CA9C6A4A3AC06 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EC2C44B83F0AC16AA8090C9F /* PrivacyInfo.xcprivacy */; };
+		FA458C303084FDEE00B0A31B /* AudioMarker in Frameworks */ = {isa = PBXBuildFile; productRef = FA458C2F3084FDEE00B0A31B /* AudioMarker */; };
 		FA5C6B1A3065ACE9007B7126 /* VLCPlayerModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5C6B193065ACE9007B7126 /* VLCPlayerModule.swift */; };
 		FA5C6B1C3065AD17007B7126 /* VLCPlayerModule.m in Sources */ = {isa = PBXBuildFile; fileRef = FA5C6B1B3065AD17007B7126 /* VLCPlayerModule.m */; };
 		FA5C6CDF30682269007B7126 /* AntDesign.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FA5C6CCB30682269007B7126 /* AntDesign.ttf */; };
@@ -105,6 +106,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8345B0E94D29CD51B6173B4E /* libPods-YAMusic-macOS.a in Frameworks */,
+				FA458C303084FDEE00B0A31B /* AudioMarker in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -250,6 +252,9 @@
 			dependencies = (
 			);
 			name = "YAMusic-macOS";
+			packageProductDependencies = (
+				FA458C2F3084FDEE00B0A31B /* AudioMarker */,
+			);
 			productName = YAMusic;
 			productReference = 514201492437B4B30078DB4F /* YAMusic.app */;
 			productType = "com.apple.product-type.application";
@@ -282,6 +287,9 @@
 				Base,
 			);
 			mainGroup = 83CBB9F61A601CBA00E9B192;
+			packageReferences = (
+				FA458C2E3084FDEE00B0A31B /* XCRemoteSwiftPackageReference "swift-audio-marker" */,
+			);
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -484,7 +492,10 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "YAMusic-iOS/Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -505,7 +516,10 @@
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = "YAMusic-iOS/Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -544,8 +558,12 @@
 				INFOPLIST_FILE = "YAMusic-macos/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "YA Music";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -585,8 +603,12 @@
 				INFOPLIST_FILE = "YAMusic-macos/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "YA Music";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -648,7 +670,10 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
-				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					/usr/lib/swift,
+					"$(inherited)",
+				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
 					"\"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)\"",
@@ -704,7 +729,10 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
-				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					/usr/lib/swift,
+					"$(inherited)",
+				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
 					"\"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)\"",
@@ -749,6 +777,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FA458C2E3084FDEE00B0A31B /* XCRemoteSwiftPackageReference "swift-audio-marker" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/atelier-socle/swift-audio-marker";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.1.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FA458C2F3084FDEE00B0A31B /* AudioMarker */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FA458C2E3084FDEE00B0A31B /* XCRemoteSwiftPackageReference "swift-audio-marker" */;
+			productName = AudioMarker;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
 }
