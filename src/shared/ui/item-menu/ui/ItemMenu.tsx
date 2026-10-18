@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
 
-import {
-  Pressable,
-  StyleProp,
-  StyleSheet,
-  Text,
-  ViewStyle,
-} from 'react-native';
+import { Pressable, StyleSheet, Text, TextStyle } from 'react-native';
 
 import Icon from 'react-native-vector-icons/Ionicons';
 
@@ -18,7 +12,7 @@ interface ItemMenuProps {
   iconName?: string;
   text: string;
   isChecked?: boolean;
-  style?: StyleProp<ViewStyle>;
+  style?: TextStyle;
   onPress: (id: string) => void;
 }
 
@@ -27,6 +21,7 @@ const ItemMenuComponent = ({
   iconName,
   text,
   isChecked = false,
+  style: styleProp,
   onPress,
 }: ItemMenuProps) => {
   const [isHovered, setIsHovered] = useState(false);
@@ -43,19 +38,23 @@ const ItemMenuComponent = ({
     <HoverTrackingView onHoverChanged={handleMouseChange}>
       <Pressable
         onPress={handlePress}
-        style={[styles.item, isHovered && styles.hovered]}
+        style={[styles.item, styleProp, isHovered && styles.hovered]}
       >
         {iconName && (
-          <Icon name={iconName} size={20} color={COLOR_TEXT_SECONDARY} />
+          <Icon
+            name={iconName}
+            size={20}
+            color={styleProp?.color || COLOR_TEXT_SECONDARY}
+          />
         )}
 
-        <Text style={styles.text}>{text}</Text>
+        <Text style={[styles.text, styleProp]}>{text}</Text>
 
         {isChecked && (
           <Icon
             name="checkmark-outline"
             size={20}
-            color={COLOR_TEXT_SECONDARY}
+            color={styleProp?.color || COLOR_TEXT_SECONDARY}
           />
         )}
       </Pressable>
