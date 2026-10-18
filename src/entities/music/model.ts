@@ -44,13 +44,7 @@ export const useMusicStore = create<MusicStoreState>()(
         })),
       setUrlTrack: urlTrack => set({ urlTrack }),
       changeTrack: (next = true) => {
-        const {
-          tracks,
-          // currentTrack,
-          sequenceStatus,
-          sourceDefault,
-          currentTrackId,
-        } = get();
+        const { tracks, sequenceStatus, sourceDefault, currentTrackId } = get();
 
         const foundTrackIndex = tracks.findIndex(
           track => String(track.id) === currentTrackId,
@@ -104,6 +98,27 @@ export const useMusicStore = create<MusicStoreState>()(
       setVolume: volume => set({ volume }),
       togglePlaylistUpdate: () =>
         set(state => ({ hasPlaylistsUpdate: !state.hasPlaylistsUpdate })),
+      addTrackInQueue: track => {
+        const { tracks, currentTrackId } = get();
+
+        const foundTrackIndex = tracks.findIndex(
+          item => String(item.id) === currentTrackId,
+        );
+
+        const position =
+          foundTrackIndex === -1 ? tracks.length : foundTrackIndex + 1;
+
+        const newTracks = [
+          ...tracks.slice(0, position),
+          track,
+          ...tracks.slice(position),
+        ];
+
+        set({
+          tracks: newTracks,
+          currentTrackId: track.id,
+        });
+      },
     }),
     {
       name: 'ya-player-storage',

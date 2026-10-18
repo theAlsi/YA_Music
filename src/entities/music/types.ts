@@ -44,4 +44,5 @@ export interface MusicStoreState {
   removeLikeTrack: (trackId: string) => void;
   setVolume: (volume: number) => void;
   togglePlaylistUpdate: () => void;
+  addTrackInQueue: (track: Track) => void;
 }

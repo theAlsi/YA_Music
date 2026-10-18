@@ -4,7 +4,11 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { useUpgradePlaylist } from '@features/playlists';
 
-import { COLOR_TEXT_BASE, COLOR_TEXT_SECONDARY } from '@shared/theme';
+import {
+  COLOR_DANGER,
+  COLOR_TEXT_BASE,
+  COLOR_TEXT_SECONDARY,
+} from '@shared/theme';
 import { Playlist, Track } from '@shared/types';
 import { ItemMenu } from '@shared/ui';
 
@@ -23,6 +27,8 @@ const TrackListItemMenuComponent = ({
     downloadTrack,
     upgradePlaylistByTrack,
     createPlaylistWithTrack,
+    hasCurrentTrackInTrackQueue,
+    addQueueTrack,
   } = useUpgradePlaylist();
 
   const playlistIdsByTrack = useMemo(() => {
@@ -31,6 +37,8 @@ const TrackListItemMenuComponent = ({
 
     return playlists.filter(isTrack).map(playlist => playlist.playlistUuid);
   }, [track, playlists]);
+
+  const isAddQueue = useMemo(() => hasCurrentTrackInTrackQueue(track), [track]);
 
   const handleDownload = async () => {
     await downloadTrack(track);
@@ -56,8 +64,23 @@ const TrackListItemMenuComponent = ({
     onClose();
   };
 
+  const handleAddQueue = () => {
+    addQueueTrack(track);
+
+    onClose();
+  };
+
   return (
     <View style={styles.content}>
+      {!isAddQueue && (
+        <ItemMenu
+          id="add-queue"
+          iconName="list-outline"
+          text="Добавить в очередь"
+          onPress={handleAddQueue}
+        />
+      )}
+
       <ItemMenu
         id="download"
         iconName="download-outline"
@@ -96,6 +119,7 @@ const TrackListItemMenuComponent = ({
             id="delete-playlist"
             iconName="trash-outline"
             text="Удалить из плейлиста"
+            style={styles.danger}
             onPress={deleteFromPlaylist}
           />
         </View>
@@ -124,8 +148,12 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: COLOR_TEXT_SECONDARY,
     opacity: 0.3,
+    marginBottom: 8,
   },
   wrapperPlaylist: {
     maxHeight: 210,
+  },
+  danger: {
+    color: COLOR_DANGER,
   },
 });

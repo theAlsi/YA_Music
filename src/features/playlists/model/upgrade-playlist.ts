@@ -1,5 +1,7 @@
 import { useCallback } from 'react';
 
+import { useShallow } from 'zustand/shallow';
+
 import { SourceDefault, useMusicStore } from '@entities/music';
 
 import {
@@ -19,12 +21,14 @@ interface UseUpgradePlaylist {
   playlists: Playlist[];
   source: SourceDefault | null;
 
+  hasCurrentTrackInTrackQueue: (track: Track) => boolean;
   downloadTrack: (track: Track) => Promise<void>;
   upgradePlaylistByTrack: (
     track: Track,
     playlistUuid?: string,
   ) => Promise<void>;
   createPlaylistWithTrack: (track: Track) => Promise<void>;
+  addQueueTrack: (track: Track) => void;
 }
 
 export const useUpgradePlaylist = (): UseUpgradePlaylist => {
@@ -32,10 +36,27 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
   const { run: upgradePlaylist } = useApi(upgradePlaylistService);
   const { run: createPlaylist } = useApi(createPlaylistService);
 
-  const playlists = useMusicStore(s => s.playlists);
-  const userId = useMusicStore(s => s.userId);
-  const togglePlaylistUpdate = useMusicStore(s => s.togglePlaylistUpdate);
-  const source = useMusicStore(s => s.sourceDefault);
+  const { playlists, userId, togglePlaylistUpdate, source, tracks, addQueue } =
+    useMusicStore(
+      useShallow(s => ({
+        playlists: s.playlists,
+        userId: s.userId,
+        togglePlaylistUpdate: s.togglePlaylistUpdate,
+        source: s.sourceDefault,
+        tracks: s.tracks,
+        addQueue: s.addTrackInQueue,
+      })),
+    );
+
+  const hasCurrentTrackInTrackQueue = useCallback(
+    (track: Track) => tracks.some(item => item.id === track.id),
+    [tracks],
+  );
+
+  const addQueueTrack = useCallback(
+    (track: Track) => addQueue(track),
+    [addQueue],
+  );
 
   const downloadTrack = useCallback(
     async (track: Track) => {
@@ -125,9 +146,11 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
   return {
     playlists,
     source,
+    hasCurrentTrackInTrackQueue,
 
     downloadTrack,
     upgradePlaylistByTrack,
     createPlaylistWithTrack,
+    addQueueTrack,
   };
 };
