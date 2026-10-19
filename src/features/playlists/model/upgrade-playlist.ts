@@ -29,6 +29,7 @@ interface UseUpgradePlaylist {
   ) => Promise<void>;
   createPlaylistWithTrack: (track: Track) => Promise<void>;
   addQueueTrack: (track: Track) => void;
+  onMyWave: (stationId: string) => void;
 }
 
 export const useUpgradePlaylist = (): UseUpgradePlaylist => {
@@ -36,17 +37,25 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
   const { run: upgradePlaylist } = useApi(upgradePlaylistService);
   const { run: createPlaylist } = useApi(createPlaylistService);
 
-  const { playlists, userId, togglePlaylistUpdate, source, tracks, addQueue } =
-    useMusicStore(
-      useShallow(s => ({
-        playlists: s.playlists,
-        userId: s.userId,
-        togglePlaylistUpdate: s.togglePlaylistUpdate,
-        source: s.sourceDefault,
-        tracks: s.tracks,
-        addQueue: s.addTrackInQueue,
-      })),
-    );
+  const {
+    playlists,
+    userId,
+    togglePlaylistUpdate,
+    source,
+    tracks,
+    addQueue,
+    setSource,
+  } = useMusicStore(
+    useShallow(s => ({
+      playlists: s.playlists,
+      userId: s.userId,
+      togglePlaylistUpdate: s.togglePlaylistUpdate,
+      source: s.sourceDefault,
+      tracks: s.tracks,
+      addQueue: s.addTrackInQueue,
+      setSource: s.setSourceDefault,
+    })),
+  );
 
   const hasCurrentTrackInTrackQueue = useCallback(
     (track: Track) => tracks.some(item => item.id === track.id),
@@ -141,6 +150,13 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
     }
   }, []);
 
+  const onMyWave = useCallback((stationId: string) => {
+    setSource({
+      source: 'station',
+      id: stationId,
+    });
+  }, []);
+
   return {
     playlists,
     source,
@@ -150,5 +166,6 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
     upgradePlaylistByTrack,
     createPlaylistWithTrack,
     addQueueTrack,
+    onMyWave,
   };
 };

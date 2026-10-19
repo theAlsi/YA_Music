@@ -29,6 +29,7 @@ const TrackListItemMenuComponent = ({
     createPlaylistWithTrack,
     hasCurrentTrackInTrackQueue,
     addQueueTrack,
+    onMyWave,
   } = useUpgradePlaylist();
 
   const playlistIdsByTrack = useMemo(() => {
@@ -70,6 +71,17 @@ const TrackListItemMenuComponent = ({
     onClose();
   };
 
+  const handleMyWave = (idMenu: string) => {
+    const stationId =
+      idMenu === 'my-wave-track'
+        ? `track:${track.id}`
+        : `artist:${track.artists[0].id}`;
+
+    onMyWave(stationId);
+
+    onClose();
+  };
+
   return (
     <View style={styles.content}>
       {!isAddQueue && (
@@ -80,6 +92,20 @@ const TrackListItemMenuComponent = ({
           onPress={handleAddQueue}
         />
       )}
+
+      <ItemMenu
+        id="my-wave-track"
+        iconName="musical-note-outline"
+        text="Моя волна по треку"
+        onPress={handleMyWave}
+      />
+
+      <ItemMenu
+        id="my-wave-artist"
+        iconName="musical-note-outline"
+        text="Моя волна по исполнителю"
+        onPress={handleMyWave}
+      />
 
       <ItemMenu
         id="download"
