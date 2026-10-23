@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 
 import { Pressable, StyleSheet, Text, TextStyle } from 'react-native';
 
-import Icon from 'react-native-vector-icons/Ionicons';
+import IonIcon from 'react-native-vector-icons/Ionicons';
+import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 
 import { HoverChangedEvent, HoverTrackingView } from '@shared/native';
 import { COLOR_ACCENT, COLOR_TEXT_SECONDARY } from '@shared/theme';
@@ -13,8 +14,14 @@ interface ItemMenuProps {
   text: string;
   isChecked?: boolean;
   style?: TextStyle;
+  collection?: 'ion' | 'material';
   onPress: (id: string) => void;
 }
+
+const IconCollection = {
+  ion: IonIcon,
+  material: MaterialIcon,
+};
 
 const ItemMenuComponent = ({
   id,
@@ -22,9 +29,12 @@ const ItemMenuComponent = ({
   text,
   isChecked = false,
   style: styleProp,
+  collection = 'ion',
   onPress,
 }: ItemMenuProps) => {
   const [isHovered, setIsHovered] = useState(false);
+
+  const Icon = IconCollection[collection];
 
   const handlePress = () => {
     if (!isChecked) onPress(id);
@@ -51,7 +61,7 @@ const ItemMenuComponent = ({
         <Text style={[styles.text, styleProp]}>{text}</Text>
 
         {isChecked && (
-          <Icon
+          <IonIcon
             name="checkmark-outline"
             size={20}
             color={styleProp?.color || COLOR_TEXT_SECONDARY}
