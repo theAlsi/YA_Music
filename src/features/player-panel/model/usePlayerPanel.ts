@@ -38,7 +38,7 @@ export const usePlayerPanel = (): UsePlayerPanel => {
     sourceDefault,
   } = useMusicStore(
     useShallow(s => ({
-      track: s.currentTrack,
+      track: s.playingTrack,
       urlTrack: s.urlTrack,
       changeTrack: s.changeTrack,
       sequenceStatus: s.sequenceStatus,

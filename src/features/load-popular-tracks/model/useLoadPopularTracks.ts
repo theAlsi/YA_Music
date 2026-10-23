@@ -16,7 +16,7 @@ export const useLoadPopularTracks = (): UseLoadPopularTracks => {
 
   const { run: getPopularTracks } = useApi(getPopularTracksService);
 
-  const track = useMusicStore(s => s.currentTrack);
+  const track = useMusicStore(s => s.playingTrack);
 
   const [popularTracks, setPopularTracks] = useState<Track[]>([]);
 

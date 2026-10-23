@@ -29,7 +29,7 @@ export const useLoadTracks = (): UseLoadTracks => {
     userId,
     setLikeTracks,
     changeTrack,
-    currentTrack,
+    playingTrack,
   } = useMusicStore(
     useShallow(s => ({
       sourceDefault: s.sourceDefault,
@@ -39,7 +39,7 @@ export const useLoadTracks = (): UseLoadTracks => {
       userId: s.userId,
       setLikeTracks: s.setLikeTracks,
       changeTrack: s.changeTrack,
-      currentTrack: s.currentTrack,
+      playingTrack: s.playingTrack,
     })),
   );
 
@@ -143,7 +143,7 @@ export const useLoadTracks = (): UseLoadTracks => {
 
       // Находим индекс текущего трека
       const foundIndex = tracks.findIndex(
-        track => track.id === currentTrack?.id,
+        track => track.id === playingTrack?.id,
       );
 
       const oldTrackIds = tracks.slice(0, foundIndex + 1).map(tr => tr.id);
@@ -170,7 +170,7 @@ export const useLoadTracks = (): UseLoadTracks => {
     pendingTracks,
     pendingFeedbacks,
     tracks,
-    currentTrack,
+    playingTrack,
   ]);
 
   useEffect(() => {
@@ -220,7 +220,7 @@ export const useLoadTracks = (): UseLoadTracks => {
     const lastType = lastPending.event.type;
 
     if (lastType === 'trackFinished') {
-      const isLastTrack = currentTrack?.id === tracks.at(-1)?.id;
+      const isLastTrack = playingTrack?.id === tracks.at(-1)?.id;
 
       isLastTrack ? loadNextTracks() : changeTrack(true);
 
@@ -233,7 +233,7 @@ export const useLoadTracks = (): UseLoadTracks => {
   }, [pendingFeedbacks]);
 
   return {
-    track: currentTrack,
+    track: playingTrack,
     tracks,
     isLoading,
     error,

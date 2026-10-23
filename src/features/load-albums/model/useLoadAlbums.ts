@@ -15,7 +15,7 @@ export const useLoadAlbums = (): UseLoadAlbums => {
 
   const { run: getAlbums } = useApi(getAlbumByArtistIdService);
 
-  const track = useMusicStore(s => s.currentTrack);
+  const track = useMusicStore(s => s.playingTrack);
 
   const [albums, setAlbums] = useState<AlbumArtist[]>([]);
 

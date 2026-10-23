@@ -21,7 +21,7 @@ const AlbumComponent = () => {
 
   const albumListRef = useRef<FlatList<AlbumArtist>>(null);
 
-  const track = useMusicStore(s => s.currentTrack);
+  const track = useMusicStore(s => s.playingTrack);
 
   useEffect(() => {
     if (track) {

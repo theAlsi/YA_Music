@@ -14,9 +14,9 @@ import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
 
 export const usePlay = () => {
-  const { currentTrack, setPresets, setUrlTrack } = useMusicStore(
+  const { playingTrack, setPresets, setUrlTrack } = useMusicStore(
     useShallow(s => ({
-      currentTrack: s.currentTrack,
+      playingTrack: s.playingTrack,
       setPresets: s.setPresets,
       setUrlTrack: s.setUrlTrack,
     })),
@@ -52,9 +52,9 @@ export const usePlay = () => {
   // 2. Воспроизведение / пауза при смене трека
   useEffect(() => {
     const playTrack = async () => {
-      if (!currentTrack?.id) return;
+      if (!playingTrack?.id) return;
 
-      const params = getLosslessRequestParams(Number(currentTrack.id));
+      const params = getLosslessRequestParams(Number(playingTrack.id));
 
       const fileInform = await getFile(params);
 
@@ -66,12 +66,12 @@ export const usePlay = () => {
       setUrlTrack(streamUrl);
     };
 
-    if (!currentTrack?.id) {
+    if (!playingTrack?.id) {
       VLCPlayer.pause();
 
       return;
     }
 
     playTrack();
-  }, [currentTrack?.id]);
+  }, [playingTrack?.id]);
 };

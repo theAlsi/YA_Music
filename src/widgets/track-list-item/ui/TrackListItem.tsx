@@ -44,11 +44,11 @@ const TrackListItemComponent = ({
     [isHovered, isOverlay],
   );
 
-  const { currentTrack, selectTrack } = useSelectTrack();
+  const { playingTrack, selectTrack } = useSelectTrack();
 
   const isActive = useMemo(
-    () => track?.id === String(currentTrack?.id),
-    [track?.id, currentTrack?.id],
+    () => track?.id === String(playingTrack?.id),
+    [track?.id, playingTrack?.id],
   );
 
   const handleClickTrack = () => {

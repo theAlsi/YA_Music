@@ -14,7 +14,7 @@ import {
 import { ArtistItem } from './ArtistItem';
 
 const ArtistsComponent = () => {
-  const track = useMusicStore(s => s.currentTrack);
+  const track = useMusicStore(s => s.playingTrack);
 
   const urlVideo = track?.backgroundVideoUri || null;
 

@@ -16,7 +16,7 @@ export interface MusicStoreState {
   userId: number | null;
   kinds: number[];
   playlists: Playlist[];
-  currentTrack: Track | null;
+  playingTrack: Track | null;
   currentTrackId: string | null;
   presets: string[];
   currentPreset: string | null;
@@ -44,5 +44,5 @@ export interface MusicStoreState {
   removeLikeTrack: (trackId: string) => void;
   setVolume: (volume: number) => void;
   togglePlaylistUpdate: () => void;
-  addTrackInQueue: (track: Track) => void;
+  updateTrackInQueue: (track: Track, isRemove?: boolean) => void;
 }

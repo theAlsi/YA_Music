@@ -5,13 +5,13 @@ import { useMusicStore } from '@entities/music';
 import { Track } from '@shared/types';
 
 interface UseSelectTrack {
-  currentTrack: Track | null;
+  playingTrack: Track | null;
   selectTrack: (track: Track | null, isSaveCurrentTrack?: boolean) => void;
 }
 
 export const useSelectTrack = (): UseSelectTrack => {
   const setCurrentTrack = useMusicStore(s => s.setCurrentTrack);
-  const currentTrack = useMusicStore(s => s.currentTrack);
+  const playingTrack = useMusicStore(s => s.playingTrack);
 
   const selectTrack = useCallback(
     (track: Track | null, isSaveCurrentTrack?: boolean) => {
@@ -21,7 +21,7 @@ export const useSelectTrack = (): UseSelectTrack => {
   );
 
   return {
-    currentTrack,
+    playingTrack,
     selectTrack,
   };
 };
