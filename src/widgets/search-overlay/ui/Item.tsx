@@ -36,7 +36,7 @@ const ItemComponent = ({
   const [isHovered, setIsHovered] = useState(false);
 
   const image = useMemo(
-    () => `https://${cover.replace('%%', ALBUM_SIZE)}`,
+    () => (cover ? `https://${cover?.replace('%%', ALBUM_SIZE)}` : null),
     [cover],
   );
 
@@ -55,7 +55,7 @@ const ItemComponent = ({
         } as any)}
       >
         <View style={styles.wrapperImage}>
-          <Image style={styles.image} source={{ uri: image }} />
+          {image && <Image style={styles.image} source={{ uri: image }} />}
         </View>
 
         <View>

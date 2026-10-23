@@ -62,7 +62,7 @@ const AlbumsComponent = ({
         renderItem={({ item }) => (
           <Item
             isActive={String(item.id) === activeIndex}
-            cover={item.coverUri}
+            cover={item?.coverUri}
             title={item.title}
             text={String(item.year)}
             onClick={() => getLoadTracksByAlbumId(item.id)}

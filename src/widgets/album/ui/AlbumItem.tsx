@@ -22,8 +22,11 @@ interface AlbumItemProps {
 
 const AlbumItemComponent = ({ album, track }: AlbumItemProps) => {
   const imageUrl = useMemo(
-    () => `https://${album.cover.uri.replace('%%', ALBUM_SIZE)}`,
-    [album.cover.uri],
+    () =>
+      album.cover?.uri
+        ? `https://${album.cover?.uri?.replace('%%', ALBUM_SIZE)}`
+        : null,
+    [album.cover?.uri],
   );
 
   const singleText = useMemo(
@@ -49,7 +52,7 @@ const AlbumItemComponent = ({ album, track }: AlbumItemProps) => {
       {isPlaying && <View pointerEvents="none" style={styles.glow} />}
 
       <View style={styles.wrapperAvatar}>
-        <Image source={{ uri: imageUrl }} style={styles.avatar} />
+        {imageUrl && <Image source={{ uri: imageUrl }} style={styles.avatar} />}
       </View>
 
       <View style={styles.wrapperTitle}>
