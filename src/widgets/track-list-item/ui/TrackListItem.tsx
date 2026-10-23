@@ -19,7 +19,7 @@ import {
   TRACK_PLAYING_HOVER,
 } from '@shared/theme';
 import { Track } from '@shared/types';
-import { IconButton, IconEqualizer, TrackSmall } from '@shared/ui';
+import { IconButton, IconEqual, TrackSmall } from '@shared/ui';
 
 interface TrackListItemProps {
   track?: Track;
@@ -105,11 +105,7 @@ const TrackListItemComponent = ({
           </View>
 
           {isActive && (
-            <IconEqualizer
-              playing={isPlaying}
-              size={15}
-              style={styles.iconEqual}
-            />
+            <IconEqual playing={isPlaying} size={15} style={styles.iconEqual} />
           )}
 
           {!isActive && index && <Text style={styles.iconEqual}>{index}.</Text>}
