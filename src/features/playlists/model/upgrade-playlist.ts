@@ -28,7 +28,7 @@ interface UseUpgradePlaylist {
     playlistUuid?: string,
   ) => Promise<void>;
   createPlaylistWithTrack: (track: Track) => Promise<void>;
-  addQueueTrack: (track: Track) => void;
+  updateQueueTrack: (track: Track, isRemove?: boolean) => void;
   onMyWave: (stationId: string) => void;
 }
 
@@ -43,7 +43,7 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
     togglePlaylistUpdate,
     source,
     tracks,
-    addQueue,
+    updateQueue,
     setSource,
   } = useMusicStore(
     useShallow(s => ({
@@ -52,7 +52,7 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
       togglePlaylistUpdate: s.togglePlaylistUpdate,
       source: s.sourceDefault,
       tracks: s.tracks,
-      addQueue: s.addTrackInQueue,
+      updateQueue: s.updateTrackInQueue,
       setSource: s.setSourceDefault,
     })),
   );
@@ -62,9 +62,9 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
     [tracks],
   );
 
-  const addQueueTrack = useCallback(
-    (track: Track) => addQueue(track),
-    [addQueue],
+  const updateQueueTrack = useCallback(
+    (track: Track, isRemove = false) => updateQueue(track, isRemove),
+    [updateQueue],
   );
 
   const downloadTrack = useCallback(
@@ -165,7 +165,7 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
     downloadTrack,
     upgradePlaylistByTrack,
     createPlaylistWithTrack,
-    addQueueTrack,
+    updateQueueTrack,
     onMyWave,
   };
 };

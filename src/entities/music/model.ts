@@ -12,7 +12,7 @@ export const useMusicStore = create<MusicStoreState>()(
       userId: null,
       kinds: [],
       playlists: [],
-      currentTrack: null,
+      playingTrack: null,
       currentTrackId: null,
       presets: [],
       currentPreset: null,
@@ -30,7 +30,7 @@ export const useMusicStore = create<MusicStoreState>()(
       setPlaylist: playlists => set({ playlists }),
       setCurrentTrack: (track, isSave = true) =>
         set({
-          currentTrack: track,
+          playingTrack: track,
           ...(isSave && { currentTrackId: track?.id || null }),
         }),
       setPresets: presets => set({ presets }),
@@ -69,7 +69,7 @@ export const useMusicStore = create<MusicStoreState>()(
         }
 
         set({
-          currentTrack: tracks[newIndex],
+          playingTrack: tracks[newIndex],
           currentTrackId: tracks[newIndex].id,
         });
       },
@@ -98,8 +98,26 @@ export const useMusicStore = create<MusicStoreState>()(
       setVolume: volume => set({ volume }),
       togglePlaylistUpdate: () =>
         set(state => ({ hasPlaylistsUpdate: !state.hasPlaylistsUpdate })),
-      addTrackInQueue: track => {
-        const { tracks, currentTrackId } = get();
+      updateTrackInQueue: (track, isRemove = false) => {
+        const { tracks, playingTrack, currentTrackId, changeTrack } = get();
+
+        if (isRemove) {
+          const foundRemovedIndex = tracks.findIndex(
+            item => item.id === track.id,
+          );
+
+          if (foundRemovedIndex === -1) return;
+
+          if (track.id === playingTrack?.id) changeTrack(true);
+
+          const newTracks = [
+            ...tracks.slice(0, foundRemovedIndex),
+            ...tracks.slice(foundRemovedIndex + 1),
+          ];
+
+          set({ tracks: newTracks });
+          return;
+        }
 
         const foundTrackIndex = tracks.findIndex(
           item => String(item.id) === currentTrackId,
@@ -116,7 +134,8 @@ export const useMusicStore = create<MusicStoreState>()(
 
         set({
           tracks: newTracks,
-          currentTrackId: track.id,
+          // Если добавляем в очередь проигрываемый трек
+          ...(track.id === playingTrack?.id && { currentTrackId: track.id }),
         });
       },
     }),

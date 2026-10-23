@@ -28,7 +28,7 @@ const TrackListItemMenuComponent = ({
     upgradePlaylistByTrack,
     createPlaylistWithTrack,
     hasCurrentTrackInTrackQueue,
-    addQueueTrack,
+    updateQueueTrack,
     onMyWave,
   } = useUpgradePlaylist();
 
@@ -65,8 +65,8 @@ const TrackListItemMenuComponent = ({
     onClose();
   };
 
-  const handleAddQueue = () => {
-    addQueueTrack(track);
+  const handleAddQueue = (menuId: string) => {
+    updateQueueTrack(track, menuId === 'remove-queue');
 
     onClose();
   };
@@ -86,9 +86,20 @@ const TrackListItemMenuComponent = ({
     <View style={styles.content}>
       {!isAddQueue && (
         <ItemMenu
+          collection="material"
           id="add-queue"
-          iconName="list-outline"
+          iconName="playlist-add"
           text="Добавить в очередь"
+          onPress={handleAddQueue}
+        />
+      )}
+
+      {isAddQueue && (
+        <ItemMenu
+          collection="material"
+          id="remove-queue"
+          iconName="playlist-remove"
+          text="Удалить из очереди"
           onPress={handleAddQueue}
         />
       )}
