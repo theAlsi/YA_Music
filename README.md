@@ -1,97 +1,351 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🎵 YAMusic
 
-# Getting Started
+**YAMusic** — это кроссплатформенный клиент для [Яндекс.Музыки](https://music.yandex.ru), написанный на **React Native**. Проект поддерживает нативное десктопное приложение для **macOS** (через Xcode) и мобильные сборки для **iOS** и **Android**.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+> **Внимание:** Данный проект неофициальный и не связан с Яндексом. Используется публичное API Яндекс.Музыки.
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 📋 Содержание
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- [Возможности](#возможности)
+- [Технологический стек](#технологический-стек)
+- [Архитектура](#архитектура)
+- [Требования к окружению](#требования-к-окружению)
+- [Быстрый старт](#быстрый-старт)
+- [Сборка macOS](#сборка-macos)
+- [Структура проекта](#структура-проекта)
+- [Конфигурация](#конфигурация)
+- [Авторизация](#авторизация)
+- [Скрипты](#скрипты)
+- [Тестирование](#тестирование)
+- [Вклад в проект](#вклад-в-проект)
+- [Лицензия](#лицензия)
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
+## ✨ Возможности
+
+- **🎶 Воспроизведение музыки** — потоковое проигрывание треков через нативный VLC-плеер с поддержкой Lossless-форматов
+- **📻 Радио (Rotor)** — умные станции на основе выбранного трека, обратная связь (нравится/не нравится/пропуск)
+- **📋 Плейлисты** — просмотр, загрузка, создание и редактирование плейлистов, управление лайками
+- **🔍 Поиск** — мгновенный поиск по трекам, альбомам, артистам и плейлистам
+- **🎚 Эквалайзер** — 10-полосный графический эквалайзер с пресетами (рок, поп, джаз, классика и др.)
+- **💜 Лайки/дизлайки** — отметка «нравится» для треков
+- **🔁 Режимы воспроизведения** — повтор, шаффл
+- **🎨 Тёмная тема** — стильный тёмный интерфейс с фирменной цветовой палитрой
+- **🔐 Авторизация** — через Яндекс OAuth (device flow) с сохранением токена в защищённом хранилище (Keychain / MMKV)
+- **💻 Нативное macOS-приложение** — полноценная десктоп-версия, собираемая через Xcode
+- **📱 Мобильные платформы** — iOS и Android
+
+---
+
+## 🛠 Технологический стек
+
+| Технология                         | Назначение                             |     Версия      |
+| :--------------------------------- | -------------------------------------- | :-------------: |
+| **React Native**                   | Фреймворк                              |     0.81.2      |
+| **TypeScript**                     | Язык программирования                  |      ~5.8       |
+| **React**                          | UI-библиотека                          |     19.1.4      |
+| **Zustand**                        | Управление состоянием                  |      ~5.0       |
+| **Axios**                          | HTTP-клиент                            |      ~1.20      |
+| **VLC Player**                     | Нативное воспроизведение аудио (macOS) | нативный модуль |
+| **react-native-macos**             | Платформа macOS-приложений             |     ~0.81.0     |
+| **react-native-vector-icons**      | Иконочный шрифт (Ionicons)             |      ~10.3      |
+| **react-native-keychain**          | Безопасное хранение токенов            |      ~10.0      |
+| **react-native-mmkv**              | Key-value хранилище                    |      ~4.3       |
+| **react-native-reanimated**        | Производительные анимации              |     3.19.0      |
+| **react-native-safe-area-context** | Safe Area для разных платформ          |      ~5.5       |
+| **Jest**                           | Тестирование                           |      ~29.6      |
+| **ESLint**                         | Линтинг (сортировка импортов по FSD)   |      ~8.19      |
+| **Prettier**                       | Форматирование кода                    |      2.8.8      |
+
+---
+
+## 🏗 Архитектура
+
+Проект построен по методологии **[Feature-Sliced Design (FSD)](https://feature-sliced.design/)**, что обеспечивает строгую иерархию слоёв и чёткое разделение ответственности:
+
+```
+app/          # Точка входа, композиция приложения
+pages/        # Страницы (композиция виджетов)
+widgets/      # Самостоятельные UI-компоненты (панели, экраны)
+features/     # Бизнес-логика (use-case'ы)
+entities/     # Сущности и модели данных (Zustand store)
+shared/       # Переиспользуемые утилиты, API, UI-кит, типы
+```
+
+**Правила зависимостей (снизу вверх):**
+
+- `shared` ← `entities` ← `features` ← `widgets` ← `pages` ← `app`
+- Нижний слой не может зависеть от верхнего.
+- `shared` — самый нижний слой, доступен всем.
+
+### Поток данных
+
+```
+Яндекс.Музыка API
+      ↕
+  shared/api (Axios-клиент с OAuth)
+      ↕
+  features/ (use-case'ы: загрузка треков, управление плеером)
+      ↕
+  entities/ (Zustand store — состояние приложения)
+      ↕
+  widgets/ (рендер UI)
+      ↕
+  pages/ (компоновка страниц)
+```
+
+Сортировка импортов в проекте автоматизирована через ESLint и соответствует FSD-иерархии.
+
+---
+
+## 📦 Требования к окружению
+
+- **Node.js** >= 20
+- **Yarn** или **npm**
+- **Ruby** >= 2.6.10 (для CocoaPods, iOS)
+- **Bundler** (`gem install bundler`) — для iOS
+- **Xcode** (для macOS-сборки и iOS)
+- **Android Studio / JDK** (для Android-сборки)
+
+---
+
+## 🚀 Быстрый старт
+
+### Установка зависимостей
+
+```bash
+git clone <repo-url>
+cd YAMusic
+
+yarn install
+# или
+npm install
+```
+
+После установки автоматически выполняется `patch-package` для применения патчей из `patches/`.
+
+### Запуск Metro
+
+Metro — это JS-сборщик React Native. Запустите его в отдельном терминале:
+
+```bash
 yarn start
 ```
 
-## Step 2: Build and run your app
+### macOS (нативное приложение)
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+С Metro запущенным, в другом терминале:
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+yarn mac
 ```
+
+Эта команда запустит нативное macOS-приложение через `react-native run-macos`.
 
 ### iOS
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+> Перед первым запуском установите CocoaPods-зависимости:
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
+```bash
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
 bundle exec pod install
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+---
 
-```sh
-# Using npm
-npm run ios
+## 🏗 Сборка macOS
 
-# OR using Yarn
-yarn ios
+Для создания релизной сборки macOS используется скрипт `scripts/build.sh`, который:
+
+1. Находит `.xcworkspace` в директории `macos/`
+2. Собирает схему `YAMusic-macOS` в конфигурации **Release**
+3. Подставляет версию из `package.json` и номер сборки (дата+время)
+4. Выполняет `xcodebuild`
+
+```bash
+yarn build
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Результат сборки появится в `macos/build/`.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+---
 
-## Step 3: Modify your app
+## 📁 Структура проекта
 
-Now that you have successfully run the app, let's make changes!
+```
+YAMusic/
+├── src/                          # Исходный код
+│   ├── app/                      # Точка входа приложения
+│   │   ├── App.tsx               #   Композиция приложения
+│   │   └── index.ts
+│   ├── pages/                    # Страницы
+│   │   └── home/
+│   │       ├── HomePage.tsx      #   Главная страница
+│   │       └── index.ts
+│   ├── widgets/                  # UI-компоненты
+│   │   ├── album/                #   Блок альбомов
+│   │   ├── artist/               #   Блок артистов
+│   │   ├── auth-screen/          #   Экран авторизации
+│   │   ├── equalizer/            #   10-полосный эквалайзер
+│   │   ├── play-panel/           #   Панель управления плеером
+│   │   ├── playlist/             #   Список плейлистов
+│   │   ├── popular-tracks/       #   Популярные треки
+│   │   ├── rotor/                #   Радио-станции
+│   │   ├── search-overlay/       #   Оверлей поиска
+│   │   ├── search-panel/         #   Панель поиска
+│   │   ├── track-list/           #   Список треков
+│   │   ├── track-list-item/      #   Элемент списка треков
+│   │   ├── tracks-flat-list/     #   Плоский список треков
+│   │   └── window-title/         #   Заголовок окна (macOS)
+│   ├── features/                 # Бизнес-логика (use-case'ы)
+│   │   ├── account/              #   Авторизация и аккаунт
+│   │   ├── load-albums/          #   Загрузка альбомов
+│   │   ├── load-popular-tracks/  #   Загрузка популярных треков
+│   │   ├── load-rotors/          #   Загрузка радио-станций
+│   │   ├── load-tracks/          #   Загрузка треков
+│   │   ├── player/               #   Управление воспроизведением
+│   │   ├── player-panel/         #   Состояние панели плеера
+│   │   ├── playlists/            #   Работа с плейлистами
+│   │   ├── search/               #   Поиск
+│   │   ├── select-band/          #   Выбор полосы эквалайзера
+│   │   ├── select-track/         #   Выбор трека
+│   │   └── select-volume/        #   Регулировка громкости
+│   ├── entities/                 # Модели и Zustand-сторы
+│   │   ├── music/                #   Основной store (треки, плейлисты)
+│   │   ├── feedback-store/       #   Store обратной связи для радио
+│   │   └── feedback-bridge/      #   Мост для отправки фидбэка
+│   └── shared/                   # Общие модули
+│       ├── api/                  #   HTTP-клиент (Axios) и сервисы
+│       ├── lib/                  #   Хуки, утилиты, форматтеры
+│       ├── native/               #   Нативные модули (VLC, загрузка)
+│       ├── player-context/       #   React-контекст плеера
+│       ├── storage/              #   Хранилище (Keychain, MMKV)
+│       ├── theme/                #   Цветовая палитра и размеры
+│       ├── types/                #   TypeScript-типы
+│       └── ui/                   #   UI-кит (кнопки, слайдеры и т.д.)
+├── macos/                        # Нативное macOS-приложение (Xcode)
+│   ├── YAMusic-macOS/            #   Исходники macOS-компонентов
+│   ├── YAMusic.xcodeproj/        #   Проект Xcode
+│   ├── YAMusic.xcworkspace/      #   Workspace Xcode
+│   ├── Podfile / Podfile.lock    #   CocoaPods для iOS
+│   ├── Fonts/                    #   Шрифты
+│   └── build/                    #   Результат сборки
+├── ios/                          # iOS-платформа React Native
+├── android/                      # Android-платформа React Native
+├── scripts/
+│   └── build.sh                  # Скрипт сборки macOS
+├── patches/
+│   └── react-native-macos+0.81.9.patch
+├── __tests__/                    # Тесты
+│   └── App.test.tsx
+├── vendor/                       # Ruby-зависимости (Bundler)
+├── .bundle/                      # Конфигурация Bundler
+├── package.json
+├── tsconfig.json
+├── babel.config.js
+├── metro.config.js
+├── jest.config.js
+├── .eslintrc.js
+├── .prettierrc.js
+└── .watchmanconfig
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+---
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## ⚙️ Конфигурация
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### API
 
-## Congratulations! :tada:
+Базовый URL API Яндекс.Музыки — `https://api.music.yandex.net`. Настройки находятся в `src/shared/api/config.ts`:
 
-You've successfully run and modified your React Native App. :partying_face:
+- **Таймаут**: 15 секунд
+- **Заголовки**: `Content-Type: application/json`, `Accept: application/json`, `Accept-Language: ru`
+- **Клиент**: `x-yandex-music-client: YandexMusicWebNext/1.0.0`
+- **Авторизация**: OAuth-токен подставляется автоматически через interceptor
 
-### Now what?
+### Пути (алиасы)
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Проект использует алиасы для соблюдения FSD-иерархии. Настроены в `tsconfig.json`, `babel.config.js` и `metro.config.js`:
 
-# Troubleshooting
+| Алиас         |       Директория |
+| :------------ | ---------------: |
+| `@app/*`      |      `src/app/*` |
+| `@pages/*`    |    `src/pages/*` |
+| `@widgets/*`  |  `src/widgets/*` |
+| `@features/*` | `src/features/*` |
+| `@entities/*` | `src/entities/*` |
+| `@shared/*`   |   `src/shared/*` |
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Тема
 
-# Learn More
+Цветовая палитра и константы вёрстки находятся в `src/shared/theme/index.ts`. Тёмная тема с синими акцентами:
 
-To learn more about React Native, take a look at the following resources:
+- Фон: `#080b14` (глубокий тёмно-синий)
+- Активный цвет: `#4f8cff` (голубой)
+- Текст: `#f3f6ff` (светлый)
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
+
+## 🔑 Авторизация
+
+YAMusic использует **[Device Authorization Flow](https://yandex.ru/dev/id/doc/ru/device-auth)** Яндекса:
+
+1. При первом запуске открывается экран авторизации
+2. Приложение получает **user_code** и ссылку для ввода через API Яндекса
+3. Вы переходите по ссылке в браузере и вводите код
+4. После подтверждения токен сохраняется в **Keychain** (macOS) / **MMKV** (iOS/Android)
+5. Токен автоматически подставляется во все запросы к API через Axios-интерцептор
+
+Для получения токена **вручную** можно перейти по ссылке:
+
+```
+https://oauth.yandex.ru/authorize?response_type=token&client_id=23cabbbdc6cd418abb4b39c32c41195d
+```
+
+Механизм реализован в `src/shared/api/yandexDeviceAuth.ts` с поддержкой:
+
+- polling-интервала
+- таймаута (5 минут)
+- отмены операции
+
+---
+
+## 📜 Скрипты
+
+| Команда            | Описание                          |
+| :----------------- | --------------------------------- |
+| `yarn start`       | Запуск Metro dev-сервера          |
+| `yarn mac`         | Запуск нативного macOS-приложения |
+| `yarn build`       | Релизная сборка macOS через Xcode |
+| `yarn lint`        | Проверка кода ESLint              |
+| `yarn postinstall` | Применение патчей к зависимостям  |
+
+---
+
+## 🤝 Вклад в проект
+
+1. Сделайте форк репозитория
+2. Создайте ветку для фичи: `git checkout -b feature/amazing-feature`
+3. Внесите изменения
+4. Запустите линтер и тесты: `yarn lint && yarn test`
+5. Сделайте pull request
+
+### Правила оформления кода
+
+- **Сортировка импортов** по FSD-иерархии (настроена в ESLint — `import/order`)
+- **Форматирование** через Prettier (одинарные кавычки, trailing commas, без скобок у единственного аргумента стрелочных функций)
+- **Типизация** TypeScript, избегать `any`
+- **Названия файлов и папок** — kebab-case
+
+---
+
+## 📄 Лицензия
+
+MIT
+
+---
+
+_Сделано с ❤️ для пользователей Яндекс.Музыки._
