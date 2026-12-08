@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import { FeedbackStoreState } from './type';
+import { FeedbackStoreState } from './types';
 
 export const useFeedbackStore = create<FeedbackStoreState>((set, get) => ({
   from: 'web-wave_landing_screen-my_wave-radio-default',
