@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { useShallow } from 'zustand/shallow';
 
@@ -20,6 +20,7 @@ import { Playlist, Track } from '@shared/types';
 interface UseUpgradePlaylist {
   playlists: Playlist[];
   source: SourceDefault | null;
+  isDeleteTrackFromPlaylist: boolean;
 
   hasCurrentTrackInTrackQueue: (track: Track) => boolean;
   downloadTrack: (track: Track) => Promise<void>;
@@ -56,6 +57,16 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
       setSource: s.setSourceDefault,
     })),
   );
+
+  const isDeleteTrackFromPlaylist = useMemo((): boolean => {
+    const foundPlaylist = playlists.find(
+      playlist => playlist.playlistUuid === source?.id,
+    );
+
+    if (!foundPlaylist) return false;
+
+    return source?.source === 'playlist' && foundPlaylist.kind > 1000;
+  }, [playlists, source]);
 
   const hasCurrentTrackInTrackQueue = useCallback(
     (track: Track) => tracks.some(item => item.id === track.id),
@@ -161,6 +172,7 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
     playlists,
     source,
     hasCurrentTrackInTrackQueue,
+    isDeleteTrackFromPlaylist,
 
     downloadTrack,
     upgradePlaylistByTrack,

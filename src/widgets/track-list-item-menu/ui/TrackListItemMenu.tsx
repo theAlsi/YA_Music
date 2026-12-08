@@ -23,7 +23,7 @@ const TrackListItemMenuComponent = ({
 }: TrackListItemMenuProps) => {
   const {
     playlists,
-    source,
+    isDeleteTrackFromPlaylist,
     downloadTrack,
     upgradePlaylistByTrack,
     createPlaylistWithTrack,
@@ -148,7 +148,7 @@ const TrackListItemMenuComponent = ({
         />
       </View>
 
-      {source?.source === 'playlist' && (
+      {isDeleteTrackFromPlaylist && (
         <View>
           <View style={styles.separator} />
 
