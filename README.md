@@ -289,7 +289,7 @@ YAMusic/
 
 ## 🔑 Авторизация
 
-YAMusic использует **[Device Authorization Flow](https://yandex.ru/dev/id/doc/ru/device-auth)** Яндекса:
+YAMusic использует **[Device Authorization Flow]** Яндекса:
 
 1. При первом запуске открывается экран авторизации
 2. Приложение получает **user_code** и ссылку для ввода через API Яндекса
@@ -300,7 +300,7 @@ YAMusic использует **[Device Authorization Flow](https://yandex.ru/dev
 Для получения токена **вручную** можно перейти по ссылке:
 
 ```
-https://oauth.yandex.ru/authorize?response_type=token&client_id=23cabbbdc6cd418abb4b39c32c41195d
+https://oauth.yandex.ru/authorize?response_type=token&client_id=***
 ```
 
 Механизм реализован в `src/shared/api/yandexDeviceAuth.ts` с поддержкой:
