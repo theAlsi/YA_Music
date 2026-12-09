@@ -3,3 +3,7 @@ export * from './services';
 export * from './servicesPlaylist';
 export * from './serviceRotor';
 export * from './yandexDeviceAuth';
+export * from './serviceAlbum';
+export * from './serviceArtist';
+export * from './serviceFile';
+export * from './serviceAccount';

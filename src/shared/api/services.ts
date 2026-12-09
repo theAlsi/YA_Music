@@ -1,69 +1,14 @@
 import type {
-  Account,
-  Album,
-  AlbumsByArtistService,
   FeedbackPayload,
   LikeTracksService,
   PendingFeedback,
-  Playlist,
-  PopularTracksService,
-  SearchMixed,
-  ServiceItems,
   ServiceResult,
   StationTracksResult,
-  TrackDownloadInfo,
-  TrackFileInfo,
 } from '@shared/types';
 
 import { apiClient } from './config';
 
-export const getAccountSettings = (signal?: AbortSignal) =>
-  apiClient
-    .get<ServiceResult<Account>>('/account/settings', { signal })
-    .then(r => r.data);
-
-export const getUserPlaylistsByIds = (
-  signal?: AbortSignal,
-  userId?: number,
-  kinds?: string,
-  mixed = true,
-  richTracks = true,
-) =>
-  apiClient
-    .get<ServiceResult<Playlist[]>>(`/users/${userId}/playlists`, {
-      params: { kinds, mixed, richTracks },
-      signal,
-    })
-    .then(r => r.data);
-
-export const getPlaylistsKinds = (
-  signal?: AbortSignal,
-  userId?: number,
-  addPlaylistWithLikes = true,
-) =>
-  apiClient
-    .get<ServiceResult<number[]>>(`/users/${userId}/playlists/list/kinds`, {
-      params: { addPlaylistWithLikes },
-      signal,
-    })
-    .then(r => r.data);
-
-export const getDownloadInfo = (signal?: AbortSignal, trackId?: string) =>
-  apiClient
-    .get<ServiceResult<TrackDownloadInfo[]>>(
-      `/tracks/${trackId}/download-info`,
-      { signal },
-    )
-    .then(r => r.data);
-
-export const getFileInfo = (signal?: AbortSignal, params?: any) =>
-  apiClient
-    .get<ServiceResult<TrackFileInfo>>('/get-file-info', {
-      params,
-      signal,
-    })
-    .then(r => r.data);
-
+// Лайк трека
 export const setLikeTrackService = (
   signal?: AbortSignal,
   userId?: string,
@@ -76,6 +21,7 @@ export const setLikeTrackService = (
     })
     .then(r => r.data);
 
+// Дизлайк трека
 export const setDislikeTrackService = (
   signal?: AbortSignal,
   userId?: string,
@@ -88,6 +34,7 @@ export const setDislikeTrackService = (
     })
     .then(r => r.data);
 
+// Удаление лайка трека
 export const removeLikeTrackService = (
   signal?: AbortSignal,
   userId?: string,
@@ -97,6 +44,7 @@ export const removeLikeTrackService = (
     .post(`users/${userId}/likes/tracks/${trackId}/remove`, null, { signal })
     .then(r => r.data);
 
+// Получение всех лайкнутых треков по пользователю
 export const getLikeTracksService = (signal?: AbortSignal, userId?: string) =>
   apiClient
     .get<ServiceResult<LikeTracksService>>(`/users/${userId}/likes/tracks`, {
@@ -104,6 +52,7 @@ export const getLikeTracksService = (signal?: AbortSignal, userId?: string) =>
     })
     .then(r => r.data);
 
+// Фидбек по треку
 export const feedbackStationService = (
   signal?: AbortSignal,
   radioSessionId?: string,
@@ -128,6 +77,7 @@ export const feedbackStationService = (
     )
     .then(r => r.data);
 
+// Получение очередной партии треков для сессии пользователя на основании фидбэка
 export const getSessionTracksService = (
   signal?: AbortSignal,
   radioSessionId?: string,
@@ -140,62 +90,4 @@ export const getSessionTracksService = (
       { queue, feedbacks },
       { signal },
     )
-    .then(r => r.data);
-
-// Получение треков артиста по ID
-export const getPopularTracksService = (
-  signal?: AbortSignal,
-  artistId?: string,
-) =>
-  apiClient
-    .get<ServiceResult<PopularTracksService>>(`/artists/${artistId}/tracks`, {
-      signal,
-    })
-    .then(r => r.data);
-
-// Получение альбомов артиста по ID
-export const getAlbumByArtistIdService = (
-  signal?: AbortSignal,
-  artistId?: string,
-) =>
-  apiClient
-    .get<ServiceItems<AlbumsByArtistService[]>>(
-      `/artists/${artistId}/blocks/artist-albums`,
-      { signal },
-    )
-    .then(r => r.data);
-
-export const getSearchMixedService = (
-  signal?: AbortSignal,
-  text?: string,
-  size = 50,
-) =>
-  apiClient
-    .get<ServiceResult<SearchMixed>>(`/search/instant/mixed`, {
-      params: {
-        text,
-        type: 'album,artist,playlist,track',
-        page: 0,
-        pageSize: size,
-        withLikesCount: true,
-        withBestResults: true,
-      },
-      signal,
-    })
-    .then(r => r.data);
-
-// Получение треков по id альбома
-export const getTracksByAlbumIdService = (
-  signal?: AbortSignal,
-  albumId?: number,
-) =>
-  apiClient
-    .get<ServiceResult<Album>>(`albums/${albumId}/with-tracks`, {
-      params: {
-        resumeStream: false,
-        richTracks: true,
-        withListeningFinished: true,
-      },
-      signal,
-    })
     .then(r => r.data);

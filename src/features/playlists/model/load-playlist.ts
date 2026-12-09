@@ -7,7 +7,7 @@ import { useMusicStore } from '@entities/music';
 import {
   createPlaylistService,
   getPlaylistsKinds,
-  getUserPlaylistsByIds,
+  getPlaylistsByUserIds,
 } from '@shared/api';
 import { useApi } from '@shared/lib';
 import { Playlist } from '@shared/types';
@@ -52,7 +52,7 @@ export const useLoadPlaylist = (): UseLoadPlaylist => {
   const updateRef = useRef(false);
 
   const { run: getKinds } = useApi(getPlaylistsKinds);
-  const { run: getPlaylists } = useApi(getUserPlaylistsByIds);
+  const { run: getPlaylists } = useApi(getPlaylistsByUserIds);
   const { run: createPlaylist } = useApi(createPlaylistService);
 
   const currentPlaylistIndex = useMemo(

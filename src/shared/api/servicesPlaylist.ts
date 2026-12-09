@@ -7,6 +7,34 @@ import {
 
 import { apiClient } from './config';
 
+// Получение массива kind для пользователя
+export const getPlaylistsKinds = (
+  signal?: AbortSignal,
+  userId?: number,
+  addPlaylistWithLikes = true,
+) =>
+  apiClient
+    .get<ServiceResult<number[]>>(`/users/${userId}/playlists/list/kinds`, {
+      params: { addPlaylistWithLikes },
+      signal,
+    })
+    .then(r => r.data);
+
+// Получение плейлистов пользователя
+export const getPlaylistsByUserIds = (
+  signal?: AbortSignal,
+  userId?: number,
+  kinds?: string,
+  mixed = true,
+  richTracks = true,
+) =>
+  apiClient
+    .get<ServiceResult<Playlist[]>>(`/users/${userId}/playlists`, {
+      params: { kinds, mixed, richTracks },
+      signal,
+    })
+    .then(r => r.data);
+
 // Получение треков по playlistUuid плейлиста
 export const getTracksByPlaylistUuidService = (
   signal?: AbortSignal,
