@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import Animated from 'react-native-reanimated';
 
@@ -11,15 +11,11 @@ import { TrackListItemMenu } from '@widgets/track-list-item-menu';
 import { formatDuration, useAnchorOverlay } from '@shared/lib';
 import { HoverChangedEvent, HoverTrackingView } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
-import {
-  COLOR_TEXT_SECONDARY,
-  HEIGHT_TRACK_ITEM,
-  TRACK_HOVER,
-  TRACK_PLAYING,
-  TRACK_PLAYING_HOVER,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { Track } from '@shared/types';
 import { IconButton, IconEqual, TrackSmall } from '@shared/ui';
+
+import { useStyles } from './TrackListItem.styles';
 
 interface TrackListItemProps {
   track?: Track;
@@ -32,6 +28,9 @@ const TrackListItemComponent = ({
   index,
   isSaveCurrentTrack = true,
 }: TrackListItemProps) => {
+  const styles = useStyles();
+  const { colors } = useTheme();
+
   const { isPlaying } = usePlayer();
 
   const { ref, open, isOverlay } = useAnchorOverlay();
@@ -81,10 +80,10 @@ const TrackListItemComponent = ({
         <Animated.View
           style={[
             styles.playlistItem,
-            isHoveredWithoutOverlay && { backgroundColor: TRACK_HOVER },
-            isActive && { backgroundColor: TRACK_PLAYING },
+            isHoveredWithoutOverlay && { backgroundColor: colors.track_hover },
+            isActive && { backgroundColor: colors.track_playing },
             isHoveredWithoutOverlay &&
-              !isOverlay && { backgroundColor: TRACK_PLAYING_HOVER },
+              !isOverlay && { backgroundColor: colors.track_playing_hover },
           ]}
         >
           <TrackSmall track={track || null} />
@@ -94,7 +93,7 @@ const TrackListItemComponent = ({
               <IconButton
                 name="ellipsis-horizontal"
                 size={30}
-                color={COLOR_TEXT_SECONDARY}
+                color={colors.text_secondary}
                 onPress={handleOpenMenu}
               />
             ) : (
@@ -116,33 +115,3 @@ const TrackListItemComponent = ({
 };
 
 export const TrackListItem = React.memo(TrackListItemComponent);
-
-const styles = StyleSheet.create({
-  playlistItem: {
-    flexDirection: 'row',
-    height: HEIGHT_TRACK_ITEM,
-    paddingVertical: 8,
-    paddingLeft: 28,
-    paddingRight: 16,
-    borderRadius: 16,
-    width: '100%',
-    alignItems: 'center',
-    overflow: 'hidden',
-    backgroundColor: 'transparent',
-    cursor: 'pointer',
-  },
-  duration: {
-    color: COLOR_TEXT_SECONDARY,
-  },
-  iconEqual: {
-    position: 'absolute',
-    left: 2,
-    color: COLOR_TEXT_SECONDARY,
-    fontSize: 10,
-  },
-  wrapperDuration: {
-    width: 50,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});

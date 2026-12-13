@@ -4,7 +4,6 @@ import {
   GestureResponderEvent,
   Image,
   Pressable,
-  StyleSheet,
   Text,
   TextInput,
   View,
@@ -13,17 +12,10 @@ import {
 import { PlayListItemsProps, useEditPlaylist } from '@features/playlists';
 
 import { useAnchorOverlay } from '@shared/lib';
-import {
-  BACKGROUND_SURFACE_2,
-  COLOR_ACTIVE,
-  COLOR_BUTTON,
-  COLOR_TEXT_BASE,
-  COLOR_TEXT_SECONDARY,
-  RADIUS_PANEL,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { IconButton } from '@shared/ui';
-import { DEFAULT_SIZE_AVATAR } from '@shared/ui/track-small/config';
 
+import { useItemStyles } from './PlayList.styles';
 import { PlayListMenu } from './PlayListMenu';
 
 interface PlayListItemProps {
@@ -39,6 +31,9 @@ export function PlayListItem({
   onClickPlaylist,
   onLoadPlaylists,
 }: PlayListItemProps) {
+  const styles = useItemStyles();
+  const { colors, size } = useTheme();
+
   const { ref, open } = useAnchorOverlay();
 
   const {
@@ -51,7 +46,7 @@ export function PlayListItem({
   } = useEditPlaylist(playlist, onLoadPlaylists);
 
   const image = useMemo(
-    () => `https://${playlist?.ogImage?.replace('%%', DEFAULT_SIZE_AVATAR)}`,
+    () => `https://${playlist?.ogImage?.replace('%%', size.avatar)}`,
     [playlist?.ogImage],
   );
 
@@ -62,7 +57,7 @@ export function PlayListItem({
 
   const activeStyle = {
     ...styles.wrapperItem,
-    borderColor: isActive ? COLOR_ACTIVE : COLOR_BUTTON,
+    borderColor: isActive ? colors.color_active : colors.button,
   };
 
   const handleClickPlaylist = () => {
@@ -129,7 +124,7 @@ export function PlayListItem({
               ref={ref}
               style={styles.contextMenu}
               name="ellipsis-horizontal"
-              color={COLOR_TEXT_SECONDARY}
+              color={colors.text_secondary}
               size={20}
               onPress={handleContextMenu}
             />
@@ -145,69 +140,3 @@ export function PlayListItem({
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  wrapperItem: {
-    backgroundColor: COLOR_BUTTON,
-    flexDirection: 'row',
-    borderRadius: RADIUS_PANEL,
-    marginHorizontal: 4,
-    alignItems: 'center',
-    padding: 8,
-    gap: 16,
-    cursor: 'pointer',
-    borderWidth: 3,
-  },
-  wrapperImage: {
-    height: '100%',
-    aspectRatio: 1 / 1,
-    borderRadius: RADIUS_PANEL,
-    overflow: 'hidden',
-  },
-  wrapperText: {
-    gap: 8,
-  },
-  image: {
-    height: '100%',
-    aspectRatio: 1 / 1,
-  },
-  textTitle: {
-    color: COLOR_TEXT_BASE,
-  },
-  textCount: {
-    color: COLOR_TEXT_SECONDARY,
-    fontSize: 10,
-  },
-  wrapperNew: {
-    borderWidth: 2,
-    borderRadius: RADIUS_PANEL,
-    borderStyle: 'dashed',
-    borderColor: COLOR_BUTTON,
-    marginHorizontal: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 32,
-    cursor: 'pointer',
-    height: '100%',
-  },
-  textNew: {
-    color: COLOR_TEXT_SECONDARY,
-  },
-  textPlus: {
-    fontSize: 32,
-    color: COLOR_TEXT_SECONDARY,
-  },
-  contextMenu: {
-    position: 'absolute',
-    top: 0,
-    right: 8,
-  },
-  inputTitle: {
-    backgroundColor: BACKGROUND_SURFACE_2,
-    fontSize: 12,
-    padding: 4,
-    width: 120,
-    alignItems: 'center',
-    borderRadius: 4,
-  },
-});

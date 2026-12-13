@@ -1,7 +1,5 @@
 import React, { useEffect } from 'react';
 
-import { StyleSheet } from 'react-native';
-
 import Animated, {
   cancelAnimation,
   Easing,
@@ -12,9 +10,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { COLOR_TEXT_SECONDARY } from '@shared/theme';
-
 import { BASE, TOP } from '../config';
+import { useBarStyles } from './IconEqual.styles';
 
 interface BarProps {
   index: number;
@@ -24,6 +21,8 @@ interface BarProps {
 }
 
 const BarComponent = ({ playing, index, size, barWidth }: BarProps) => {
+  const styles = useBarStyles();
+
   const progress = useSharedValue(0.5);
 
   useEffect(() => {
@@ -73,10 +72,3 @@ const BarComponent = ({ playing, index, size, barWidth }: BarProps) => {
 };
 
 export const Bar = React.memo(BarComponent);
-
-const styles = StyleSheet.create({
-  line: {
-    backgroundColor: COLOR_TEXT_SECONDARY,
-    alignSelf: 'flex-end',
-  },
-});

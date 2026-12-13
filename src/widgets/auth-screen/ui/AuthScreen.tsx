@@ -1,33 +1,24 @@
 import React, { useCallback, useState } from 'react';
 
-import {
-  Alert,
-  Clipboard,
-  Linking,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Alert, Clipboard, Linking, Pressable, Text, View } from 'react-native';
 
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { deviceAuth, DeviceCode } from '@shared/api';
 import { saveToken } from '@shared/storage';
-import {
-  BACKGROUND_SURFACE_2,
-  COLOR_TEXT_BASE,
-  COLOR_TEXT_SECONDARY,
-  LINEAR_GRADIENT,
-  RADIUS_PANEL,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { IconButton } from '@shared/ui';
+
+import { useStyles } from './AuthScreen.styles';
 
 interface AuthScreenProps {
   onClose: () => void;
 }
 
 const AuthScreenComponent = ({ onClose }: AuthScreenProps) => {
+  const styles = useStyles();
+  const { colors } = useTheme();
+
   const [userCode, setUserCode] = useState<string | null>(null);
 
   const [status, setStatus] = useState('Ожидайте ввода кода в браузере...');
@@ -77,7 +68,7 @@ const AuthScreenComponent = ({ onClose }: AuthScreenProps) => {
 
       <Pressable onPress={startAuthScreen}>
         <View style={styles.button}>
-          <Icon name="open-outline" size={24} color={COLOR_TEXT_BASE} />
+          <Icon name="open-outline" size={24} color={colors.text_base} />
 
           <Text style={styles.buttonText}>
             Открыть страницу авторизации в браузере
@@ -92,7 +83,7 @@ const AuthScreenComponent = ({ onClose }: AuthScreenProps) => {
         <IconButton
           disabled={!userCode}
           name="copy-outline"
-          color={COLOR_TEXT_BASE}
+          color={colors.text_base}
           size={24}
           onPress={handleCopy}
         />
@@ -102,7 +93,7 @@ const AuthScreenComponent = ({ onClose }: AuthScreenProps) => {
         <Icon
           name="information-circle-outline"
           size={24}
-          color={COLOR_TEXT_SECONDARY}
+          color={colors.text_secondary}
         />
 
         <Text style={styles.textCode}>{status}</Text>
@@ -114,7 +105,7 @@ const AuthScreenComponent = ({ onClose }: AuthScreenProps) => {
             <Text
               style={[
                 styles.textClose,
-                !isSuccess && { color: COLOR_TEXT_SECONDARY },
+                !isSuccess && { color: colors.text_secondary },
               ]}
             >
               Закрыть
@@ -127,73 +118,3 @@ const AuthScreenComponent = ({ onClose }: AuthScreenProps) => {
 };
 
 export const AuthScreen = React.memo(AuthScreenComponent);
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    flexDirection: 'column',
-    width: 700,
-    height: 450,
-    padding: 24,
-    gap: 16,
-  },
-  title: {
-    fontSize: 24,
-    color: COLOR_TEXT_BASE,
-  },
-  description: {
-    fontSize: 16,
-    color: COLOR_TEXT_SECONDARY,
-  },
-  button: {
-    experimental_backgroundImage: LINEAR_GRADIENT,
-    padding: 16,
-    borderRadius: RADIUS_PANEL,
-    cursor: 'pointer',
-    flexDirection: 'row',
-    gap: 16,
-    alignItems: 'center',
-  },
-  buttonText: {
-    fontSize: 16,
-    color: COLOR_TEXT_BASE,
-  },
-  code: {
-    padding: 16,
-    backgroundColor: BACKGROUND_SURFACE_2,
-    borderRadius: RADIUS_PANEL,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  codeTitle: {
-    color: COLOR_TEXT_SECONDARY,
-    fontSize: 14,
-  },
-  textCode: {
-    color: COLOR_TEXT_SECONDARY,
-    fontSize: 16,
-  },
-  status: {
-    padding: 16,
-    backgroundColor: BACKGROUND_SURFACE_2,
-    borderRadius: RADIUS_PANEL,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
-  },
-  close: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-  },
-  textClose: {
-    fontSize: 24,
-    color: COLOR_TEXT_BASE,
-  },
-  pressClose: {
-    backgroundColor: BACKGROUND_SURFACE_2,
-    cursor: 'pointer',
-    padding: 16,
-    borderRadius: RADIUS_PANEL,
-  },
-});

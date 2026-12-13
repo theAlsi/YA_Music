@@ -1,15 +1,10 @@
 import React, { useMemo } from 'react';
 
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 
-import {
-  COLOR_BUTTON,
-  COLOR_TEXT_BASE,
-  LINEAR_GRADIENT,
-  RADIUS_PANEL,
-  ROTOR_SIZE,
-  WIDTH_ROTOR_STATION,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
+
+import { useStationStyles } from './Rotors.styles';
 
 interface RotorStationProps {
   index: string;
@@ -26,12 +21,15 @@ const RotorStationComponent = ({
   currentStationIndex,
   onClickStation,
 }: RotorStationProps) => {
+  const styles = useStationStyles();
+  const { size, colors } = useTheme();
+
   const avatar = useMemo(() => {
     const url = imageUrl?.startsWith('https://')
       ? imageUrl
       : `https://${imageUrl}`;
 
-    return url?.replace('%%', ROTOR_SIZE);
+    return url?.replace('%%', size.rotor);
   }, [imageUrl]);
 
   const isActive = useMemo(
@@ -49,7 +47,9 @@ const RotorStationComponent = ({
         <View
           style={[
             styles.wrapperItem,
-            isActive && { experimental_backgroundImage: LINEAR_GRADIENT },
+            isActive && {
+              experimental_backgroundImage: colors.linear_gradient,
+            },
           ]}
         >
           <Image source={{ uri: avatar }} style={styles.image} />
@@ -64,30 +64,3 @@ const RotorStationComponent = ({
 };
 
 export const RotorStation = React.memo(RotorStationComponent);
-
-const styles = StyleSheet.create({
-  container: {
-    height: 40,
-    paddingHorizontal: 4,
-  },
-  wrapperItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLOR_BUTTON,
-    borderRadius: RADIUS_PANEL,
-    paddingHorizontal: 8,
-    gap: 8,
-    cursor: 'pointer',
-    width: WIDTH_ROTOR_STATION,
-    height: '100%',
-    overflow: 'hidden',
-  },
-  image: {
-    height: 20,
-    aspectRatio: 1 / 1,
-  },
-  name: {
-    color: COLOR_TEXT_BASE,
-    fontSize: 12,
-  },
-});

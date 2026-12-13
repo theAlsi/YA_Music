@@ -1,22 +1,21 @@
 import React, { useEffect, useRef } from 'react';
 
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Text, View } from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
 import { useLoadAlbums } from '@features/load-albums';
 
-import {
-  BACKGROUND_BASE,
-  BACKGROUND_SURFACE,
-  COLOR_TEXT_SECONDARY,
-  WIDTH_ALBUM_CARD,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { AlbumArtist } from '@shared/types';
 
+import { useStyles } from './Album.styles';
 import { AlbumItem } from './AlbumItem';
 
 const AlbumComponent = () => {
+  const styles = useStyles();
+  const { size } = useTheme();
+
   const { albums } = useLoadAlbums();
 
   const albumListRef = useRef<FlatList<AlbumArtist>>(null);
@@ -54,8 +53,8 @@ const AlbumComponent = () => {
         contentContainerStyle={styles.wrapperList}
         showsHorizontalScrollIndicator={false}
         getItemLayout={(_data, index) => ({
-          length: WIDTH_ALBUM_CARD,
-          offset: WIDTH_ALBUM_CARD * index,
+          length: size.width_album_card,
+          offset: size.width_album_card * index,
           index,
         })}
       />
@@ -64,22 +63,3 @@ const AlbumComponent = () => {
 };
 
 export const Album = React.memo(AlbumComponent);
-
-const styles = StyleSheet.create({
-  wrapper: {
-    backgroundColor: BACKGROUND_SURFACE,
-    borderRadius: 16,
-    padding: 16,
-    gap: 8,
-    experimental_backgroundImage: `linear-gradient(135deg, ${BACKGROUND_SURFACE}, ${BACKGROUND_BASE})`,
-    flexDirection: 'column',
-  },
-  title: {
-    color: COLOR_TEXT_SECONDARY,
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-  wrapperList: {
-    gap: 16,
-  },
-});

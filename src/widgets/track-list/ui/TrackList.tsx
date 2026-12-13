@@ -1,15 +1,20 @@
 import React, { useEffect, useRef } from 'react';
 
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
 import { useLoadTracks } from '@features/load-tracks';
 
 import { TrackListItem } from '@widgets/track-list-item';
 
-import { BACKGROUND_SURFACE, HEIGHT_TRACK_ITEM } from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { Track } from '@shared/types';
 
+import { useStyles } from './TrackList.styles';
+
 const TrackListComponent = () => {
+  const styles = useStyles();
+  const { size } = useTheme();
+
   const { track, tracks } = useLoadTracks();
 
   const trackListRef = useRef<FlatList<Track>>(null);
@@ -33,8 +38,8 @@ const TrackListComponent = () => {
         keyExtractor={item => `${item.id}:${item.albums?.[0]?.id}`}
         renderItem={({ item }) => <TrackListItem track={item} />}
         getItemLayout={(_data, index) => ({
-          length: HEIGHT_TRACK_ITEM,
-          offset: HEIGHT_TRACK_ITEM * index,
+          length: size.height_track_item,
+          offset: size.height_track_item * index,
           index,
         })}
       />
@@ -43,11 +48,3 @@ const TrackListComponent = () => {
 };
 
 export const TrackList = React.memo(TrackListComponent);
-
-const styles = StyleSheet.create({
-  trackList: {
-    width: 400,
-    backgroundColor: BACKGROUND_SURFACE,
-    borderRadius: 16,
-  },
-});

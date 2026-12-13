@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { View, StyleSheet, Text } from 'react-native';
+import { View, Text } from 'react-native';
 
 import { useMusicStore } from '@entities/music';
 
@@ -10,14 +10,11 @@ import { useSelectVolume } from '@features/select-volume';
 import { normalizedVolume, useAnchorOverlay } from '@shared/lib';
 import { VLCPlayer } from '@shared/native';
 import { getFieldFromStorage } from '@shared/storage';
-import {
-  BACKGROUND_SURFACE,
-  COLOR_TEXT_SECONDARY,
-  RADIUS_PANEL,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { Layout } from '@shared/types';
 import { IconButton } from '@shared/ui';
 
+import { useEqualizerStyles } from './Equalizer.styles';
 import { EqualizerRender } from './EqualizerRender';
 
 interface EqualizerProps {
@@ -25,6 +22,9 @@ interface EqualizerProps {
 }
 
 const EqualizerComponent = ({ layout }: EqualizerProps) => {
+  const styles = useEqualizerStyles();
+  const { colors } = useTheme();
+
   const presets = useMusicStore(s => s.presets);
 
   const { ref, open } = useAnchorOverlay();
@@ -92,7 +92,7 @@ const EqualizerComponent = ({ layout }: EqualizerProps) => {
 
       <IconButton
         name="chevron-up-outline"
-        color={COLOR_TEXT_SECONDARY}
+        color={colors.text_secondary}
         size={20}
         onPress={handleShowEqualizer}
       />
@@ -109,20 +109,3 @@ const EqualizerComponent = ({ layout }: EqualizerProps) => {
 };
 
 export const Equalizer = React.memo(EqualizerComponent);
-
-const styles = StyleSheet.create({
-  collapse: {
-    backgroundColor: BACKGROUND_SURFACE,
-    height: 24,
-    borderRadius: RADIUS_PANEL,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-  },
-  collapseText: {
-    color: COLOR_TEXT_SECONDARY,
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-});

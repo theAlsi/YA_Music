@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 
-import { Pressable, StyleSheet, Text, TextStyle } from 'react-native';
+import { Pressable, Text, TextStyle } from 'react-native';
 
 import IonIcon from 'react-native-vector-icons/Ionicons';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 
 import { HoverChangedEvent, HoverTrackingView } from '@shared/native';
-import { COLOR_ACCENT, COLOR_TEXT_SECONDARY } from '@shared/theme';
+import { useTheme } from '@shared/theme';
+
+import { useStyles } from './ItemMenu.styles';
 
 interface ItemMenuProps {
   id: string;
@@ -32,6 +34,9 @@ const ItemMenuComponent = ({
   collection = 'ion',
   onPress,
 }: ItemMenuProps) => {
+  const styles = useStyles();
+  const { colors } = useTheme();
+
   const [isHovered, setIsHovered] = useState(false);
 
   const Icon = IconCollection[collection];
@@ -54,7 +59,7 @@ const ItemMenuComponent = ({
           <Icon
             name={iconName}
             size={20}
-            color={styleProp?.color || COLOR_TEXT_SECONDARY}
+            color={styleProp?.color || colors.text_secondary}
           />
         )}
 
@@ -64,7 +69,7 @@ const ItemMenuComponent = ({
           <IonIcon
             name="checkmark-outline"
             size={20}
-            color={styleProp?.color || COLOR_TEXT_SECONDARY}
+            color={styleProp?.color || colors.text_secondary}
           />
         )}
       </Pressable>
@@ -73,29 +78,3 @@ const ItemMenuComponent = ({
 };
 
 export const ItemMenu = React.memo(ItemMenuComponent);
-
-const styles = StyleSheet.create({
-  item: {
-    flexDirection: 'row',
-    gap: 8,
-    opacity: 0.8,
-    cursor: 'pointer',
-    padding: 8,
-    borderRadius: 8,
-    paddingRight: 24,
-    alignItems: 'center',
-  },
-  header: {
-    flexDirection: 'row',
-    gap: 8,
-    alignItems: 'center',
-  },
-  hovered: {
-    opacity: 1,
-    backgroundColor: COLOR_ACCENT,
-  },
-  text: {
-    color: COLOR_TEXT_SECONDARY,
-    fontSize: 14,
-  },
-});

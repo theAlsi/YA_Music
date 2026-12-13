@@ -1,18 +1,22 @@
 import React, { useMemo } from 'react';
 
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { useSelectBand } from '@features/select-band';
 
-import { COLOR_BUTTON, HEIGHT_PRESET, LINEAR_GRADIENT } from '@shared/theme';
+import { useTheme } from '@shared/theme';
 
 import { PresetsTranslate } from '../config';
+import { usePresetStyles } from './Equalizer.styles';
 
 interface EqualizerPresetProps {
   preset: string;
 }
 
 const EqualizerPresetComponent = ({ preset }: EqualizerPresetProps) => {
+  const styles = usePresetStyles();
+  const { colors } = useTheme();
+
   const { currentPreset, selectPreset } = useSelectBand();
 
   const isActive = useMemo(
@@ -36,7 +40,9 @@ const EqualizerPresetComponent = ({ preset }: EqualizerPresetProps) => {
           <View
             style={[
               styles.preset,
-              isActive && { experimental_backgroundImage: LINEAR_GRADIENT },
+              isActive && {
+                experimental_backgroundImage: colors.linear_gradient,
+              },
             ]}
           >
             <Text style={activeStyle}>
@@ -50,25 +56,3 @@ const EqualizerPresetComponent = ({ preset }: EqualizerPresetProps) => {
 };
 
 export const EqualizerPreset = React.memo(EqualizerPresetComponent);
-
-const styles = StyleSheet.create({
-  wrapper: {
-    height: HEIGHT_PRESET,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-  },
-  wrapperPresetItem: {
-    flex: 1,
-  },
-  preset: {
-    backgroundColor: COLOR_BUTTON,
-    padding: 8,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 16,
-    cursor: 'pointer',
-  },
-  text: {
-    color: '#e6eaf2',
-  },
-});

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useLoadAccount } from '@features/account';
 import { usePlayerPanel } from '@features/player-panel';
@@ -19,10 +19,13 @@ import { TrackList } from '@widgets/track-list';
 import { WindowTitle } from '@widgets/window-title';
 
 import { useAnchorOverlay } from '@shared/lib';
-import { BACKGROUND_BASE } from '@shared/theme';
 import { Layout, SearchItem } from '@shared/types';
 
+import { useStyles } from './HomePage.styles';
+
 export function HomePage() {
+  const styles = useStyles();
+
   const [layout, setLayout] = useState<Layout>({ width: 0, height: 0 });
 
   const { isAuthored, startAuth } = useLoadAccount();
@@ -108,38 +111,3 @@ export function HomePage() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  window: {
-    flex: 1,
-    flexDirection: 'column',
-  },
-  container: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: BACKGROUND_BASE,
-    padding: 16,
-    gap: 16,
-  },
-  wrapperCenter: {
-    flex: 1,
-    flexDirection: 'row',
-    gap: 16,
-  },
-  wrapperAdditional: {
-    flex: 1,
-    gap: 16,
-  },
-  wrapperLeft: {
-    gap: 16,
-    flex: 1,
-  },
-  error: {
-    color: 'red',
-    fontSize: 16,
-    textAlign: 'center',
-    padding: 16,
-  },
-});

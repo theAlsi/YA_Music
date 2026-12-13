@@ -9,9 +9,8 @@ import {
   View,
 } from 'react-native';
 
-import { BACKGROUND_SURFACE, RADIUS_PANEL } from '@shared/theme';
-
 import { OverlayItem } from '../types';
+import { useStyles } from './OverlayHost.styles';
 
 const OPACITY_NULL = 0;
 
@@ -22,6 +21,8 @@ export function OverlayHost({
   item: OverlayItem | null;
   onClose: () => void;
 }) {
+  const styles = useStyles();
+
   const { width: screenW, height: screenH } = useWindowDimensions();
 
   const opacity = useRef(new Animated.Value(0)).current;
@@ -150,26 +151,3 @@ export function OverlayHost({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  overlay: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  backdrop: {
-    backgroundColor: 'rgba(0, 0, 0, 0.18)',
-  },
-
-  content: {
-    position: 'absolute',
-    backgroundColor: BACKGROUND_SURFACE,
-    borderRadius: RADIUS_PANEL,
-    boxShadow:
-      '0px 20px 60px rgba(0, 0, 0, 0.50), 0px 0px 30px rgba(79, 140, 255, 0.06)',
-  },
-
-  opacityZero: {
-    opacity: 0,
-  },
-});

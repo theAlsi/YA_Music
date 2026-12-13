@@ -1,19 +1,16 @@
 import React, { useMemo } from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { useLoadPopularTracks } from '@features/load-popular-tracks';
 
 import { TracksFlatList } from '@widgets/tracks-flat-list';
 
-import {
-  BACKGROUND_BASE,
-  BACKGROUND_SURFACE,
-  COLOR_TEXT_SECONDARY,
-  RADIUS_PANEL,
-} from '@shared/theme';
+import { useStyles } from './PopularTracks.styles';
 
 const PopularTracksComponent = () => {
+  const styles = useStyles();
+
   const { track, popularTracks } = useLoadPopularTracks();
 
   const indexToScroll = useMemo(
@@ -35,21 +32,3 @@ const PopularTracksComponent = () => {
 };
 
 export const PopularTracks = React.memo(PopularTracksComponent);
-
-const styles = StyleSheet.create({
-  wrapper: {
-    borderRadius: RADIUS_PANEL,
-    backgroundColor: BACKGROUND_SURFACE,
-    flex: 1,
-    padding: RADIUS_PANEL,
-    experimental_backgroundImage: `linear-gradient(135deg, ${BACKGROUND_SURFACE}, ${BACKGROUND_BASE})`,
-  },
-  wrapperItem: {
-    flex: 1,
-  },
-  title: {
-    color: COLOR_TEXT_SECONDARY,
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-});

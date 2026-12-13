@@ -1,14 +1,18 @@
 import React from 'react';
 
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { ItemMenu } from '@shared/ui';
+
+import { useMenuStyles } from './PlayList.styles';
 
 interface PlayListMenuProps {
   onClickMenu: (menuId: string) => void;
 }
 
 const PlayListMenuComponent = ({ onClickMenu }: PlayListMenuProps) => {
+  const styles = useMenuStyles();
+
   const handleClickItem = (id: string) => {
     onClickMenu(id);
   };
@@ -40,11 +44,3 @@ const PlayListMenuComponent = ({ onClickMenu }: PlayListMenuProps) => {
 };
 
 export const PlayListMenu = React.memo(PlayListMenuComponent);
-
-const styles = StyleSheet.create({
-  content: {
-    padding: 8,
-    flexDirection: 'column',
-    gap: 8,
-  },
-});

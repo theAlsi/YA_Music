@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-
-import { COLOR_TEXT_SECONDARY } from '@shared/theme';
+import { StyleProp, View, ViewStyle } from 'react-native';
 
 import { BAR_COUNT, BASE, TOP } from '../config';
+import { useIconStyles } from './IconEqual.styles';
 
 interface IconEqualizerProps {
   playing: boolean;
@@ -17,6 +16,8 @@ export function IconEqualizer({
   size = 20,
   style = {},
 }: IconEqualizerProps) {
+  const styles = useIconStyles();
+
   const targetsRef = useRef(
     Array.from({ length: BAR_COUNT }, () => BASE * 1.5),
   );
@@ -63,16 +64,3 @@ export function IconEqualizer({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrap: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-  line: {
-    backgroundColor: COLOR_TEXT_SECONDARY,
-    alignSelf: 'flex-end',
-  },
-});

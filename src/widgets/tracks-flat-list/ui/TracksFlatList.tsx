@@ -4,7 +4,7 @@ import { FlatList, ListRenderItem, StyleSheet, View } from 'react-native';
 
 import { TrackListItem } from '@widgets/track-list-item';
 
-import { HEIGHT_TRACK_ITEM } from '@shared/theme';
+import { useTheme } from '@shared/theme';
 
 interface TracksFlatListProps<ItemT = any> {
   tracks: ItemT[];
@@ -23,6 +23,8 @@ const TracksFlatListComponent = <ItemT,>({
   renderItem,
   keyIndex = 'id',
 }: TracksFlatListProps<ItemT>) => {
+  const { size } = useTheme();
+
   const refTrackList = useRef<FlatList<ItemT>>(null);
 
   useEffect(() => {
@@ -55,8 +57,8 @@ const TracksFlatListComponent = <ItemT,>({
             )
       }
       getItemLayout={(_data, index) => ({
-        length: HEIGHT_TRACK_ITEM,
-        offset: HEIGHT_TRACK_ITEM * index,
+        length: size.height_track_item,
+        offset: size.height_track_item * index,
         index,
       })}
     />

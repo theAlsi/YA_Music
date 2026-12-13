@@ -1,16 +1,13 @@
 import React, { useMemo } from 'react';
 
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Text, View } from 'react-native';
 
 import { useUpgradePlaylist } from '@features/playlists';
 
-import {
-  COLOR_DANGER,
-  COLOR_TEXT_BASE,
-  COLOR_TEXT_SECONDARY,
-} from '@shared/theme';
 import { Playlist, Track } from '@shared/types';
 import { ItemMenu } from '@shared/ui';
+
+import { useStyles } from './TrackListItemMenu.styles';
 
 interface TrackListItemMenuProps {
   track: Track;
@@ -21,6 +18,8 @@ const TrackListItemMenuComponent = ({
   track,
   onClose,
 }: TrackListItemMenuProps) => {
+  const styles = useStyles();
+
   const {
     playlists,
     isDeleteTrackFromPlaylist,
@@ -166,31 +165,3 @@ const TrackListItemMenuComponent = ({
 };
 
 export const TrackListItemMenu = React.memo(TrackListItemMenuComponent);
-
-const styles = StyleSheet.create({
-  content: {
-    padding: 8,
-    flexDirection: 'column',
-    gap: 8,
-  },
-  playlist: {
-    color: COLOR_TEXT_BASE,
-    borderTopWidth: 1,
-    borderTopColor: COLOR_TEXT_SECONDARY,
-    paddingTop: 18,
-    paddingLeft: 8,
-    fontSize: 14,
-  },
-  separator: {
-    borderTopWidth: 1,
-    borderTopColor: COLOR_TEXT_SECONDARY,
-    opacity: 0.3,
-    marginBottom: 8,
-  },
-  wrapperPlaylist: {
-    maxHeight: 210,
-  },
-  danger: {
-    color: COLOR_DANGER,
-  },
-});

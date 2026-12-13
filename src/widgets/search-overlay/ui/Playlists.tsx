@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import Icon from 'react-native-vector-icons/Ionicons';
 
@@ -8,10 +8,11 @@ import { useLoadTracksByPlaylistUuid } from '@features/load-tracks';
 
 import { TracksFlatList } from '@widgets/tracks-flat-list';
 
-import { COLOR_TEXT_BASE } from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { SearchItem, SearchItemTypes, Track } from '@shared/types';
 
 import { Item } from './Item';
+import { usePlaylistStyles } from './SearchOverlay.styles';
 
 interface PlaylistsProps {
   searchItems: SearchItem[];
@@ -29,6 +30,9 @@ const PlaylistsComponent = ({
   activeIndex,
   onClick,
 }: PlaylistsProps) => {
+  const styles = usePlaylistStyles();
+  const { colors } = useTheme();
+
   const { tracks, getLoadTracksByPlaylistUuid } = useLoadTracksByPlaylistUuid();
 
   useEffect(() => {
@@ -51,7 +55,7 @@ const PlaylistsComponent = ({
   return (
     <View style={styles.wrapper}>
       <View style={styles.wrapperTitle}>
-        <Icon name="list-outline" size={20} color={COLOR_TEXT_BASE} />
+        <Icon name="list-outline" size={20} color={colors.text_base} />
 
         <Text style={styles.textTitle}>Плейлисты</Text>
       </View>
@@ -75,20 +79,3 @@ const PlaylistsComponent = ({
 };
 
 export const Playlists = React.memo(PlaylistsComponent);
-
-const styles = StyleSheet.create({
-  wrapper: {
-    flex: 1,
-    marginTop: 32,
-  },
-  wrapperTitle: {
-    flexDirection: 'row',
-    gap: 8,
-    alignItems: 'center',
-    paddingBottom: 16,
-  },
-  textTitle: {
-    color: COLOR_TEXT_BASE,
-    fontSize: 20,
-  },
-});

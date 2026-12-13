@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
 
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 
-import { COLOR_TEXT_BASE, COLOR_TEXT_SECONDARY } from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { Track } from '@shared/types';
 
-import { DEFAULT_SIZE_AVATAR } from '../config';
+import { useStyles } from './TrackSmall.styles';
 
 interface TrackSmallProps {
   track: Track | null;
@@ -13,8 +13,11 @@ interface TrackSmallProps {
 }
 
 export function TrackSmall({ track, isOneLineTitle = true }: TrackSmallProps) {
+  const styles = useStyles();
+  const { size } = useTheme();
+
   const avatar = useMemo(
-    () => `https://${track?.coverUri?.replace('%%', DEFAULT_SIZE_AVATAR)}`,
+    () => `https://${track?.coverUri?.replace('%%', size.avatar)}`,
     [track?.coverUri],
   );
 
@@ -43,35 +46,3 @@ export function TrackSmall({ track, isOneLineTitle = true }: TrackSmallProps) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrapperInform: {
-    flexDirection: 'row',
-    gap: 10,
-    flex: 1,
-  },
-  wrapperAvatar: {
-    borderRadius: 4,
-    height: '100%',
-    aspectRatio: 1 / 1,
-    overflow: 'hidden',
-  },
-  wrapperText: {
-    justifyContent: 'flex-start',
-    flex: 1,
-    overflow: 'hidden',
-    gap: 4,
-  },
-  text: {
-    color: COLOR_TEXT_BASE,
-    fontSize: 12,
-  },
-  textArtist: {
-    color: COLOR_TEXT_SECONDARY,
-    fontSize: 12,
-  },
-  avatar: {
-    height: '100%',
-    aspectRatio: 1 / 1,
-  },
-});

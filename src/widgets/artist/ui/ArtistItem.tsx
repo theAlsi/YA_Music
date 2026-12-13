@@ -1,23 +1,22 @@
 import React, { useMemo } from 'react';
 
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 
-import {
-  ALBUM_SIZE,
-  BACKGROUND_SURFACE,
-  COLOR_TEXT_BASE,
-  LINEAR_GRADIENT,
-  RADIUS_PANEL,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { Artist } from '@shared/types';
+
+import { useArtistItemStyles } from './Artists.styles';
 
 interface ArtistItemProps {
   artist: Artist;
 }
 
 const ArtistItemComponent = ({ artist }: ArtistItemProps) => {
+  const styles = useArtistItemStyles();
+  const { size } = useTheme();
+
   const imageUrl = useMemo(
-    () => `https://${artist?.cover?.uri?.replace('%%', ALBUM_SIZE)}`,
+    () => `https://${artist?.cover?.uri?.replace('%%', size.album)}`,
     [artist?.cover?.uri],
   );
 
@@ -37,30 +36,3 @@ const ArtistItemComponent = ({ artist }: ArtistItemProps) => {
 };
 
 export const ArtistItem = React.memo(ArtistItemComponent);
-
-const styles = StyleSheet.create({
-  wrapper: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
-  },
-  avatar: {
-    width: '100%',
-    height: '100%',
-  },
-  wrapperName: {
-    position: 'absolute',
-    backgroundColor: BACKGROUND_SURFACE,
-    top: 8,
-    left: 8,
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: RADIUS_PANEL,
-    experimental_backgroundImage: LINEAR_GRADIENT,
-  },
-  name: {
-    color: COLOR_TEXT_BASE,
-    fontSize: 12,
-    fontWeight: 'bold',
-  },
-});

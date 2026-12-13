@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import Icon from 'react-native-vector-icons/Ionicons';
 
@@ -8,10 +8,11 @@ import { useLoadTracksByAlbumId } from '@features/load-tracks';
 
 import { TracksFlatList } from '@widgets/tracks-flat-list';
 
-import { COLOR_TEXT_BASE } from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { SearchItem, SearchItemTypes, Track } from '@shared/types';
 
 import { Item } from './Item';
+import { useAlbumStyles } from './SearchOverlay.styles';
 
 interface AlbumsProps {
   searchItems: SearchItem[];
@@ -29,6 +30,9 @@ const AlbumsComponent = ({
   activeIndex,
   onClick,
 }: AlbumsProps) => {
+  const styles = useAlbumStyles();
+  const { colors } = useTheme();
+
   const { tracks, getLoadTracksByAlbumId } = useLoadTracksByAlbumId();
 
   const albums = useMemo(
@@ -51,7 +55,7 @@ const AlbumsComponent = ({
   return (
     <View style={styles.wrapper}>
       <View style={styles.wrapperTitle}>
-        <Icon name="albums-outline" size={20} color={COLOR_TEXT_BASE} />
+        <Icon name="albums-outline" size={20} color={colors.text_base} />
 
         <Text style={styles.textTitle}>Альбомы</Text>
       </View>
@@ -74,19 +78,3 @@ const AlbumsComponent = ({
 };
 
 export const Albums = React.memo(AlbumsComponent);
-
-const styles = StyleSheet.create({
-  wrapper: {
-    flex: 1,
-  },
-  wrapperTitle: {
-    flexDirection: 'row',
-    gap: 8,
-    alignItems: 'center',
-    paddingBottom: 16,
-  },
-  textTitle: {
-    color: COLOR_TEXT_BASE,
-    fontSize: 20,
-  },
-});

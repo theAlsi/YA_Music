@@ -1,14 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-import {
-  Animated,
-  LayoutChangeEvent,
-  PanResponder,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { Animated, LayoutChangeEvent, PanResponder, View } from 'react-native';
 
-import { COLOR_ACTIVE, COLOR_BUTTON } from '@shared/theme';
+import { useStyles } from './ProgressBar.styles';
 
 interface ProgressBarProps {
   duration: number;
@@ -24,6 +18,8 @@ export function ProgressBar({
   onSeekPlayer,
   onDragging,
 }: ProgressBarProps) {
+  const styles = useStyles();
+
   const trackWidthRef = useRef(0);
   const currentDuration = useRef(0);
 
@@ -110,33 +106,3 @@ export function ProgressBar({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: 16,
-    width: '100%',
-    alignItems: 'center',
-    flexDirection: 'row',
-  },
-  track: {
-    height: 4,
-    backgroundColor: COLOR_BUTTON,
-    borderRadius: 2,
-    width: '100%',
-    justifyContent: 'center',
-  },
-  fill: {
-    position: 'absolute',
-    left: 0,
-    height: 4,
-    backgroundColor: COLOR_ACTIVE,
-    borderRadius: 2,
-  },
-  thumb: {
-    position: 'absolute',
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: COLOR_ACTIVE,
-  },
-});

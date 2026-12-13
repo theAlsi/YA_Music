@@ -1,19 +1,12 @@
 import React, { useMemo } from 'react';
 
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 
 import { formatYear } from '@shared/lib';
-import {
-  ALBUM_SIZE,
-  BACKGROUND_SURFACE_2,
-  COLOR_ACCENT,
-  COLOR_TEXT_BASE,
-  COLOR_TEXT_SECONDARY,
-  HEIGHT_ALBUM_CARD,
-  RADIUS_PANEL,
-  WIDTH_ALBUM_CARD,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { AlbumArtist, Track } from '@shared/types';
+
+import { useStyles } from './AlbumItem.styles';
 
 interface AlbumItemProps {
   album: AlbumArtist;
@@ -21,10 +14,13 @@ interface AlbumItemProps {
 }
 
 const AlbumItemComponent = ({ album, track }: AlbumItemProps) => {
+  const styles = useStyles();
+  const { colors, size } = useTheme();
+
   const imageUrl = useMemo(
     () =>
       album.cover?.uri
-        ? `https://${album.cover?.uri?.replace('%%', ALBUM_SIZE)}`
+        ? `https://${album.cover?.uri?.replace('%%', size.album)}`
         : null,
     [album.cover?.uri],
   );
@@ -44,7 +40,7 @@ const AlbumItemComponent = ({ album, track }: AlbumItemProps) => {
 
   const styleWrapper = {
     ...styles.wrapper,
-    backgroundColor: isPlaying ? COLOR_ACCENT : BACKGROUND_SURFACE_2,
+    backgroundColor: isPlaying ? colors.color_accent : colors.bg_surface_2,
   };
 
   return (
@@ -71,55 +67,3 @@ const AlbumItemComponent = ({ album, track }: AlbumItemProps) => {
 };
 
 export const AlbumItem = React.memo(AlbumItemComponent);
-
-const styles = StyleSheet.create({
-  glow: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    borderRadius: 16,
-
-    boxShadow: '0px 0px 18px rgba(99, 102, 241, 0.35)',
-  },
-  wrapper: {
-    borderRadius: RADIUS_PANEL,
-    flexDirection: 'column',
-    width: WIDTH_ALBUM_CARD,
-    height: HEIGHT_ALBUM_CARD,
-    backgroundColor: BACKGROUND_SURFACE_2,
-    flex: 1,
-    marginVertical: 10,
-  },
-  wrapperAvatar: {
-    width: '100%',
-    aspectRatio: 1 / 1,
-    overflow: 'hidden',
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-  },
-  wrapperTitle: {
-    gap: 4,
-    flex: 1,
-    padding: 8,
-  },
-  avatar: {
-    height: '100%',
-    aspectRatio: 1 / 1,
-  },
-  single: {
-    color: COLOR_TEXT_SECONDARY,
-    fontSize: 10,
-  },
-  title: {
-    color: COLOR_TEXT_BASE,
-    fontSize: 12,
-    fontWeight: 'bold',
-    width: '100%',
-  },
-  label: {
-    color: COLOR_TEXT_SECONDARY,
-    fontSize: 10,
-  },
-});

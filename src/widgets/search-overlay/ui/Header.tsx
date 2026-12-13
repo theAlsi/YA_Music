@@ -1,9 +1,11 @@
 import React from 'react';
 
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
-import { COLOR_ACTIVE, COLOR_TEXT_SECONDARY } from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { IconButton } from '@shared/ui';
+
+import { useHeaderStyles } from './SearchOverlay.styles';
 
 interface HeaderProps {
   isDisabledBack: boolean;
@@ -18,12 +20,15 @@ const HeaderComponent = ({
   onClose,
   onClickChevron,
 }: HeaderProps) => {
+  const styles = useHeaderStyles();
+  const { colors } = useTheme();
+
   return (
     <View style={styles.header}>
       <View style={styles.wrapperButton}>
         <IconButton
           name="chevron-back-outline"
-          color={COLOR_ACTIVE}
+          color={colors.color_active}
           size={30}
           disabled={isDisabledBack}
           onPress={() => onClickChevron(false)}
@@ -31,7 +36,7 @@ const HeaderComponent = ({
 
         <IconButton
           name="chevron-forward-outline"
-          color={COLOR_ACTIVE}
+          color={colors.color_active}
           size={30}
           disabled={isDisabledForward}
           onPress={() => onClickChevron(true)}
@@ -46,24 +51,3 @@ const HeaderComponent = ({
 };
 
 export const Header = React.memo(HeaderComponent);
-
-const styles = StyleSheet.create({
-  header: {
-    height: 56,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-  },
-  press: {
-    cursor: 'pointer',
-  },
-  text: {
-    color: COLOR_TEXT_SECONDARY,
-    fontSize: 20,
-  },
-  wrapperButton: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-});

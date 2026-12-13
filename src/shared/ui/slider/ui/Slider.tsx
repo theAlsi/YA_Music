@@ -4,19 +4,13 @@ import {
   Animated,
   LayoutChangeEvent,
   PanResponder,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
 
-import {
-  COLOR_ACTIVE,
-  COLOR_BUTTON,
-  COLOR_TEXT_BASE,
-  COLOR_TEXT_SECONDARY,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
 
-import { BAND_VALUE, THUMB_Y } from '../config';
+import { useStyles } from './Slider.styles';
 
 /**
  * Значения меняются от -20 до +20
@@ -40,6 +34,9 @@ export function Slider({
   onValueChange,
   onSlidingComplete,
 }: SliderProps) {
+  const styles = useStyles();
+  const { size } = useTheme();
+
   const thumbPosition = useRef(new Animated.Value(0)).current;
   const currentPositionRef = useRef(0);
   const startPositionRef = useRef(0);
@@ -56,13 +53,13 @@ export function Slider({
   }, [initialValue]);
 
   const valueToOffset = (value: number): number => {
-    const ratio = value / BAND_VALUE;
+    const ratio = value / size.band;
 
     return ratio * (trackHeight.current / 2);
   };
 
   const onTrackLayout = (e: LayoutChangeEvent) => {
-    const height = e.nativeEvent.layout.height - THUMB_Y;
+    const height = e.nativeEvent.layout.height - size.thumb_y;
 
     trackHeight.current = height;
 
@@ -96,12 +93,12 @@ export function Slider({
         currentPositionRef.current = clampedOffset;
 
         // Обновляем значение
-        const currentValue = (clampedOffset / halfHeight) * BAND_VALUE;
+        const currentValue = (clampedOffset / halfHeight) * size.band;
         onValueChange?.(currentValue * -1);
       },
       onPanResponderRelease: () => {
         const finalValue =
-          (currentPositionRef.current / (trackHeight.current / 2)) * BAND_VALUE;
+          (currentPositionRef.current / (trackHeight.current / 2)) * size.band;
 
         onSlidingComplete?.(finalValue * -1);
       },
@@ -134,42 +131,3 @@ export function Slider({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    height: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'column',
-    gap: 8,
-    paddingVertical: 4,
-  },
-  track: {
-    flex: 1,
-    width: 6,
-    backgroundColor: COLOR_BUTTON,
-    borderRadius: 2,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  thumb: {
-    width: 15,
-    height: THUMB_Y,
-    borderRadius: 10,
-    backgroundColor: COLOR_ACTIVE,
-    borderWidth: 2,
-    borderColor: COLOR_TEXT_BASE,
-    position: 'absolute',
-    cursor: 'pointer',
-  },
-  thumbGrad: {
-    height: 60,
-    width: 6,
-    position: 'absolute',
-    experimental_backgroundImage: `linear-gradient(0deg,${COLOR_BUTTON} 0%,${COLOR_ACTIVE} 50%,${COLOR_BUTTON} 100%)`,
-  },
-  band: {
-    color: COLOR_TEXT_SECONDARY,
-    fontSize: 12,
-  },
-});

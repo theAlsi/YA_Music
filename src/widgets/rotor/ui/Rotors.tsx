@@ -1,19 +1,19 @@
 import React from 'react';
 
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { useLoadRotors } from '@features/load-rotors';
 
-import {
-  BACKGROUND_SURFACE,
-  RADIUS_PANEL,
-  WIDTH_ROTOR_STATION,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { FlatListLoop } from '@shared/ui';
 
+import { useStyles } from './Rotors.styles';
 import { RotorStation } from './RotorStation';
 
 const RotorsComponent = () => {
+  const styles = useStyles();
+  const { size } = useTheme();
+
   const { stations, currentStationIndex, indexStart, onLoadStation } =
     useLoadRotors();
 
@@ -23,7 +23,7 @@ const RotorsComponent = () => {
         <FlatListLoop
           horizontal={true}
           initialData={stations}
-          itemSize={WIDTH_ROTOR_STATION}
+          itemSize={size.width_rotor_station}
           scrollToIndexFromStart={indexStart}
           renderItem={({ item }) => (
             <RotorStation
@@ -43,12 +43,3 @@ const RotorsComponent = () => {
 };
 
 export const Rotors = React.memo(RotorsComponent);
-
-const styles = StyleSheet.create({
-  wrapper: {
-    backgroundColor: BACKGROUND_SURFACE,
-    borderRadius: RADIUS_PANEL,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-  },
-});

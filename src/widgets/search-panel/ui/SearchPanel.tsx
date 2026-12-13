@@ -1,24 +1,25 @@
 import React, { useEffect } from 'react';
 
-import { StyleSheet, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 
 import Icon from 'react-native-vector-icons/Ionicons';
 
 import { useSearch } from '@features/search';
 
-import {
-  BACKGROUND_SURFACE_2,
-  COLOR_ACTIVE,
-  COLOR_TEXT_SECONDARY,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { SearchItem } from '@shared/types';
 import { IconButton } from '@shared/ui';
+
+import { useStyles } from './SearchPanel.styles';
 
 interface SearchPanelProps {
   onQueryResult: (result: SearchItem[]) => void;
 }
 
 const SearchPanelComponent = ({ onQueryResult }: SearchPanelProps) => {
+  const styles = useStyles();
+  const { colors, indents } = useTheme();
+
   const { resultQuery, query, setQuery, onClearQuery } = useSearch();
 
   useEffect(() => {
@@ -27,7 +28,11 @@ const SearchPanelComponent = ({ onQueryResult }: SearchPanelProps) => {
 
   return (
     <View style={styles.searchBox}>
-      <Icon name="search-outline" size={16} color={COLOR_TEXT_SECONDARY} />
+      <Icon
+        name="search-outline"
+        size={indents.base}
+        color={colors.text_secondary}
+      />
 
       <TextInput
         style={styles.input}
@@ -41,7 +46,7 @@ const SearchPanelComponent = ({ onQueryResult }: SearchPanelProps) => {
       {query.length > 0 ? (
         <IconButton
           name="close-circle-outline"
-          color={COLOR_ACTIVE}
+          color={colors.color_active}
           size={20}
           onPress={onClearQuery}
         />
@@ -53,24 +58,3 @@ const SearchPanelComponent = ({ onQueryResult }: SearchPanelProps) => {
 };
 
 export const SearchPanel = React.memo(SearchPanelComponent);
-
-const styles = StyleSheet.create({
-  searchBox: {
-    height: 32,
-    alignItems: 'center',
-    flexDirection: 'row',
-    paddingHorizontal: 8,
-    backgroundColor: BACKGROUND_SURFACE_2,
-    borderRadius: 16,
-    marginRight: 16,
-    gap: 4,
-  },
-  input: {
-    fontSize: 14,
-    width: 380,
-    borderWidth: 0,
-  },
-  clear: {
-    width: 20,
-  },
-});

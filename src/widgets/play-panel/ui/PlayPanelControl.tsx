@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useMusicStore, SequenceStatus } from '@entities/music';
 
 import { VLCPlayer } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
 import { getFieldFromStorage } from '@shared/storage';
-import { COLOR_ACTIVE } from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { IconButton } from '@shared/ui';
+
+import { useControlStyles } from './PlayPanel.styles';
 
 interface PlayPanelControlProps {
   isLiked: boolean;
@@ -22,6 +24,9 @@ export function PlayPanelControl({
   onLikeClick,
   onChangeTrack,
 }: PlayPanelControlProps) {
+  const styles = useControlStyles();
+  const { colors } = useTheme();
+
   const { isPlaying } = usePlayer();
 
   const setSequenceStatus = useMusicStore(s => s.setSequenceStatus);
@@ -69,7 +74,7 @@ export function PlayPanelControl({
     <View style={styles.panelCenter}>
       <IconButton
         name="heart-dislike-outline"
-        color={COLOR_ACTIVE}
+        color={colors.color_active}
         size={24}
         onPress={() => handleLike(false)}
       />
@@ -77,7 +82,7 @@ export function PlayPanelControl({
       {isPlaylist && (
         <IconButton
           name="shuffle-outline"
-          color={sequence?.shuffle ? COLOR_ACTIVE : '#fff'}
+          color={sequence?.shuffle ? colors.color_active : '#fff'}
           size={24}
           onPress={() => handleSetSequence('shuffle')}
         />
@@ -85,21 +90,21 @@ export function PlayPanelControl({
 
       <IconButton
         name="play-skip-back"
-        color={COLOR_ACTIVE}
+        color={colors.color_active}
         size={24}
         onPress={() => onChangeTrack(false)}
       />
 
       <IconButton
         name={isPlaying ? 'pause-circle-outline' : 'play-circle-outline'}
-        color={COLOR_ACTIVE}
+        color={colors.color_active}
         size={48}
         onPress={handleStartStop}
       />
 
       <IconButton
         name="play-skip-forward"
-        color={COLOR_ACTIVE}
+        color={colors.color_active}
         size={24}
         onPress={() => onChangeTrack(true)}
       />
@@ -107,7 +112,7 @@ export function PlayPanelControl({
       {isPlaylist && (
         <IconButton
           name="repeat-outline"
-          color={sequence?.repeat ? COLOR_ACTIVE : '#fff'}
+          color={sequence?.repeat ? colors.color_active : '#fff'}
           size={24}
           onPress={() => handleSetSequence('repeat')}
         />
@@ -115,20 +120,10 @@ export function PlayPanelControl({
 
       <IconButton
         name={isLiked ? 'heart-sharp' : 'heart-outline'}
-        color={COLOR_ACTIVE}
+        color={colors.color_active}
         size={24}
         onPress={() => handleLike(true)}
       />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  panelCenter: {
-    flex: 1,
-    flexDirection: 'row',
-    gap: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

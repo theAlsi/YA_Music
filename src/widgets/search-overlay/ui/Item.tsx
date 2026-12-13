@@ -1,22 +1,10 @@
 import React, { useMemo, useState } from 'react';
 
-import {
-  Animated,
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Animated, Image, Pressable, Text, View } from 'react-native';
 
-import {
-  ALBUM_SIZE,
-  COLOR_ACCENT,
-  COLOR_TEXT_BASE,
-  COLOR_TEXT_SECONDARY,
-  HEIGHT_TRACK_ITEM,
-  RADIUS_PANEL,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
+
+import { useItemStyles } from './SearchOverlay.styles';
 
 interface ItemProps {
   cover: string;
@@ -33,16 +21,19 @@ const ItemComponent = ({
   isActive = false,
   onClick,
 }: ItemProps) => {
+  const styles = useItemStyles();
+  const { size, colors } = useTheme();
+
   const [isHovered, setIsHovered] = useState(false);
 
   const image = useMemo(
-    () => (cover ? `https://${cover?.replace('%%', ALBUM_SIZE)}` : null),
+    () => (cover ? `https://${cover?.replace('%%', size.album)}` : null),
     [cover],
   );
 
   const wrapperStyle = {
     ...styles.wrapper,
-    backgroundColor: isHovered || isActive ? COLOR_ACCENT : 'inherit',
+    backgroundColor: isHovered || isActive ? colors.color_accent : 'inherit',
   };
 
   return (
@@ -73,35 +64,3 @@ const ItemComponent = ({
 };
 
 export const Item = React.memo(ItemComponent);
-
-const styles = StyleSheet.create({
-  wrapper: {
-    height: HEIGHT_TRACK_ITEM,
-    flexDirection: 'row',
-    borderRadius: RADIUS_PANEL,
-    overflow: 'hidden',
-    paddingVertical: 8,
-    paddingLeft: 20,
-    paddingRight: 16,
-    gap: 8,
-    cursor: 'pointer',
-  },
-  wrapperImage: {
-    height: '100%',
-    aspectRatio: 1,
-    borderRadius: 4,
-    overflow: 'hidden',
-  },
-  image: {
-    height: '100%',
-    aspectRatio: 1 / 1,
-  },
-  textTitle: {
-    color: COLOR_TEXT_BASE,
-    fontSize: 14,
-  },
-  text: {
-    fontSize: 10,
-    color: COLOR_TEXT_SECONDARY,
-  },
-});

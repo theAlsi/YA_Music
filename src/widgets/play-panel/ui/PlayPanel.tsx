@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { normalizedTrackData } from '@shared/lib';
 import { VLCPlayer, TrackDownload, VLCPlayerEmitter } from '@shared/native';
 import { usePlayer } from '@shared/player-context';
-import { BACKGROUND_SURFACE, COLOR_ACTIVE } from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { Track } from '@shared/types';
 import { IconButton, ProgressBar, TrackSmall } from '@shared/ui';
 
+import { useStyles } from './PlayPanel.styles';
 import { PlayPanelControl } from './PlayPanelControl';
 
 interface PlayPanelProps {
@@ -28,6 +29,9 @@ export function PlayPanel({
   onLikeClick,
   onChangeTrack,
 }: PlayPanelProps) {
+  const styles = useStyles();
+  const { colors } = useTheme();
+
   const { duration } = usePlayer();
 
   const [position, setPosition] = useState(0);
@@ -88,7 +92,7 @@ export function PlayPanel({
         <View style={styles.panelRight}>
           <IconButton
             name="download-outline"
-            color={COLOR_ACTIVE}
+            color={colors.color_active}
             size={24}
             onPress={handleDownLoadFile}
             disabled={isNotTrack}
@@ -98,33 +102,3 @@ export function PlayPanel({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  player: {
-    height: 100,
-    backgroundColor: BACKGROUND_SURFACE,
-    borderRadius: 16,
-  },
-  panel: {
-    flex: 1,
-    flexDirection: 'row',
-    paddingHorizontal: 16,
-    alignItems: 'center',
-  },
-  panelRight: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    position: 'absolute',
-    right: 0,
-    marginRight: 16,
-  },
-  panelLeft: {
-    marginLeft: 16,
-    paddingVertical: 8,
-    position: 'absolute',
-    left: 0,
-    height: '100%',
-    width: '30%',
-    overflow: 'hidden',
-  },
-});

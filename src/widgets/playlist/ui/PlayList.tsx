@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
 import { PlayListItemsProps } from '@features/playlists';
 
-import { BACKGROUND_SURFACE } from '@shared/theme';
 import { Playlist } from '@shared/types';
 
+import { useStyles } from './PlayList.styles';
 import { PlayListItem } from './PlayListItem';
 
 interface PlayListProps {
@@ -23,6 +23,8 @@ export function PlayList({
   onLoadPlaylist,
   onLoadPlaylists,
 }: PlayListProps) {
+  const styles = useStyles();
+
   const playlistsItem = useMemo(() => {
     const items = playlists.map<PlayListItemsProps>(list => ({
       id: list.playlistUuid,
@@ -53,14 +55,3 @@ export function PlayList({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  playlist: {
-    backgroundColor: BACKGROUND_SURFACE,
-    borderRadius: 16,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    height: 130,
-    flexDirection: 'row',
-  },
-});

@@ -1,18 +1,14 @@
 import React from 'react';
 
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { sliderValueFromVolume } from '@shared/lib';
-import {
-  BACKGROUND_SURFACE,
-  COLOR_TEXT_SECONDARY,
-  HEIGHT_PRESET,
-  RADIUS_PANEL,
-} from '@shared/theme';
+import { useTheme } from '@shared/theme';
 import { FlatListLoop, Slider } from '@shared/ui';
 
 import { EqualizerPreset } from './EqualizerPreset';
 import { BANDS, EQUALIZER_LEVEL } from '../config';
+import { useRenderStyles } from './Equalizer.styles';
 
 interface EqualizerRenderProps {
   presets: string[];
@@ -32,12 +28,15 @@ const EqualizerRenderComponent = ({
   onSetLevel,
   width,
 }: EqualizerRenderProps) => {
+  const styles = useRenderStyles();
+  const { size } = useTheme();
+
   return (
     <View style={[styles.wrapper, !!width && { width }]}>
       <View style={styles.wrapperPresets}>
         <FlatListLoop
           initialData={presets}
-          itemSize={HEIGHT_PRESET}
+          itemSize={size.height_preset}
           renderItem={({ item }) => <EqualizerPreset preset={item} />}
         />
       </View>
@@ -77,44 +76,3 @@ const EqualizerRenderComponent = ({
 };
 
 export const EqualizerRender = React.memo(EqualizerRenderComponent);
-
-const styles = StyleSheet.create({
-  wrapper: {
-    backgroundColor: BACKGROUND_SURFACE,
-    borderRadius: RADIUS_PANEL,
-    flexDirection: 'row',
-    height: 250,
-    overflow: 'hidden',
-  },
-  wrapperPresets: {
-    paddingHorizontal: 8,
-    paddingVertical: 8,
-    width: 300,
-  },
-  wrapperEqualizer: {
-    paddingVertical: 8,
-    overflow: 'hidden',
-    paddingRight: 16,
-    flex: 1,
-  },
-  equalizer: {
-    flex: 1,
-    flexDirection: 'row',
-    overflow: 'hidden',
-  },
-  wrapperLevel: {
-    alignItems: 'center',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    paddingTop: 4,
-    paddingBottom: 24,
-  },
-  wrapperBand: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  textLevel: {
-    color: COLOR_TEXT_SECONDARY,
-  },
-});
