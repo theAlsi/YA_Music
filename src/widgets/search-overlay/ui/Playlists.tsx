@@ -33,7 +33,8 @@ const PlaylistsComponent = ({
   const styles = usePlaylistStyles();
   const { colors } = useTheme();
 
-  const { tracks, getLoadTracksByPlaylistUuid } = useLoadTracksByPlaylistUuid();
+  const { tracks, getLoadTracksByPlaylistUuid, onDownloadPlaylistByUuid } =
+    useLoadTracksByPlaylistUuid();
 
   useEffect(() => {
     onClick(tracks);
@@ -71,6 +72,7 @@ const PlaylistsComponent = ({
             title={item.title}
             text={String(item.description)}
             onClick={() => getLoadTracksByPlaylistUuid(item.playlistUuid)}
+            onDownLoad={() => onDownloadPlaylistByUuid(item.playlistUuid)}
           />
         )}
       />

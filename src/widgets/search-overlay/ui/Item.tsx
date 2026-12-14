@@ -13,6 +13,7 @@ interface ItemProps {
   text?: string;
   isActive?: boolean;
   onClick: () => void;
+  onDownLoad: () => void;
 }
 
 const ItemComponent = ({
@@ -21,6 +22,7 @@ const ItemComponent = ({
   text,
   isActive = false,
   onClick,
+  onDownLoad,
 }: ItemProps) => {
   const styles = useItemStyles();
   const { size, colors } = useTheme();
@@ -67,7 +69,7 @@ const ItemComponent = ({
             name="download-outline"
             color={colors.color_active}
             size={24}
-            onPress={() => {}}
+            onPress={onDownLoad}
           />
         )}
       </Animated.View>

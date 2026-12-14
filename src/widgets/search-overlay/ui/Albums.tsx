@@ -33,7 +33,8 @@ const AlbumsComponent = ({
   const styles = useAlbumStyles();
   const { colors } = useTheme();
 
-  const { tracks, getLoadTracksByAlbumId } = useLoadTracksByAlbumId();
+  const { tracks, getLoadTracksByAlbumId, onDownloadAlbumById } =
+    useLoadTracksByAlbumId();
 
   const albums = useMemo(
     () =>
@@ -70,6 +71,7 @@ const AlbumsComponent = ({
             title={item.title}
             text={String(item.year)}
             onClick={() => getLoadTracksByAlbumId(item.id)}
+            onDownLoad={() => onDownloadAlbumById(item.id)}
           />
         )}
       />

@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 
+import { useLoadTracksByPlaylistUuid } from '@features/load-tracks';
 import { PlayListItemsProps, useEditPlaylist } from '@features/playlists';
 
 import { useAnchorOverlay } from '@shared/lib';
@@ -45,6 +46,8 @@ export function PlayListItem({
     onDelete,
   } = useEditPlaylist(playlist, onLoadPlaylists);
 
+  const { onDownloadPlaylistByUuid } = useLoadTracksByPlaylistUuid();
+
   const image = useMemo(
     () => `https://${playlist?.ogImage?.replace('%%', size.avatar)}`,
     [playlist?.ogImage],
@@ -77,6 +80,8 @@ export function PlayListItem({
         break;
       }
       case 'download-all': {
+        onDownloadPlaylistByUuid(playlist.id);
+
         break;
       }
     }
