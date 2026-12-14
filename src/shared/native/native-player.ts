@@ -20,7 +20,6 @@ export interface VLCPlayerNative {
   getPosition(): Promise<number>;
   getDuration(): Promise<number>;
   seek(positionMs: number): Promise<void>;
-  downloadTrack(urlString: string, toPath: string): Promise<void>;
   getVolume(): Promise<{ volume: number; mute: boolean }>;
   setVolume(volume: number): Promise<void>;
 }

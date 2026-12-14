@@ -2,9 +2,7 @@
 
 @interface RCT_EXTERN_MODULE(TrackDownloaderModule, NSObject)
 
-RCT_EXTERN_METHOD(downloadTrack:(NSString *)urlString
-                  suggestedName:(NSString *)suggestedName
-                  metadata:(NSDictionary *)metadata
+RCT_EXTERN_METHOD(downloadTracks:(NSArray *)tracks
                   resolver:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 

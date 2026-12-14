@@ -245,3 +245,9 @@ export interface TrackMetadata {
   composer?: string;
   year?: number;
 }
+
+export interface TracksDownload {
+  url: string;
+  name: string;
+  metadata?: TrackMetadata;
+}

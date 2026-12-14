@@ -93,7 +93,13 @@ export const useUpgradePlaylist = (): UseUpgradePlaylist => {
 
         const data = normalizedTrackData(track);
 
-        TrackDownload.downloadTrack(streamUrl, data.title, data.meta);
+        TrackDownload.downloadTracks([
+          {
+            url: streamUrl,
+            name: data.title,
+            metadata: data.meta,
+          },
+        ]);
       } catch (err) {
         console.error(err);
       }

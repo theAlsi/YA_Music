@@ -66,7 +66,13 @@ export function PlayPanel({
 
     const data = normalizedTrackData(track);
 
-    TrackDownload.downloadTrack(urlTrack, data.title, data.meta);
+    TrackDownload.downloadTracks([
+      {
+        url: urlTrack,
+        name: data.title,
+        metadata: data.meta,
+      },
+    ]);
   };
 
   return (
