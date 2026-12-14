@@ -76,17 +76,23 @@ export function PlayListItem({
 
         break;
       }
+      case 'download-all': {
+        break;
+      }
     }
 
     close();
   };
 
-  const handleContextMenu = (event: GestureResponderEvent) => {
+  const handleContextMenu = (event: GestureResponderEvent, kind: number) => {
     event.stopPropagation();
 
     open(
       ({ close }) => (
-        <PlayListMenu onClickMenu={menuId => handleClickMenu(menuId, close)} />
+        <PlayListMenu
+          kind={kind}
+          onClickMenu={menuId => handleClickMenu(menuId, close)}
+        />
       ),
       {
         placement: 'bottom-start',
@@ -119,16 +125,14 @@ export function PlayListItem({
             <Text style={styles.textCount}>{playlist.countTracks} треков</Text>
           </View>
 
-          {playlist.kind > 100 && (
-            <IconButton
-              ref={ref}
-              style={styles.contextMenu}
-              name="ellipsis-horizontal"
-              color={colors.text_secondary}
-              size={20}
-              onPress={handleContextMenu}
-            />
-          )}
+          <IconButton
+            ref={ref}
+            style={styles.contextMenu}
+            name="ellipsis-horizontal"
+            color={colors.text_secondary}
+            size={20}
+            onPress={e => handleContextMenu(e, playlist.kind)}
+          />
         </View>
       ) : (
         <View style={styles.wrapperNew}>

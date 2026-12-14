@@ -3,6 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { Animated, Image, Pressable, Text, View } from 'react-native';
 
 import { useTheme } from '@shared/theme';
+import { IconButton } from '@shared/ui';
 
 import { useItemStyles } from './SearchOverlay.styles';
 
@@ -45,19 +46,30 @@ const ItemComponent = ({
           onMouseLeave: () => setIsHovered(false),
         } as any)}
       >
-        <View style={styles.wrapperImage}>
-          {image && <Image style={styles.image} source={{ uri: image }} />}
+        <View style={styles.wrapperHeader}>
+          <View style={styles.wrapperImage}>
+            {image && <Image style={styles.image} source={{ uri: image }} />}
+          </View>
+
+          <View>
+            <Text style={styles.textTitle}>{title}</Text>
+
+            {text && (
+              <Text style={styles.text} numberOfLines={2}>
+                {text}
+              </Text>
+            )}
+          </View>
         </View>
 
-        <View>
-          <Text style={styles.textTitle}>{title}</Text>
-
-          {text && (
-            <Text style={styles.text} numberOfLines={2}>
-              {text}
-            </Text>
-          )}
-        </View>
+        {isHovered && (
+          <IconButton
+            name="download-outline"
+            color={colors.color_active}
+            size={24}
+            onPress={() => {}}
+          />
+        )}
       </Animated.View>
     </Pressable>
   );

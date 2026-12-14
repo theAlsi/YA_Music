@@ -95,6 +95,8 @@ export const useItemStyles = createStyles(
       paddingRight: indents.base,
       gap: indents.base / 2,
       cursor: 'pointer',
+      alignItems: 'center',
+      justifyContent: 'space-between',
     },
     wrapperImage: {
       height: '100%',
@@ -113,6 +115,10 @@ export const useItemStyles = createStyles(
     text: {
       fontSize: 10,
       color: colors.text_secondary,
+    },
+    wrapperHeader: {
+      flexDirection: 'row',
+      gap: indents.base / 2,
     },
   }),
 );
