@@ -3,7 +3,11 @@ import { Track, TrackMetadata } from '@shared/types';
 export const normalizedTrackData = (
   track: Track,
 ): { title: string; meta: TrackMetadata } => {
-  const name = `${track.title}_${track.artists[0].name}`;
+  const name =
+    track.title
+      .trim()
+      .replace(/\s+/g, '_')
+      .replace(/[\/:*?"<>|]/g, '') + '.m4a';
 
   const metaData: TrackMetadata = {
     artist: track?.artists?.[0]?.name,
@@ -13,11 +17,7 @@ export const normalizedTrackData = (
   };
 
   return {
-    title:
-      name
-        .trim()
-        .replace(/\s+/g, '_')
-        .replace(/[\/:*?"<>|]/g, '') + '.m4a',
+    title: name,
     meta: metaData,
   };
 };

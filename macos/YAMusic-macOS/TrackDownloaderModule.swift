@@ -15,6 +15,7 @@ struct TrackRequest {
     let urlString: String
     let suggestedName: String
     let metadata: TrackMetadata?
+    let artistFolder: String?
 }
 
 // MARK: - Чистая логика скачивания
@@ -127,10 +128,11 @@ class TrackDownloader: NSObject {
             return
           }
         }
-
-        // Уникальное имя в целевой папке
-        guard let dest = self?.uniqueDestination(in: folderURL,
-                                                 preferredName: track.suggestedName) else { return }
+        
+        // Создаем подпапку артиста
+        guard let dest = self?.destinationURL(in: folderURL,
+                                               preferredName: track.suggestedName,
+                                               artistFolder: track.artistFolder) else { return }
 
         do {
           try FileManager.default.moveItem(at: tempURL, to: dest)
@@ -179,6 +181,42 @@ class TrackDownloader: NSObject {
                            forHTTPHeaderField: "User-Agent")
     request.setValue("https://music.yandex.ru/", forHTTPHeaderField: "Referer")
     return request
+  }
+  
+  private func sanitizeFileName(_ name: String) -> String {
+    // запрещённые в macOS символы и разделители путей
+    let invalid = CharacterSet(charactersIn: "/\\:?%*|\"<>")
+    let cleaned = name.components(separatedBy: invalid).joined(separator: "_")
+    
+    // убираем ведущие точки/пробелы, ограничиваем длину
+    let trimmed = cleaned.trimmingCharacters(in: .whitespacesAndNewlines)
+    let noDots = String(trimmed.drop(while: { $0 == "." }))
+    
+    return String(noDots.prefix(100))
+  }
+  
+  private func destinationURL(in folder: URL,
+                              preferredName: String,
+                              artistFolder: String?) -> URL? {
+    var targetFolder = folder
+
+    if let raw = artistFolder?.trimmingCharacters(in: .whitespacesAndNewlines),
+        !raw.isEmpty {
+        let safeName = sanitizeFileName(raw)
+        if !safeName.isEmpty {
+            targetFolder = folder.appendingPathComponent(safeName, isDirectory: true)
+            do {
+                try FileManager.default.createDirectory(
+                      at: targetFolder,
+                      withIntermediateDirectories: true
+                  )
+            } catch {
+                return nil
+            }
+        }
+      }
+
+    return uniqueDestination(in: targetFolder, preferredName: preferredName)
   }
 
         
@@ -254,11 +292,14 @@ class TrackDownloaderModule: NSObject {
               year: $0["year"] as? Int
             )
         }
+        
+        let artistFolder = metadata?.artist
 
         requests.append(TrackRequest(
           urlString: url,
           suggestedName: name,
-          metadata: metadata
+          metadata: metadata,
+          artistFolder: artistFolder
         ))
       }
       
